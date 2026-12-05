@@ -18,7 +18,6 @@ use App\Http\Controllers\EbookController;
 use App\Http\Controllers\DownloadCategoryController;
 use App\Http\Controllers\DownloadableController;
 use App\Http\Controllers\ExercicePublicController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\FicheController;
 use App\Http\Controllers\FichesCategoryController;
 use App\Http\Controllers\PublicFicheController;
@@ -29,26 +28,9 @@ use App\Http\Controllers\WorkoutController;
 use App\Http\Controllers\User\NotebookController;
 use App\Http\Controllers\User\TrainingController;
 use App\Http\Controllers\AITextController;
-use App\Http\Controllers\Services\AITextService;
-use App\Http\Controllers\User\NotebookItemController;
-use App\Http\Controllers\User\NotebookNoteController;
-use App\Http\Controllers\User\NotebookExportController;
-use App\Http\Controllers\User\NotebookFavoriteController;
-use App\Http\Controllers\User\NotebookReorderController;
-use App\Http\Controllers\User\NotebookContentController;
-use App\Http\Controllers\User\NotebookBulkActionController;
-use App\Http\Controllers\User\NotebookApiController;
-use App\Http\Controllers\User\NotebookCategoryController;
-use App\Http\Controllers\User\NotebookTypeController;
-use App\Http\Controllers\User\NotebookShareController;
-use App\Http\Controllers\User\NotebookPermissionController;
-use App\Http\Controllers\User\NotebookCollaborationController;
-use App\Http\Controllers\User\NotebookVersionController;
 use App\Http\Controllers\Admin\SitemapController;
 use App\Http\Controllers\EbookFileController;
 use App\Http\Controllers\PublicVideoController;
-use App\Http\Controllers\VideoController;
-use App\Http\Controllers\VideoCategoryController;
 use App\Http\Controllers\FichesSousCategoryController;
 use App\Http\Controllers\Admin\ExerciceCategoryController;
 use App\Http\Controllers\Admin\ExerciceSousCategoryController;
@@ -177,13 +159,6 @@ Route::prefix('exercices')->name('exercices.')->group(function () {
 Route::prefix('plans')->name('plans.')->group(function () {
     Route::get('/', [\App\Http\Controllers\PlanPublicController::class, 'index'])->name('index');
     Route::get('/{plan}', [\App\Http\Controllers\PlanPublicController::class, 'show'])->name('show');
-});
-
-// ========== ROUTES FICHES PUBLIQUES ==========
-Route::prefix('fiches')->name('public.fiches.')->group(function () {
-    Route::get('/', [PublicFicheController::class, 'index'])->name('index');
-    Route::get('/{category}', [PublicFicheController::class, 'category'])->name('category');
-    Route::get('/{category}/{fiche}', [PublicFicheController::class, 'show'])->name('show');
 });
 
 
@@ -408,8 +383,6 @@ Route::patch('users/{user}/update-role', [UserController::class, 'updateRole'])-
     Route::patch('profile', [AdminProfileController::class, 'update'])->name('profile.update');
     Route::delete('profile', [AdminProfileController::class, 'destroy'])->name('profile.destroy');
 
-Route::post('/admin/users/{user}/promote', [UserController::class, 'promote'])->name('admin.users.promote');
-    Route::post('/admin/users/{user}/demote', [UserController::class, 'demote'])->name('admin.users.demote');
 
 // Gestion des catégories de fiches
    // Gestion des catégories de fiches
