@@ -372,7 +372,14 @@ Route::patch('training/plans/{plan}/statut', [\App\Http\Controllers\User\Trainin
 
 // Espace Administration
 Route::prefix('admin')->middleware(['auth'])->name('admin.')->group(function () {
-    Route::view('/', 'dashboard')->name('dashboard');
+    // Tableau de bord admin : réservé aux admins, les autres sont redirigés vers leur espace
+    Route::get('/', function () {
+        if (!auth()->user()->hasRole('admin')) {
+            return redirect()->route('user.dashboard');
+        }
+
+        return view('dashboard');
+    })->name('dashboard');
     
 // Gestion des sections de workout
     Route::resource('workout-sections', WorkoutSectionController::class)->parameters([

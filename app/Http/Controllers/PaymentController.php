@@ -6,6 +6,7 @@ use App\Models\Payment;
 use Illuminate\Http\Request;
 use Stripe\Stripe;
 use Stripe\PaymentIntent;
+use Illuminate\Support\Facades\Log;
 
 class PaymentController extends Controller
 {
@@ -71,17 +72,37 @@ class PaymentController extends Controller
             'payment_intent' => 'required|string'
         ]);
 
-        $payment = Payment::where('stripe_payment_intent_id', $request->payment_intent)->first();
+        // Le paiement doit exister et appartenir à l'utilisateur connecté
+        $payment = Payment::where('stripe_payment_intent_id', $request->payment_intent)
+            ->where('user_id', auth()->id())
+            ->first();
 
-        if ($payment) {
-            $payment->update(['status' => 'completed']);
-            
-            return redirect()->route('dashboard')
-                ->with('success', 'Paiement reussi ! Un administrateur validera votre acces premium prochainement.');
+        if (!$payment) {
+            return redirect()->route('payments.index')
+                ->with('error', 'Paiement non trouve.');
         }
 
-        return redirect()->route('payments.index')
-            ->with('error', 'Paiement non trouve.');
+        // Vérification du statut réel auprès de Stripe
+        try {
+            Stripe::setApiKey(config('stripe.secret_key'));
+            $paymentIntent = PaymentIntent::retrieve($payment->stripe_payment_intent_id);
+        } catch (\Exception $e) {
+            Log::error('Stripe confirmPayment : ' . $e->getMessage());
+
+            return redirect()->route('payments.index')
+                ->with('error', 'Impossible de verifier le paiement aupres de Stripe.');
+        }
+
+        if ($paymentIntent->status !== 'succeeded'
+            || (int) $paymentIntent->amount_received !== (int) $payment->amount_paid) {
+            return redirect()->route('payments.index')
+                ->with('error', 'Le paiement n\'a pas ete valide par Stripe.');
+        }
+
+        $payment->update(['status' => 'completed']);
+
+        return redirect()->route('dashboard')
+            ->with('success', 'Paiement reussi ! Un administrateur validera votre acces premium prochainement.');
     }
 
     public function history()

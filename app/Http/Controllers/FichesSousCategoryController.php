@@ -166,6 +166,11 @@ class FichesSousCategoryController extends Controller
      */
     public function apiByCategory(Request $request)
     {
+        // Utilisée par le formulaire des fiches, accessible aux admins et éditeurs
+        if (!auth()->user()->hasRole('admin') && !auth()->user()->hasRole('editor')) {
+            abort(403, 'Accès non autorisé');
+        }
+
         $categoryId = $request->input('category_id');
         
         if (!$categoryId) {

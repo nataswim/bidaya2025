@@ -160,6 +160,8 @@ class ExerciceSousCategoryController extends Controller
      */
     public function apiByCategory(Request $request)
     {
+        $this->checkAdminAccess();
+
         $categoryId = $request->input('category_id');
         
         if (!$categoryId) {

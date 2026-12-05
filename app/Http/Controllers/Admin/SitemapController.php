@@ -18,10 +18,22 @@ class SitemapController extends Controller
     }
 
     /**
+     * Vérifier que l'utilisateur est administrateur
+     */
+    private function checkAdminAccess()
+    {
+        if (!auth()->user()->hasRole('admin')) {
+            abort(403, 'Accès non autorisé');
+        }
+    }
+
+    /**
      * Afficher la liste des URLs
      */
     public function index(Request $request)
     {
+        $this->checkAdminAccess();
+
         $query = SitemapUrl::query();
 
         // Filtres
@@ -60,6 +72,8 @@ class SitemapController extends Controller
      */
     public function discover()
     {
+        $this->checkAdminAccess();
+
         try {
             $stats = $this->sitemapService->discoverUrls();
             
@@ -80,6 +94,8 @@ class SitemapController extends Controller
      */
     public function generate()
     {
+        $this->checkAdminAccess();
+
         try {
             $result = $this->sitemapService->generateXml();
             
@@ -100,6 +116,8 @@ class SitemapController extends Controller
      */
     public function store(Request $request)
     {
+        $this->checkAdminAccess();
+
         $request->validate([
             'url' => 'required|url|max:500|unique:sitemap_urls,url',
             'priority' => 'required|numeric|between:0,1',
@@ -132,6 +150,8 @@ class SitemapController extends Controller
      */
     public function update(Request $request, SitemapUrl $sitemapUrl)
     {
+        $this->checkAdminAccess();
+
         $request->validate([
             'priority' => 'sometimes|numeric|between:0,1',
             'changefreq' => 'sometimes|in:always,hourly,daily,weekly,monthly,yearly,never',
@@ -162,6 +182,8 @@ class SitemapController extends Controller
      */
     public function bulkApprove(Request $request)
     {
+        $this->checkAdminAccess();
+
         $request->validate([
             'url_ids' => 'required|array',
             'url_ids.*' => 'exists:sitemap_urls,id',
@@ -191,6 +213,8 @@ class SitemapController extends Controller
      */
     public function toggleApproval(SitemapUrl $sitemapUrl)
     {
+        $this->checkAdminAccess();
+
         try {
             $sitemapUrl->update([
                 'is_approved' => !$sitemapUrl->is_approved
@@ -215,6 +239,8 @@ class SitemapController extends Controller
      */
     public function destroy(SitemapUrl $sitemapUrl)
     {
+        $this->checkAdminAccess();
+
         try {
             $sitemapUrl->delete();
 
@@ -233,6 +259,8 @@ class SitemapController extends Controller
      */
     public function clean()
     {
+        $this->checkAdminAccess();
+
         try {
             $deleted = SitemapUrl::count();
             SitemapUrl::truncate();
