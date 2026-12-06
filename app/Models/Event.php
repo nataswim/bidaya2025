@@ -53,6 +53,45 @@ class Event extends Model
     /**
      * Tous les contenus liés (workouts + exercices)
      */
+    /**
+     * Couleur d'affichage selon le type d'activité
+     */
+    public static function colorForType(string $type): string
+    {
+        return match ($type) {
+            'entrainement' => '#007bff',
+            'rendez-vous' => '#6c757d',
+            'stage' => '#fd7e14',
+            'competition' => '#ffc107',
+            'autres' => '#6f42c1',
+            default => '#007bff',
+        };
+    }
+
+    /**
+     * Remplace les contenus liés : la séance (ordre 0) puis les exercices (ordre 1, 2, …)
+     */
+    public function syncLinkedContents(?int $workoutId, array $exerciceIds): void
+    {
+        $this->linkables()->delete();
+
+        if ($workoutId) {
+            $this->linkables()->create([
+                'linkable_type' => Workout::class,
+                'linkable_id' => $workoutId,
+                'order' => 0,
+            ]);
+        }
+
+        foreach (array_values($exerciceIds) as $index => $exerciceId) {
+            $this->linkables()->create([
+                'linkable_type' => Exercice::class,
+                'linkable_id' => $exerciceId,
+                'order' => $index + 1,
+            ]);
+        }
+    }
+
     public function linkables(): HasMany
     {
         return $this->hasMany(EventLinkable::class)->orderBy('order');

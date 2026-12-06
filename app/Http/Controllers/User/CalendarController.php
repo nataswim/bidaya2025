@@ -4,13 +4,15 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
-use App\Models\EventLinkable;
 use App\Models\Workout;
 use App\Models\WorkoutSection;
 use App\Models\WorkoutCategory;
 use App\Models\Exercice;
 use App\Models\ExerciceCategory;
+use App\Http\Requests\User\CompleteEventRequest;
+use App\Http\Requests\User\SaveEventRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 
 class CalendarController extends Controller
@@ -22,6 +24,14 @@ class CalendarController extends Controller
 
         if (!$user->hasRole('user') && !$user->hasRole('editor') && !$user->hasRole('admin')) {
             abort(403, 'Cette fonctionnalité est réservée aux membres premium');
+        }
+    }
+
+    // Seul le propriétaire peut consulter ou modifier une activité
+    private function ensureOwner(Event $event): void
+    {
+        if ((int) $event->user_id !== (int) auth()->id()) {
+            abort(403);
         }
     }
 
@@ -79,14 +89,6 @@ class CalendarController extends Controller
         ));
     }
 
-
-
-
-
-
-
-
-
     /**
      * Afficher le formulaire de création
      */
@@ -104,9 +106,7 @@ class CalendarController extends Controller
     {
         $this->checkPremiumAccess();
 
-        if ($event->user_id !== auth()->id()) {
-            abort(403);
-        }
+        $this->ensureOwner($event);
 
         // Charger les relations pour pré-sélection
         $event->load([
@@ -122,86 +122,22 @@ class CalendarController extends Controller
     /**
      * Créer un événement (planification) - MODIFIÉ
      */
-    public function store(Request $request)
+    public function store(SaveEventRequest $request)
     {
-        $this->checkPremiumAccess();
-
-        $validated = $request->validate([
-            'discipline' => 'nullable|string|max:200',
-            'title' => 'required|string|max:200',
-            'objective' => 'nullable|string|max:200',
-            'type' => 'required|in:entrainement,rendez-vous,stage,competition,autres',
-            'event_date' => 'required|date',
-            'event_time' => 'required|date_format:H:i',
-            'location' => 'nullable|string|max:200',
-            'description' => 'nullable|string',
-            'remarks' => 'nullable|string',
-            'material' => 'nullable|string',
-            'planned_duration' => 'nullable|string|max:50',
-            'planned_distance' => 'nullable|string|max:50',
-
-            // NOUVEAU : Contenus liés
-            'workout_id' => 'nullable|exists:workouts,id',
-            'exercice_ids' => 'nullable|array',
-            'exercice_ids.*' => 'exists:exercices,id',
-        ]);
-
-        // Définir la couleur selon le type
-        $validated['color'] = match ($validated['type']) {
-            'entrainement' => '#007bff',
-            'rendez-vous' => '#6c757d',
-            'stage' => '#fd7e14',
-            'competition' => '#ffc107',
-            'autres' => '#6f42c1',
-            default => '#007bff'
-        };
-
+        $validated = $request->validated();
+        $validated['color'] = Event::colorForType($validated['type']);
         $validated['user_id'] = auth()->id();
         $validated['status'] = 'planned';
 
-        // Créer l'événement dans une transaction
-        DB::beginTransaction();
         try {
-            // Créer l'événement
-            $event = Event::create($validated);
+            $event = DB::transaction(function () use ($validated) {
+                $event = Event::create($validated);
+                $event->syncLinkedContents($validated['workout_id'] ?? null, $validated['exercice_ids'] ?? []);
 
-            // Lier le workout si présent
-            if (!empty($validated['workout_id'])) {
-                EventLinkable::create([
-                    'event_id' => $event->id,
-                    'linkable_type' => \App\Models\Workout::class,
-                    'linkable_id' => $validated['workout_id'],
-                    'order' => 0,
-                ]);
-            }
-
-            // Lier les exercices si présents
-            if (!empty($validated['exercice_ids']) && is_array($validated['exercice_ids'])) {
-                foreach ($validated['exercice_ids'] as $index => $exerciceId) {
-                    EventLinkable::create([
-                        'event_id' => $event->id,
-                        'linkable_type' => \App\Models\Exercice::class,
-                        'linkable_id' => $exerciceId,
-                        'order' => $index + 1,
-                    ]);
-                }
-            }
-
-            DB::commit();
-
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'event' => $event->load('linkables.linkable'),
-                    'message' => 'Activité planifiée avec succès'
-                ]);
-            }
-
-            return redirect()->route('user.calendar.index')
-                ->with('success', 'Activité planifiée avec succès');
+                return $event;
+            });
         } catch (\Exception $e) {
-            DB::rollBack();
-            \Log::error('Erreur création événement', [
+            Log::error('Erreur création événement', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
@@ -215,6 +151,17 @@ class CalendarController extends Controller
 
             return back()->withErrors(['error' => 'Erreur lors de la création'])->withInput();
         }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'event' => $event->load('linkables.linkable'),
+                'message' => 'Activité planifiée avec succès'
+            ]);
+        }
+
+        return redirect()->route('user.calendar.index')
+            ->with('success', 'Activité planifiée avec succès');
     }
 
     /**
@@ -224,9 +171,7 @@ class CalendarController extends Controller
     {
         $this->checkPremiumAccess();
 
-        if ($event->user_id !== auth()->id()) {
-            abort(403);
-        }
+        $this->ensureOwner($event);
 
         // Charger toutes les relations
         $event->load([
@@ -261,7 +206,7 @@ class CalendarController extends Controller
 
             return response()->json($sections);
         } catch (\Exception $e) {
-            \Log::error('Erreur getWorkoutSections', ['error' => $e->getMessage()]);
+            Log::error('Erreur getWorkoutSections', ['error' => $e->getMessage()]);
             return response()->json(['error' => 'Erreur lors du chargement'], 500);
         }
     }
@@ -288,7 +233,7 @@ class CalendarController extends Controller
 
             return response()->json($categories);
         } catch (\Exception $e) {
-            \Log::error('Erreur getWorkoutCategories', ['error' => $e->getMessage()]);
+            Log::error('Erreur getWorkoutCategories', ['error' => $e->getMessage()]);
             return response()->json(['error' => 'Erreur lors du chargement'], 500);
         }
     }
@@ -315,7 +260,7 @@ class CalendarController extends Controller
 
             return response()->json($workouts);
         } catch (\Exception $e) {
-            \Log::error('Erreur getWorkouts', ['error' => $e->getMessage()]);
+            Log::error('Erreur getWorkouts', ['error' => $e->getMessage()]);
             return response()->json(['error' => 'Erreur lors du chargement'], 500);
         }
     }
@@ -341,7 +286,7 @@ class CalendarController extends Controller
 
             return response()->json($categories);
         } catch (\Exception $e) {
-            \Log::error('Erreur getExerciceCategories', ['error' => $e->getMessage()]);
+            Log::error('Erreur getExerciceCategories', ['error' => $e->getMessage()]);
             return response()->json(['error' => 'Erreur lors du chargement'], 500);
         }
     }
@@ -380,101 +325,26 @@ class CalendarController extends Controller
 
             return response()->json($exercices);
         } catch (\Exception $e) {
-            \Log::error('Erreur getExercices', ['error' => $e->getMessage()]);
+            Log::error('Erreur getExercices', ['error' => $e->getMessage()]);
             return response()->json(['error' => 'Erreur lors du chargement'], 500);
         }
     }
 
-
-
-
     /**
      * Mettre à jour un événement
      */
-    public function update(Request $request, Event $event)
+    public function update(SaveEventRequest $request, Event $event)
     {
-        $this->checkPremiumAccess();
+        $validated = $request->validated();
+        $validated['color'] = Event::colorForType($validated['type']);
 
-        if ($event->user_id !== auth()->id()) {
-            abort(403);
-        }
-
-        $validated = $request->validate([
-            'discipline' => 'nullable|string|max:200',
-            'title' => 'required|string|max:200',
-            'objective' => 'nullable|string|max:200',
-            'type' => 'required|in:entrainement,rendez-vous,stage,competition,autres',
-            'event_date' => 'required|date',
-            'event_time' => 'required|date_format:H:i',
-            'location' => 'nullable|string|max:200',
-            'description' => 'nullable|string',
-            'remarks' => 'nullable|string',
-            'material' => 'nullable|string',
-            'planned_duration' => 'nullable|string|max:50',
-            'planned_distance' => 'nullable|string|max:50',
-
-            // NOUVEAU : Contenus liés (modifiables)
-            'workout_id' => 'nullable|exists:workouts,id',
-            'exercice_ids' => 'nullable|array',
-            'exercice_ids.*' => 'exists:exercices,id',
-        ]);
-
-        // Mettre à jour la couleur selon le type
-        $validated['color'] = match ($validated['type']) {
-            'entrainement' => '#007bff',
-            'rendez-vous' => '#6c757d',
-            'stage' => '#fd7e14',
-            'competition' => '#ffc107',
-            'autres' => '#6f42c1',
-            default => '#007bff'
-        };
-
-        // Transaction pour tout mettre à jour
-        DB::beginTransaction();
         try {
-            // Mettre à jour l'événement
-            $event->update($validated);
-
-            // SUPPRIMER tous les anciens liens
-            $event->linkables()->delete();
-
-            // CRÉER les nouveaux liens - Workout
-            if (!empty($validated['workout_id'])) {
-                EventLinkable::create([
-                    'event_id' => $event->id,
-                    'linkable_type' => \App\Models\Workout::class,
-                    'linkable_id' => $validated['workout_id'],
-                    'order' => 0,
-                ]);
-            }
-
-            // CRÉER les nouveaux liens - Exercices
-            if (!empty($validated['exercice_ids']) && is_array($validated['exercice_ids'])) {
-                foreach ($validated['exercice_ids'] as $index => $exerciceId) {
-                    EventLinkable::create([
-                        'event_id' => $event->id,
-                        'linkable_type' => \App\Models\Exercice::class,
-                        'linkable_id' => $exerciceId,
-                        'order' => $index + 1,
-                    ]);
-                }
-            }
-
-            DB::commit();
-
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'event' => $event->load('linkables.linkable'),
-                    'message' => 'Activité modifiée avec succès'
-                ]);
-            }
-
-            return redirect()->route('user.calendar.show', $event)
-                ->with('success', 'Activité modifiée avec succès');
+            DB::transaction(function () use ($event, $validated) {
+                $event->update($validated);
+                $event->syncLinkedContents($validated['workout_id'] ?? null, $validated['exercice_ids'] ?? []);
+            });
         } catch (\Exception $e) {
-            DB::rollBack();
-            \Log::error('Erreur mise à jour événement', [
+            Log::error('Erreur mise à jour événement', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
@@ -488,28 +358,25 @@ class CalendarController extends Controller
 
             return back()->withErrors(['error' => 'Erreur lors de la modification'])->withInput();
         }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'event' => $event->load('linkables.linkable'),
+                'message' => 'Activité modifiée avec succès'
+            ]);
+        }
+
+        return redirect()->route('user.calendar.show', $event)
+            ->with('success', 'Activité modifiée avec succès');
     }
 
     /**
      * Finaliser un événement (après réalisation)
      */
-    public function complete(Request $request, Event $event)
+    public function complete(CompleteEventRequest $request, Event $event)
     {
-        $this->checkPremiumAccess();
-
-        if ($event->user_id !== auth()->id()) {
-            abort(403);
-        }
-
-        $validated = $request->validate([
-            'effort_feeling' => 'required|integer|min:1|max:10',
-            'objective_achieved' => 'required|in:not_achieved,achieved,exceeded',
-            'actual_duration' => 'nullable|string|max:50',
-            'actual_distance' => 'nullable|string|max:50',
-            'weather_conditions' => 'nullable|in:sunny,cloudy,rainy,windy,cold,hot',
-            'pain_discomfort' => 'nullable|string',
-        ]);
-
+        $validated = $request->validated();
         $validated['status'] = 'completed';
 
         $event->update($validated);
@@ -527,9 +394,7 @@ class CalendarController extends Controller
     {
         $this->checkPremiumAccess();
 
-        if ($event->user_id !== auth()->id()) {
-            abort(403);
-        }
+        $this->ensureOwner($event);
 
         $event->update(['status' => 'cancelled']);
 
@@ -546,9 +411,7 @@ class CalendarController extends Controller
     {
         $this->checkPremiumAccess();
 
-        if ($event->user_id !== auth()->id()) {
-            abort(403);
-        }
+        $this->ensureOwner($event);
 
         $event->delete();
 
@@ -673,7 +536,7 @@ class CalendarController extends Controller
 
             return response()->json($items);
         } catch (\Exception $e) {
-            \Log::error('Erreur getLinkable', [
+            Log::error('Erreur getLinkable', [
                 'type' => $type,
                 'error' => $e->getMessage(),
                 'line' => $e->getLine(),
