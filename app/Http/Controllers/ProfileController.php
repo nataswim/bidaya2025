@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Requests\UpdateProfileRequest;
+use App\Services\AccountDeletionService;
 
 class ProfileController extends Controller
 {
@@ -109,5 +110,36 @@ class ProfileController extends Controller
 
         return redirect()->route('user.profile.edit')
             ->with('success', 'Profil mis A jour avec succes.');
+    }
+
+    /**
+     * Suppression du compte par le membre lui-même (RGPD)
+     */
+    public function destroyUserAccount(Request $request, AccountDeletionService $deletionService)
+    {
+        $request->validateWithBag('userDeletion', [
+            'password' => ['required', 'current_password'],
+        ], [
+            'password.required' => 'Veuillez saisir votre mot de passe pour confirmer.',
+            'password.current_password' => 'Le mot de passe est incorrect.',
+        ]);
+
+        $user = $request->user();
+
+        // Un compte administrateur ou éditeur ne peut pas être supprimé depuis l'espace membre
+        if ($user->hasRole('admin') || $user->hasRole('editor')) {
+            return redirect()->route('user.profile.edit')
+                ->with('error', 'Un compte administrateur ou éditeur ne peut pas être supprimé depuis cet espace.');
+        }
+
+        Auth::logout();
+
+        $deletionService->delete($user);
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('home')
+            ->with('success', 'Votre compte et vos données personnelles ont été supprimés.');
     }
 }

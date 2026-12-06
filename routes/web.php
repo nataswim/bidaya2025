@@ -261,6 +261,9 @@ Route::middleware(['auth'])->prefix('user')->name('user.')->group(function () {
     
     // NOUVELLE ROUTE pour traiter la mise A jour du profil
     Route::put('profile', [ProfileController::class, 'updateUserProfile'])->name('profile.update');
+
+    // Suppression du compte par le membre (RGPD)
+    Route::delete('profile', [ProfileController::class, 'destroyUserAccount'])->name('profile.destroy');
 // Dans le groupe Route::middleware(['auth'])->prefix('user')->name('user.')->group(function () {
     
 // Calendar routes

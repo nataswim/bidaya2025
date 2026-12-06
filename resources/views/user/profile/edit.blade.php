@@ -238,6 +238,45 @@
                     </div>
                 </form>
             </div>
+
+            {{-- Suppression du compte (RGPD) --}}
+            @unless(auth()->user()->hasRole('admin') || auth()->user()->hasRole('editor'))
+                <div class="card border-danger border-opacity-25 shadow-sm mt-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-semibold text-danger mb-2">
+                            <i class="fas fa-user-times me-2"></i>Supprimer mon compte
+                        </h5>
+                        <p class="text-muted small mb-3">
+                            Vos carnets, votre calendrier et vos informations personnelles seront définitivement supprimés.
+                            Les paiements sont conservés de façon anonyme pour des raisons comptables.
+                            Cette action est irréversible.
+                        </p>
+
+                        @if($errors->userDeletion->any())
+                            <div class="alert alert-danger py-2 small">{{ $errors->userDeletion->first('password') }}</div>
+                        @endif
+
+                        <form method="POST" action="{{ route('user.profile.destroy') }}"
+                              onsubmit="return confirm('Confirmez-vous la suppression définitive de votre compte ?');">
+                            @csrf
+                            @method('DELETE')
+
+                            <div class="row g-2 align-items-end">
+                                <div class="col-md-8">
+                                    <label for="delete_password" class="form-label small fw-semibold">Mot de passe actuel</label>
+                                    <input type="password" name="password" id="delete_password"
+                                           class="form-control" autocomplete="current-password" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <button type="submit" class="btn btn-outline-danger w-100">
+                                        <i class="fas fa-trash-alt me-2"></i>Supprimer
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            @endunless
         </div>
     </div>
 </div>
