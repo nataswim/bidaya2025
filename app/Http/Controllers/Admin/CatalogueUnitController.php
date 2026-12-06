@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\CatalogueUnit;
+use App\Models\CatalogueUnitContent;
 use App\Models\CatalogueModule;
 use App\Models\CatalogueSection;
 use App\Models\Post;
@@ -16,6 +17,7 @@ use App\Models\EbookFile;
 use App\Http\Requests\StoreCatalogueUnitRequest;
 use App\Http\Requests\UpdateCatalogueUnitRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use App\Http\Requests\AddMultipleCatalogueUnitContentsRequest;
 
 /**
@@ -42,7 +44,6 @@ class CatalogueUnitController extends Controller
         $sectionId = $request->input('section');
         $contentType = $request->input('content_type');
 
-        $query = CatalogueUnit::with(['module.section', 'unitable']);
         $query = CatalogueUnit::with(['module.section', 'contents.contentable']);
         if ($search) {
             $query->where(function ($q) use ($search) {
@@ -198,12 +199,6 @@ class CatalogueUnitController extends Controller
         return back()->with('error', 'Aucun contenu n\'a pu être ajouté. ' . implode(', ', $errors));
     }
 
-
-
-
-
-
-
     // Nouvelle méthode pour supprimer un contenu
     public function removeContent(CatalogueUnit $catalogueUnit, CatalogueUnitContent $content)
     {
@@ -247,10 +242,6 @@ class CatalogueUnitController extends Controller
         return view('admin.catalogue-units.create', compact('sections', 'modules'));
     }
 
-
-
-
-
     public function store(StoreCatalogueUnitRequest $request)
     {
         $this->checkAdminAccess();
@@ -259,7 +250,7 @@ class CatalogueUnitController extends Controller
 
         // Générer le slug si non fourni
         if (empty($data['slug'])) {
-            $data['slug'] = \Str::slug($data['title']);
+            $data['slug'] = Str::slug($data['title']);
         }
 
         // Créer l'unité
@@ -269,15 +260,7 @@ class CatalogueUnitController extends Controller
         if ($request->has('contents')) {
             foreach ($request->contents as $contentData) {
                 if (!empty($contentData['contentable_type']) && !empty($contentData['contentable_id'])) {
-                    $unit->contents()->create([
-                        'contentable_type' => $contentData['contentable_type'],
-                        'contentable_id' => $contentData['contentable_id'],
-                        'custom_title' => $contentData['custom_title'] ?? null,
-                        'custom_description' => $contentData['custom_description'] ?? null,
-                        'duration_minutes' => $contentData['duration_minutes'] ?? null,
-                        'order' => $contentData['order'] ?? 1,
-                        'is_required' => isset($contentData['is_required']) ? true : false,
-                    ]);
+                    $unit->contents()->create($this->contentAttributes($contentData));
                 }
             }
         }
@@ -292,10 +275,6 @@ class CatalogueUnitController extends Controller
         return redirect()->route('admin.catalogue-units.index')
             ->with('success', 'Unité créée avec succès.');
     }
-
-
-
-
 
     public function show(CatalogueUnit $catalogueUnit)
     {
@@ -322,10 +301,6 @@ class CatalogueUnitController extends Controller
         return view('admin.catalogue-units.edit', compact('catalogueUnit', 'unit', 'sections', 'modules'));
     }
 
-
-
-
-
     public function update(UpdateCatalogueUnitRequest $request, CatalogueUnit $catalogueUnit)
     {
         $this->checkAdminAccess();
@@ -334,7 +309,7 @@ class CatalogueUnitController extends Controller
 
         // Gérer le slug
         if (empty($data['slug'])) {
-            $data['slug'] = \Str::slug($data['title']);
+            $data['slug'] = Str::slug($data['title']);
         }
 
         // Mettre à jour l'unité
@@ -351,27 +326,11 @@ class CatalogueUnitController extends Controller
                         // Mettre à jour le contenu existant
                         $catalogueUnit->contents()
                             ->where('id', $contentData['id'])
-                            ->update([
-                                'contentable_type' => $contentData['contentable_type'],
-                                'contentable_id' => $contentData['contentable_id'],
-                                'custom_title' => $contentData['custom_title'] ?? null,
-                                'custom_description' => $contentData['custom_description'] ?? null,
-                                'duration_minutes' => $contentData['duration_minutes'] ?? null,
-                                'order' => $contentData['order'] ?? 1,
-                                'is_required' => isset($contentData['is_required']) ? true : false,
-                            ]);
+                            ->update($this->contentAttributes($contentData));
                         $existingIds[] = $contentData['id'];
                     } else {
                         // Créer un nouveau contenu
-                        $newContent = $catalogueUnit->contents()->create([
-                            'contentable_type' => $contentData['contentable_type'],
-                            'contentable_id' => $contentData['contentable_id'],
-                            'custom_title' => $contentData['custom_title'] ?? null,
-                            'custom_description' => $contentData['custom_description'] ?? null,
-                            'duration_minutes' => $contentData['duration_minutes'] ?? null,
-                            'order' => $contentData['order'] ?? 1,
-                            'is_required' => isset($contentData['is_required']) ? true : false,
-                        ]);
+                        $newContent = $catalogueUnit->contents()->create($this->contentAttributes($contentData));
                         $existingIds[] = $newContent->id;
                     }
                 }
@@ -396,10 +355,6 @@ class CatalogueUnitController extends Controller
         return redirect()->route('admin.catalogue-units.index')
             ->with('success', 'Unité mise à jour avec succès.');
     }
-
-
-
-
 
     public function destroy(CatalogueUnit $catalogueUnit)
     {
@@ -447,32 +402,34 @@ class CatalogueUnitController extends Controller
             return response()->json([]);
         }
 
-        $content = [];
-
-        switch ($contentType) {
-            case 'App\Models\Post':
-                $content = Post::published()->get(['id', 'name as title', 'slug']);
-                break;
-            case 'App\Models\Video':
-                $content = Video::where('is_published', true)->get(['id', 'title', 'slug']);
-                break;
-            case 'App\Models\Downloadable':
-                $content = Downloadable::where('is_active', true)->get(['id', 'title', 'slug']);
-                break;
-            case 'App\Models\Fiche':
-                $content = Fiche::published()->get(['id', 'title', 'slug']);
-                break;
-            case 'App\Models\Exercice':
-                $content = Exercice::where('is_active', true)->get(['id', 'name as title', 'slug']);
-                break;
-            case 'App\Models\Workout':
-                $content = Workout::where('is_active', true)->get(['id', 'name as title', 'slug']);
-                break;
-            case 'App\Models\EbookFile':
-                $content = EbookFile::get(['id', 'title', 'slug']);
-                break;
-        }
+        // Liste {id, title} selon le type, avec les colonnes réelles de chaque table
+        $content = match ($contentType) {
+            'App\Models\Post' => Post::published()->get(['id', 'name as title', 'slug']),
+            'App\Models\Video' => Video::where('is_published', true)->get(['id', 'title', 'slug']),
+            'App\Models\Downloadable' => Downloadable::where('status', 'active')->get(['id', 'title', 'slug']),
+            'App\Models\Fiche' => Fiche::published()->get(['id', 'title', 'slug']),
+            'App\Models\Exercice' => Exercice::where('is_active', true)->get(['id', 'titre as title']),
+            'App\Models\Workout' => Workout::get(['id', 'title', 'slug']),
+            'App\Models\EbookFile' => EbookFile::get(['id', 'name as title']),
+            default => [],
+        };
 
         return response()->json($content);
+    }
+
+    /**
+     * Attributs d'un contenu d'unité à partir d'une ligne du formulaire
+     */
+    private function contentAttributes(array $contentData): array
+    {
+        return [
+            'contentable_type' => $contentData['contentable_type'],
+            'contentable_id' => $contentData['contentable_id'],
+            'custom_title' => $contentData['custom_title'] ?? null,
+            'custom_description' => $contentData['custom_description'] ?? null,
+            'duration_minutes' => $contentData['duration_minutes'] ?? null,
+            'order' => $contentData['order'] ?? 1,
+            'is_required' => isset($contentData['is_required']),
+        ];
     }
 }
