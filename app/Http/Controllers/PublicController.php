@@ -8,6 +8,7 @@ use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ContactFormMail;
+use App\Services\SiteStatsService;
 
 
 class PublicController extends Controller
@@ -134,9 +135,9 @@ public function cookies()
 {
     return view('public.cookies');
 }
-public function features()
+public function features(SiteStatsService $siteStats)
 {
-    return view('public.features');
+    return view('public.features', $siteStats->counts());
 }
 public function legal()
 {
@@ -150,9 +151,16 @@ public function pricing()
 {
     return view('public.pricing');
 }
-public function guide()
+public function guide(SiteStatsService $siteStats)
 {
-    return view('public.guide');
+    $counts = $siteStats->counts();
+
+    return view('public.guide', [
+        'totalExercices' => $counts['exercicesCount'],
+        'totalDownloads' => $counts['totalDownloads'],
+        'totalFiches' => $counts['fichesPublishedCount'],
+        'publicFiches' => $counts['fichesCount'],
+    ]);
 }
 public function guideplanif()
 {

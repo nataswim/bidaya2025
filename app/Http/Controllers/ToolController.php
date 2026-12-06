@@ -52,7 +52,7 @@ class ToolController extends Controller
     }
     public function onermCalculator()
     {
-        return view('public.tools.onermCalculator');
+        return view('public.tools.onermcalculator');
     }
     public function runningPlanner()
     {

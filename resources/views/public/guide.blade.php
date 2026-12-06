@@ -191,9 +191,6 @@
             <i class="fas fa-dumbbell text-success" style="font-size: 3rem;"></i>
             <h2 class="mt-3 display-5 fw-bold">Exercices & Préparation physique</h2>
             <p class="text-muted lead">
-                @php
-                $totalExercices = \App\Models\Exercice::where('is_active', true)->count();
-                @endphp
                 {{ $totalExercices }} exercices détaillés avec techniques et conseils
             </p>
         </div>
@@ -297,9 +294,6 @@
             <i class="fas fa-book-reader text-primary" style="font-size: 3rem;"></i>
             <h2 class="mt-3 display-5 fw-bold">Bibliothèque eBooks & Documents</h2>
             <p class="text-muted lead">
-                @php
-                $totalDownloads = \App\Models\Downloadable::where('status', 'active')->count();
-                @endphp
                 {{ $totalDownloads }} ressources à télécharger
             </p>
         </div>
@@ -379,10 +373,6 @@
             <i class="fas fa-file-alt text-info" style="font-size: 3rem;"></i>
             <h2 class="mt-3 display-5 fw-bold">Fiches techniques</h2>
             <p class="text-muted lead">
-                @php
-                $totalFiches = \App\Models\Fiche::where('is_published', true)->count();
-                $publicFiches = \App\Models\Fiche::where('is_published', true)->where('visibility', 'public')->count();
-                @endphp
                 {{ $totalFiches }} fiches pratiques • {{ $publicFiches }} gratuites
             </p>
         </div>

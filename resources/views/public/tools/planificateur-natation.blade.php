@@ -740,15 +740,6 @@
             </a>
         </div>
         
-        @php
-            $latestPosts = App\Models\Post::with('category')
-                ->where('status', 'published')
-                ->whereNotNull('published_at')
-                ->where('published_at', '<=', now())
-                ->orderBy('published_at', 'desc')
-                ->limit(3)
-                ->get();
-        @endphp
         
         @if($latestPosts->count() > 0)
             <div class="row g-4">

@@ -2,14 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\DownloadCategory;
 use App\Models\Downloadable;
 use App\Models\Exercice;
 use App\Models\Fiche;
-use App\Models\FichesCategory;
 use App\Models\Post;
 use App\Models\Workout;
-use App\Models\WorkoutSection;
+use App\Services\SiteStatsService;
 use Illuminate\Support\Facades\Cache;
 
 class HomeController extends Controller
@@ -19,7 +17,7 @@ class HomeController extends Controller
      */
     public const CACHE_KEY = 'home.data';
 
-    public function __invoke()
+    public function __invoke(SiteStatsService $siteStats)
     {
         $data = Cache::remember(self::CACHE_KEY, now()->addMinutes(10), function () {
             return [
@@ -55,17 +53,9 @@ class HomeController extends Controller
                     ->limit(4)
                     ->get(),
 
-                // Compteurs
-                'workoutSectionsCount' => WorkoutSection::where('is_active', true)->count(),
-                'workoutsCount' => Workout::count(),
-                'exercicesCount' => Exercice::where('is_active', true)->count(),
-                'fichesCount' => Fiche::where('is_published', true)->where('visibility', 'public')->count(),
-                'fichesCategoriesCount' => FichesCategory::where('is_active', true)->count(),
-                'totalDownloads' => Downloadable::where('status', 'active')->count(),
-                'downloadCategoriesCount' => DownloadCategory::where('status', 'active')->count(),
             ];
         });
 
-        return view('public.home', $data);
+        return view('public.home', array_merge($data, $siteStats->counts()));
     }
 }
