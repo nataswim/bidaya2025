@@ -140,8 +140,8 @@ class AITextController extends Controller
         // Sauvegarder le provider actif
         Setting::set('ai_text_provider', $request->input('provider'), 'string', 'aitext');
         
-        // Sauvegarder la clé API pour ce provider spécifique
-        Setting::set('ai_text_api_key_' . $request->input('provider'), $request->input('api_key'), 'string', 'aitext');
+        // Sauvegarder la clé API pour ce provider spécifique (chiffrée en base)
+        Setting::set('ai_text_api_key_' . $request->input('provider'), $request->input('api_key'), 'encrypted', 'aitext');
         
         // Sauvegarder les autres paramètres
         Setting::set('ai_text_model', $request->input('model'), 'string', 'aitext');
