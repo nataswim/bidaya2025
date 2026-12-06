@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Plateforme Sportive pour tous - Natation & Triathlon')
-@section('meta_description', 'Decouvrez notre plateforme dediee A la natation et au triathlon avec articles, plans d\'entrainement, fiches techniques et videos. Rejoignez notre communaute de nageurs, triathletes et coachs.')
+@section('meta_description', 'Découvrez notre plateforme dédiée à la natation et au triathlon : articles, plans d\'entraînement, fiches techniques et vidéos. Rejoignez notre communauté de nageurs, triathlètes et coachs.')
 
 @section('content')
 <!--  Section avec Video Background -->

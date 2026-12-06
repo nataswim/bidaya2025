@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'A propos')
+@section('meta_description', 'Découvrez Nataswim : notre mission, notre histoire et l\'équipe qui accompagne nageurs, triathlètes et coachs avec des contenus et des outils d\'entraînement.')
 
 @section('content')
 

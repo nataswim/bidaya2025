@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Politique de Cookies')
+@section('meta_description', 'Politique de cookies de Nataswim : types de cookies utilisés, finalités, données collectées et moyens de gérer vos préférences.')
 
 @section('content')
 

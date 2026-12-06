@@ -1,41 +1,94 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    
+
+    @php
+        // Valeurs SEO communes : chaque page peut les remplacer avec @section(...)
+        $seoAbsolute = fn ($path) => \Illuminate\Support\Str::startsWith($path, ['http://', 'https://']) ? $path : url($path);
+
+        $seoTitle = trim($__env->yieldContent('title', 'Accueil')) . ' - ' . config('app.name');
+        $seoDescription = trim($__env->yieldContent('meta_description', "Plateforme complète d'entraînement sportif avec programmes, exercices, outils de calcul et ressources pour tous niveaux"));
+
+        $ogTitle = $__env->hasSection('og_title') ? trim($__env->yieldContent('og_title')) : $seoTitle;
+        $ogDescription = $__env->hasSection('og_description') ? trim($__env->yieldContent('og_description')) : $seoDescription;
+        $ogImage = $seoAbsolute(trim($__env->yieldContent('og_image', asset('assets/images/team/nataswim-application-banner-4.jpg'))));
+
+        $twitterTitle = $__env->hasSection('twitter_title') ? trim($__env->yieldContent('twitter_title')) : $ogTitle;
+        $twitterDescription = $__env->hasSection('twitter_description') ? trim($__env->yieldContent('twitter_description')) : $ogDescription;
+        $twitterImage = $__env->hasSection('twitter_image') ? $seoAbsolute(trim($__env->yieldContent('twitter_image'))) : $ogImage;
+
+        // Données structurées communes à tout le site (Organisation + Site web avec recherche)
+        $seoSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Organization',
+                    '@id' => url('/') . '#organization',
+                    'name' => config('app.name'),
+                    'url' => url('/'),
+                    'logo' => asset('assets/images/team/nataswim_app_logo_3.png'),
+                ],
+                [
+                    '@type' => 'WebSite',
+                    '@id' => url('/') . '#website',
+                    'url' => url('/'),
+                    'name' => config('app.name'),
+                    'inLanguage' => 'fr-FR',
+                    'publisher' => ['@id' => url('/') . '#organization'],
+                    'potentialAction' => [
+                        '@type' => 'SearchAction',
+                        'target' => [
+                            '@type' => 'EntryPoint',
+                            'urlTemplate' => route('search') . '?q={search_term_string}',
+                        ],
+                        'query-input' => 'required name=search_term_string',
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+
     {{-- Title --}}
-    <title>@yield('title', 'Accueil') - {{ config('app.name') }}</title>
-    
+    <title>{!! $seoTitle !!}</title>
+
     {{-- SEO Meta --}}
-    <meta name="description" content="@yield('meta_description', 'Plateforme complète d\'entraînement sportif avec programmes, exercices, outils de calcul et ressources pour tous niveaux')">
+    <meta name="description" content="{!! $seoDescription !!}">
     <meta name="keywords" content="@yield('meta_keywords', 'entraînement sportif, natation, musculation, plans d\'entraînement, exercices, outils calcul, performance sportive')">
-    
+    @hasSection('robots')
+    <meta name="robots" content="@yield('robots')">
+    @endif
+
     {{-- Open Graph / Facebook Meta Tags --}}
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:site_name" content="{{ config('app.name') }}">
-    <meta property="og:title" content="@yield('og_title', 'Sport Net Systèmes - Plateforme d\'entraînement sportif')">
-    <meta property="og:description" content="@yield('og_description', 'Plateforme complète d\'entraînement sportif avec programmes, exercices, outils de calcul et ressources pour tous niveaux')">
+    <meta property="og:title" content="{!! $ogTitle !!}">
+    <meta property="og:description" content="{!! $ogDescription !!}">
     <meta property="og:url" content="@yield('og_url', url()->current())">
-    <meta property="og:image" content="@yield('og_image', asset('assets/images/team/nataswim-application-banner-4.jpg'))">
-    <meta property="og:image:secure_url" content="@yield('og_image', asset('assets/images/team/nataswim-application-banner-4.jpg'))">
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:secure_url" content="{{ $ogImage }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="@yield('og_image_alt', 'Sport Net Systèmes - Plateforme d\'entraînement sportif')">
+    <meta property="og:image:alt" content="{!! $__env->hasSection('og_image_alt') ? trim($__env->yieldContent('og_image_alt')) : $ogTitle !!}">
     <meta property="og:locale" content="fr_FR">
     <meta property="fb:pages" content="Sports.Ressources">
-    
+
     {{-- Twitter Card Meta Tags --}}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('twitter_title', 'Sport Net Systèmes - Plateforme d\'entraînement sportif')">
-    <meta name="twitter:description" content="@yield('twitter_description', 'Plateforme complète d\'entraînement sportif avec programmes et outils')">
-    <meta name="twitter:image" content="@yield('twitter_image', asset('assets/images/team/nataswim-application-banner-4.jpg'))">
-    <meta name="twitter:image:alt" content="@yield('twitter_image_alt', 'Sport Net Systèmes')">
-    
+    <meta name="twitter:title" content="{!! $twitterTitle !!}">
+    <meta name="twitter:description" content="{!! $twitterDescription !!}">
+    <meta name="twitter:image" content="{{ $twitterImage }}">
+    <meta name="twitter:image:alt" content="{!! $__env->hasSection('twitter_image_alt') ? trim($__env->yieldContent('twitter_image_alt')) : $twitterTitle !!}">
+
     {{-- Canonical URL --}}
     <link rel="canonical" href="@yield('canonical', url()->current())">
-    
+
+    {{-- Données structurées (JSON-LD) --}}
+    <script type="application/ld+json">{!! json_encode($seoSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    @stack('structured_data')
+
     {{-- Favicon --}}
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     

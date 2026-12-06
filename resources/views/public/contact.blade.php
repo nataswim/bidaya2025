@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Contactez-nous')
+@section('meta_description', 'Une question sur Nataswim, nos plans d\'entraînement ou votre compte ? Écrivez à notre équipe via le formulaire de contact, nous vous répondons rapidement.')
 
 @section('content')
 

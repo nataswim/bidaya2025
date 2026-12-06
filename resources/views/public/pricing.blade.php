@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Plans d\'inscription')
+@section('meta_description', 'Formules premium Nataswim de 3, 6 et 12 mois : accédez à tous les plans d\'entraînement, fiches techniques, exercices et vidéos.')
 
 @section('content')
 

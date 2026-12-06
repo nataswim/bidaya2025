@@ -2,13 +2,37 @@
 
 {{-- SEO Meta --}}
 @section('title', $fiche->title)
-@section('meta_description', strip_tags($fiche->short_description))
+@section('meta_description', Str::limit(strip_tags($fiche->short_description), 160))
 
 {{-- Open Graph / Facebook --}}
 @section('og_type', 'article')
 @section('og_title', $fiche->title)
-@section('og_description', strip_tags($fiche->short_description))
+@section('og_description', Str::limit(strip_tags($fiche->short_description), 200))
 @section('og_url', route('public.fiches.show', [$category, $fiche]))
+
+{{-- Données structurées : article --}}
+@push('structured_data')
+@php
+    $articleSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Article',
+        'headline' => \Illuminate\Support\Str::limit($fiche->title, 110, ''),
+        'description' => \Illuminate\Support\Str::limit(strip_tags($fiche->short_description), 160),
+        'mainEntityOfPage' => route('public.fiches.show', [$category, $fiche]),
+        'datePublished' => optional($fiche->published_at)->toIso8601String(),
+        'dateModified' => optional($fiche->updated_at)->toIso8601String(),
+        'author' => $fiche->created_by_name
+            ? ['@type' => 'Person', 'name' => $fiche->created_by_name]
+            : ['@id' => url('/') . '#organization'],
+        'publisher' => ['@id' => url('/') . '#organization'],
+        'inLanguage' => 'fr-FR',
+    ];
+    if ($fiche->image) {
+        $articleSchema['image'] = url($fiche->image);
+    }
+@endphp
+<script type="application/ld+json">{!! json_encode(array_filter($articleSchema), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endpush
 @if($fiche->image)
     @section('og_image', $fiche->image)
     @section('og_image_alt', $fiche->title)

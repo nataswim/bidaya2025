@@ -2,12 +2,12 @@
 
 {{-- SEO Meta --}}
 @section('title', $video->title)
-@section('meta_description', $video->description ?? 'Regardez cette vidéo sur ' . config('app.name'))
+@section('meta_description', $video->description ? Str::limit(strip_tags($video->description), 160) : 'Regardez cette vidéo sur ' . config('app.name'))
 
 {{-- Open Graph / Facebook --}}
 @section('og_type', 'video.other')
 @section('og_title', $video->title)
-@section('og_description', $video->description ?? 'Regardez cette vidéo')
+@section('og_description', $video->description ? Str::limit(strip_tags($video->description), 200) : 'Regardez cette vidéo')
 @section('og_url', route('public.videos.show', $video))
 @if($video->thumbnail)
 @section('og_image', $video->thumbnail)

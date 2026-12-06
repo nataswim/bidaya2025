@@ -21,6 +21,30 @@
 @if($post->image)
 @section('twitter_image', $post->image)
 @section('twitter_image_alt', $post->name)
+
+{{-- Données structurées : article --}}
+@push('structured_data')
+@php
+    $articleSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Article',
+        'headline' => \Illuminate\Support\Str::limit($post->name, 110, ''),
+        'description' => \Illuminate\Support\Str::limit(strip_tags($post->meta_description ?: ($post->intro ?: $post->content)), 160),
+        'mainEntityOfPage' => route('public.show', $post),
+        'datePublished' => optional($post->published_at)->toIso8601String(),
+        'dateModified' => optional($post->updated_at)->toIso8601String(),
+        'author' => $post->created_by_name
+            ? ['@type' => 'Person', 'name' => $post->created_by_name]
+            : ['@id' => url('/') . '#organization'],
+        'publisher' => ['@id' => url('/') . '#organization'],
+        'inLanguage' => 'fr-FR',
+    ];
+    if ($post->image) {
+        $articleSchema['image'] = url($post->image);
+    }
+@endphp
+<script type="application/ld+json">{!! json_encode(array_filter($articleSchema), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endpush
 @endif
 
 @section('content')

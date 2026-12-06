@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Recherche' . ($query ? ' : ' . $query : ''))
+@section('robots', 'noindex, follow')
 
 @section('content')
 <div class="container py-5">

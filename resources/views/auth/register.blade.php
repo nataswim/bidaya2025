@@ -1,5 +1,8 @@
 @extends('layouts.public')
 
+@section('title', 'Inscription')
+@section('meta_description', 'Créez votre compte Nataswim et accédez aux contenus d\'entraînement en natation, triathlon et préparation physique.')
+
 @section('content')
 <div class="min-vh-100 d-flex align-items-center bg-light py-5">
     <div class="container">

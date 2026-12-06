@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Carte Anatomique - Exercices par Muscle')
+@section('meta_description', 'Carte anatomique interactive : choisissez un muscle et découvrez les exercices de renforcement adaptés à la natation, au triathlon et à la préparation physique.')
 
 @section('content')
 <div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-8">

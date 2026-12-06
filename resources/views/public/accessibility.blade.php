@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Déclaration d\'Accessibilité')
+@section('meta_description', 'Déclaration d\'accessibilité de Nataswim : nos engagements, le niveau de conformité du site et les technologies d\'assistance compatibles.')
 
 @section('content')
 

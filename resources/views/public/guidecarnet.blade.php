@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Guide - Carnets Personnalisés')
+@section('meta_description', 'Guide des carnets personnalisés : créez vos carnets, enregistrez articles, fiches, exercices et vidéos, et organisez votre entraînement sur Nataswim.')
 
 @section('content')
 

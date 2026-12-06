@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Mentions Légales')
+@section('meta_description', 'Mentions légales du site Nataswim : éditeur, hébergement, propriété intellectuelle et coordonnées de contact.')
 
 @section('content')
 

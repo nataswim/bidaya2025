@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Guide - Calendrier d\'Activités')
+@section('meta_description', 'Guide du calendrier d\'activités : planifiez vos séances, suivez entraînements et compétitions, et organisez votre saison avec Nataswim.')
 
 @section('content')
 

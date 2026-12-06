@@ -1,5 +1,8 @@
 @extends('layouts.public')
 
+@section('title', 'Connexion')
+@section('meta_description', 'Connectez-vous à votre espace Nataswim pour retrouver vos carnets, votre calendrier d\'entraînement et tous vos contenus.')
+
 
 @section('content')
 <div class="d-flex align-items-center bg-light">

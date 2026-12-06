@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Fonctionnalités')
+@section('meta_description', 'Toutes les fonctionnalités de Nataswim : articles, fiches techniques, exercices, plans d\'entraînement, vidéos, carnets personnels et outils de calcul.')
 
 @section('content')
 

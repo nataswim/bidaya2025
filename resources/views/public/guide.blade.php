@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Guide d\'utilisation')
+@section('meta_description', 'Guide d\'utilisation de Nataswim : prise en main de la plateforme, bibliothèque de vidéos, exercices, préparation physique et fonctionnalités principales.')
 
 @section('content')
 
