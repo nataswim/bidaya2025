@@ -587,3 +587,6 @@ Route::prefix('catalogue-units/{catalogueUnit}')->name('catalogue-units.')->grou
 });
 
 });
+
+// ========== WEBHOOK STRIPE (appelé par Stripe, hors authentification) ==========
+Route::post('/stripe/webhook', \App\Http\Controllers\StripeWebhookController::class)->name('stripe.webhook');

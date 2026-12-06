@@ -15,7 +15,7 @@ class User extends Authenticatable
         'name', 'email', 'password', 'username', 'first_name', 'last_name',
         'role_id', 'avatar', 'bio', 'phone', 'date_of_birth', 'status',
         'last_login_at', 'last_login_ip', 'login_count', 'preferences',
-        'locale', 'timezone',
+        'locale', 'timezone', 'premium_until',
     ];
 
     protected $hidden = [
@@ -28,6 +28,7 @@ class User extends Authenticatable
         'date_of_birth' => 'date',
         'last_login_at' => 'datetime',
         'preferences' => 'array',
+        'premium_until' => 'datetime',
     ];
 
     // Definir des valeurs par defaut

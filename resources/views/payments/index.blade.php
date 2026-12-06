@@ -79,7 +79,7 @@
                             </li>
                         </ul>
                         <!-- Plan 12 mois -->
-                        <a href="https://buy.stripe.com/dRm28r5AOfEDaHn0JxgnK02"
+                        <a href="https://buy.stripe.com/dRm28r5AOfEDaHn0JxgnK02?client_reference_id={{ auth()->id() }}&prefilled_email={{ urlencode(auth()->user()->email) }}"
                             class="btn btn-success btn-lg w-100"
                             target="_blank">
                             <i class="fas fa-credit-card me-2"></i>S'inscrire pour 12 mois
@@ -132,7 +132,7 @@
                             </li>
                         </ul>
                         <!-- Plan 6 mois -->
-                        <a href="https://buy.stripe.com/6oU9AT7IW8cbeXD1NBgnK01"
+                        <a href="https://buy.stripe.com/6oU9AT7IW8cbeXD1NBgnK01?client_reference_id={{ auth()->id() }}&prefilled_email={{ urlencode(auth()->user()->email) }}"
                             class="btn btn-outline-primary btn-lg w-100"
                             target="_blank">
                             <i class="fas fa-credit-card me-2"></i>S'inscrire pour 6 mois
@@ -186,7 +186,7 @@
                                 </li>
                             </ul>
                             <!-- Plan 3 mois -->
-                            <a href="https://buy.stripe.com/6oUeVd9R478716NgIvgnK00"
+                            <a href="https://buy.stripe.com/6oUeVd9R478716NgIvgnK00?client_reference_id={{ auth()->id() }}&prefilled_email={{ urlencode(auth()->user()->email) }}"
                                 class="btn btn-outline-primary btn-lg w-100"
                                 target="_blank">
                                 <i class="fas fa-credit-card me-2"></i>S'inscrire pour 3 mois

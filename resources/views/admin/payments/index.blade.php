@@ -197,7 +197,7 @@
                                 @elseif($payment->admin_status === 'approved')
                                     <small class="text-success">
                                         <i class="fas fa-user-check me-1"></i>
-                                        Traite par {{ $payment->processedBy->name }}
+                                        Traite par {{ $payment->processedBy->name ?? 'Stripe (automatique)' }}
                                     </small>
                                 @elseif($payment->admin_status === 'rejected')
                                     <small class="text-danger">
