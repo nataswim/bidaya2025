@@ -98,7 +98,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     {{-- Styles --}}
-    <link href="{{ mix('css/app.css') }}" rel="stylesheet">
+    @vite(['resources/scss/app.scss', 'resources/css/icons.css', 'resources/js/app.js'])
     
         {{-- CSS Social Share --}}
     <link rel="stylesheet" href="{{ asset('css/social-share.css') }}">
@@ -152,7 +152,7 @@
     @include('layouts.partials.public-footer')
     
     {{-- Scripts --}}
-    <script src="{{ mix('js/app.js') }}"></script>
+    {{-- Scripts : chargés par @vite dans <head> --}}
     {{-- Bandeau de partage social --}}
     @include('layouts.partials.social-share')
     

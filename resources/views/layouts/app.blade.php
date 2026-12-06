@@ -6,7 +6,7 @@
     <title>@yield('title', 'Bidaya 2025')</title>
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
-<link href="{{ mix('css/app.css') }}" rel="stylesheet">
+@vite(['resources/scss/app.scss', 'resources/css/icons.css', 'resources/js/app.js'])
 <meta name="msvalidate.01" content="8D79868FFCAC25E19818E1971977FC3F" />
 </head>
 <body class="font-sans antialiased bg-gray-100">
@@ -28,7 +28,7 @@
             @yield('content')
         </main>
     </div>
-    <script src="{{ mix('js/app.js') }}"></script>
+    {{-- Scripts : chargés par @vite dans <head> --}}
 
 </body>
 </html>

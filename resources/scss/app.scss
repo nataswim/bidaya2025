@@ -2,17 +2,17 @@
 @import 'variables';
 
 // Bootstrap
-@import '~bootstrap/scss/bootstrap';
+@import 'bootstrap/scss/bootstrap';
 
 // CoreUI pour l'admin
-@import '~@coreui/coreui/scss/coreui';
+@import '@coreui/coreui/scss/coreui';
 
 // FontAwesome
 // @import '~@fortawesome/fontawesome-free/scss/fontawesome';
 // @import '~@fortawesome/fontawesome-free/scss/solid';
 // @import '~@fortawesome/fontawesome-free/scss/brands';
 
-@import "~@fortawesome/fontawesome-free/css/all.css";
+// FontAwesome : fichier séparé resources/css/icons.css (Vite gère les polices automatiquement)
 
 // Styles personnalises
 @import 'custom';

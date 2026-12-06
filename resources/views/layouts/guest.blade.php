@@ -26,7 +26,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     {{-- Styles --}}
-    <link href="{{ mix('css/app.css') }}" rel="stylesheet">
+    @vite(['resources/scss/app.scss', 'resources/css/icons.css'])
     
         {{-- CSS Social Share --}}
     <link rel="stylesheet" href="{{ asset('css/social-share.css') }}">

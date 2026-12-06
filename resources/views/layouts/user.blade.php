@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <link href="{{ mix('css/app.css') }}" rel="stylesheet">
+    @vite(['resources/scss/app.scss', 'resources/css/icons.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
 <body class="bg-light">
@@ -42,7 +42,7 @@
     
     @include('layouts.partials.user-footer')
     
-    <script src="{{ mix('js/app.js') }}"></script>
+    {{-- Scripts : chargés par @vite dans <head> --}}
     @stack('scripts')
 </body>
 </html>
