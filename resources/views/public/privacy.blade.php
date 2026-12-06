@@ -437,15 +437,15 @@
                                 <tbody>
                                     <tr>
                                         <td><strong>Données de compte</strong></td>
-                                        <td>Pendant la durée de votre compte, puis 3 ans après sa fermeture</td>
+                                        <td>Pendant la durée de votre compte, puis effacées dès la suppression du compte</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Données d'activité</strong></td>
-                                        <td>Pendant la durée de votre compte, puis en version anonymisée</td>
+                                        <td>Pendant la durée de votre compte ; carnets et calendrier supprimés avec le compte, statistiques conservées de façon anonyme</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Données de transaction</strong></td>
-                                        <td>10 ans pour les obligations comptables et fiscales</td>
+                                        <td>10 ans pour les obligations comptables et fiscales, de façon anonyme après la suppression du compte</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Données de communication</strong></td>
@@ -521,7 +521,7 @@
                                     </div>
                                     <h4 class="h6 mb-0">Droit à l'effacement</h4>
                                 </div>
-                                <p class="text-muted small mb-0">Faire supprimer vos données</p>
+                                <p class="text-muted small mb-0">Faire supprimer vos données, directement depuis votre profil (« Supprimer mon compte »)</p>
                             </div>
                         </article>
                     </div>
@@ -596,6 +596,11 @@
                     <p class="mb-3">
                         Pour exercer ces droits, veuillez nous contacter aux coordonnées indiquées à la section 
                         "Nous contacter" ci-dessous.
+                    </p>
+                    <p class="mb-3">
+                        Vous pouvez également supprimer votre compte à tout moment depuis votre profil, rubrique
+                        « Supprimer mon compte ». Vos données personnelles, carnets et calendrier sont alors effacés
+                        immédiatement ; les données de paiement sont conservées de façon anonyme pendant la durée légale.
                     </p>
                     <p class="mb-3 small">
                         Nous répondrons à votre demande dans un délai d'un mois, qui peut être prolongé de deux mois 
