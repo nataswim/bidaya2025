@@ -94,7 +94,7 @@
                     <div class="col-md-6 col-lg-4">
                         <div class="card h-100 border-0 shadow-lg hover-lift">
                             @if($fiche->image)
-                                <img src="{{ $fiche->image }}" 
+                                <img loading="lazy" src="{{ $fiche->image }}" 
                                      class="card-img-top" 
                                      style="height: 220px; object-fit: cover;"
                                      alt="{{ $fiche->title }}">
@@ -177,7 +177,7 @@
         </div>
             @if($category->image)
                 <div class="col-lg text-center mt-4 mt-lg-0">
-                    <img src="{{ $category->image }}" 
+                    <img loading="lazy" src="{{ $category->image }}" 
                          alt="{{ $category->name }}" 
                          style="max-height: 600px;max-width: -webkit-fill-available;">
                 </div>

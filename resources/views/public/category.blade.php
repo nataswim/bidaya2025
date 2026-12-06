@@ -73,7 +73,7 @@
                             <!-- Image de l'article -->
                             <div style="height: 180px; overflow: hidden;">
                                 @if($post->image)
-                                    <img src="{{ $post->image }}" 
+                                    <img loading="lazy" src="{{ $post->image }}" 
                                          alt="{{ $post->name }}"
                                          class="card-img-top"
                                          style="height: 100%; width: 100%; object-fit: cover;">

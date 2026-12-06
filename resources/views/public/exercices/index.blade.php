@@ -181,7 +181,7 @@
                     <div class="col-lg-4 col-md-6">
                         <div class="card border-0 shadow-sm h-100 hover-lift">
                             @if($exercice->image)
-                                <img src="{{ $exercice->image }}" 
+                                <img loading="lazy" src="{{ $exercice->image }}" 
                                      class="card-img-top" 
                                      style="height: 200px; object-fit: cover;" 
                                      alt="{{ $exercice->titre }}">
@@ -313,7 +313,7 @@
 
                 <div class="col-lg text-center mt-4">
                     <a href="{{ route('public.categories.index') }}">
-                        <img src="{{ asset('assets/images/team/nataswim-sport-net-systemes-6.jpg') }}"
+                        <img loading="lazy" src="{{ asset('assets/images/team/nataswim-sport-net-systemes-6.jpg') }}"
                             alt="Guide Nataswim"
                             class="img-fluid rounded-4"
                             style="max-height: 600px;">

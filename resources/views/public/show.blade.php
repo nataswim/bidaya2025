@@ -140,7 +140,7 @@
                             <div class="row align-items-center">
                                 @if($recentPost->image)
                                 <div class="col-auto">
-                                    <img src="{{ $recentPost->image }}"
+                                    <img loading="lazy" src="{{ $recentPost->image }}"
                                         class="rounded"
                                         style="width: 80px; height: 60px; object-fit: cover;"
                                         alt="">
@@ -287,7 +287,7 @@
                     <div class="card h-100 shadow-sm hover-lift border-0">
                         <div style="height: 180px; overflow: hidden;">
                             @if($post->image)
-                            <img src="{{ $post->image }}"
+                            <img loading="lazy" src="{{ $post->image }}"
                                 alt="{{ $post->name }}"
                                 class="card-img-top"
                                 style="height: 100%; width: 100%; object-fit: cover;">

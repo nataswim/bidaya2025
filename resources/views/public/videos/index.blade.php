@@ -133,7 +133,7 @@
                 <div class="card h-100 border-0 shadow-lg hover-lift">
                     @if($video->thumbnail)
                     <div class="position-relative">
-                        <img src="{{ $video->thumbnail }}"
+                        <img loading="lazy" src="{{ $video->thumbnail }}"
                             class="card-img-top"
                             style="height: 220px; object-fit: cover;"
                             alt="{{ $video->title }}">
@@ -252,7 +252,7 @@
 
                     @if($video->thumbnail)
                     <div class="position-relative">
-                        <img src="{{ $video->thumbnail }}"
+                        <img loading="lazy" src="{{ $video->thumbnail }}"
                             class="card-img-top"
                             style="height: 220px; object-fit: cover;"
                             alt="{{ $video->title }}">
@@ -335,7 +335,7 @@
                 <div class="card h-100 border-0 shadow hover-lift">
                     @if($video->thumbnail)
                     <div class="position-relative">
-                        <img src="{{ $video->thumbnail }}"
+                        <img loading="lazy" src="{{ $video->thumbnail }}"
                             class="card-img-top"
                             style="height: 200px; object-fit: cover;"
                             alt="{{ $video->title }}">

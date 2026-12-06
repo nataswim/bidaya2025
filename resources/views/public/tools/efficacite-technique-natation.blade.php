@@ -609,7 +609,7 @@
             <div class="col-lg-4 text-center mt-4 mt-lg-0">
                 <div class="bg-white bg-opacity-10 rounded-circle p-2 d-inline-flex align-items-center justify-content-center" 
                      style="width: 150px; height: 150px; overflow: hidden;">
-                    <img src="{{ asset('assets/images/team/med_Hassan_EL_HAOUAT.png') }}" 
+                    <img loading="lazy" src="{{ asset('assets/images/team/med_Hassan_EL_HAOUAT.png') }}" 
                          alt="Med H El Haouat - Expert en sciences du sport" 
                          class="w-100 h-100 rounded-circle"
                          style="object-fit: cover;">
@@ -656,7 +656,7 @@
                         <div class="card h-100 shadow-sm hover-lift border-0">
                             <div style="height: 180px; overflow: hidden;">
                                 @if($post->image)
-                                    <img src="{{ $post->image }}" 
+                                    <img loading="lazy" src="{{ $post->image }}" 
                                          alt="{{ $post->name }}"
                                          class="card-img-top"
                                          style="height: 100%; width: 100%; object-fit: cover;">

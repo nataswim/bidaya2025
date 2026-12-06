@@ -82,7 +82,7 @@
                         <div class="col-md-6 col-lg-4">
                             <div class="card h-100 shadow-sm">
                                 @if($fiche->image)
-                                    <img src="{{ $fiche->image }}" 
+                                    <img loading="lazy" src="{{ $fiche->image }}" 
                                          class="card-img-top" 
                                          alt="{{ $fiche->title }}"
                                          style="height: 200px; object-fit: cover;">
@@ -121,7 +121,7 @@
                         <div class="col-md-6 col-lg-4">
                             <div class="card h-100 shadow-sm">
                                 @if($video->thumbnail)
-                                    <img src="{{ $video->thumbnail }}" 
+                                    <img loading="lazy" src="{{ $video->thumbnail }}" 
                                          class="card-img-top" 
                                          alt="{{ $video->title }}"
                                          style="height: 200px; object-fit: cover;">

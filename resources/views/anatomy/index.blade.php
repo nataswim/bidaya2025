@@ -172,7 +172,7 @@
                 <div id="view-dos" class="anatomy-view" style="display: none;">
                     <div class="anatomy-wrapper">
                         {{-- SVG de base --}}
-                        <img 
+                        <img loading="lazy" 
                             src="{{ asset('images/anatomy-back.svg') }}" 
                             alt="Vue de dos" 
                             class="anatomy-image"

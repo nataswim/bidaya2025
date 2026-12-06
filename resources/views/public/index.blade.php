@@ -259,7 +259,7 @@
                     <!-- Image de la catégorie -->
                     <div style="height: 200px; overflow: hidden; position: relative;">
                         @if($category->image)
-                        <img src="{{ $category->image }}"
+                        <img loading="lazy" src="{{ $category->image }}"
                             alt="{{ $category->name }}"
                             class="card-img-top"
                             style="height: 100%; width: 100%; object-fit: cover;">

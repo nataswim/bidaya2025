@@ -193,7 +193,7 @@
                                     <div class="col-md-4">
                                         <div class="card h-100 border">
                                             @if($related->image)
-                                                <img src="{{ $related->image }}" 
+                                                <img loading="lazy" src="{{ $related->image }}" 
                                                      class="card-img-top" 
                                                      style="height: 180px; object-fit: cover;"
                                                      alt="{{ $related->title }}">
@@ -294,7 +294,7 @@
                                 <a href="{{ route('public.fiches.category', $category) }}" 
                                    class="d-flex align-items-center text-decoration-none">
                                     @if($category->image)
-                                        <img src="{{ $category->image }}" 
+                                        <img loading="lazy" src="{{ $category->image }}" 
                                              class="rounded me-3" 
                                              style="width: 70px; height: 70px; object-fit: cover;"
                                              alt="{{ $category->name }}">

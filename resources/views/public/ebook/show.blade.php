@@ -308,7 +308,7 @@
                                 <a href="{{ route('ebook.category', $category->slug) }}"
                                     class="d-flex align-items-center text-decoration-none">
                                     @if($category->image)
-                                    <img src="{{ $category->image }}"
+                                    <img loading="lazy" src="{{ $category->image }}"
                                         class="rounded me-3"
                                         style="width: 70px; height: 70px; object-fit: cover;"
                                         alt="{{ $category->name }}">
@@ -372,7 +372,7 @@
                 <div class="card h-100 shadow-sm border-0">
                     <div class="position-relative" style="height: 180px; overflow: hidden;">
                         @if($related->cover_image)
-                        <img src="{{ $related->cover_image }}"
+                        <img loading="lazy" src="{{ $related->cover_image }}"
                             class="card-img-top"
                             style="height: 100%; width: 100%; object-fit: cover;"
                             alt="{{ $related->title }}">
@@ -421,7 +421,7 @@
                 </button>
             </div>
             <div class="modal-body p-0 text-center">
-                <img id="modalImage"
+                <img loading="lazy" id="modalImage"
                     src=""
                     alt=""
                     class="img-fluid rounded shadow-lg"

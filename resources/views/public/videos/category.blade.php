@@ -164,7 +164,7 @@
 
             @if($category->image)
             <div class="col-lg text-center mt-4 mt-lg-0 ">
-                <img src="{{ $category->image }}"
+                <img loading="lazy" src="{{ $category->image }}"
                     alt="{{ $category->name }}"
                     class="img-fluid rounded shadow-lg"
                     style="max-height: 250px; object-fit: cover;">

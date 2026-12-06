@@ -150,7 +150,7 @@
                     
             @if($sousCategory->image)
                 <div class="col-lg text-center mt-4 mt-lg-0">
-                    <img src="{{ $sousCategory->image }}" 
+                    <img loading="lazy" src="{{ $sousCategory->image }}" 
                          alt="{{ $sousCategory->name }}" 
                          style="max-height: 600px;max-width: -webkit-fill-available;">
                 </div>

@@ -286,7 +286,7 @@
                     <div class="col-md-4">
                         <div class="card border-0 shadow-sm hover-lift">
                             @if($plan->image)
-                                <img src="{{ $plan->image }}" class="card-img-top" style="height: 150px; object-fit: cover;" alt="{{ $plan->titre }}">
+                                <img loading="lazy" src="{{ $plan->image }}" class="card-img-top" style="height: 150px; object-fit: cover;" alt="{{ $plan->titre }}">
                             @endif
                             <div class="card-body p-3">
                                 <h6 class="card-title mb-2">

@@ -271,7 +271,7 @@
                     <div class="card download-card h-100">
                         <div class="position-relative">
                             @if($download->cover_image)
-                                <img src="{{ $download->cover_image }}" 
+                                <img loading="lazy" src="{{ $download->cover_image }}" 
                                      class="card-img-top" 
                                      style="height: 100%; object-fit: cover;"
                                      alt="{{ $download->title }}">

@@ -200,7 +200,7 @@
                             <div class="row align-items-center">
                                 @if($similaire->image)
                                 <div class="col-auto">
-                                    <img src="{{ $similaire->image }}"
+                                    <img loading="lazy" src="{{ $similaire->image }}"
                                         class="rounded"
                                         style="width: 80px; height: 60px; object-fit: cover;"
                                         alt="">

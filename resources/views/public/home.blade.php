@@ -81,7 +81,7 @@
                     <div class="bg-primary bg-opacity-10 d-flex align-items-center justify-content-center"
                         style="height: 180px; overflow: hidden;">
                         @if($article->image)
-                        <img src="{{ $article->image }}"
+                        <img loading="lazy" src="{{ $article->image }}"
                             class="w-100"
                             style="object-fit: cover;"
                             alt="{{ $article->name }}">
@@ -176,7 +176,7 @@
                 <div class="col-md-6 col-lg-3">
                     <div class="card border-0 h-100 hover-lift">
                         @if($fiche->image)
-                        <img src="{{ $fiche->image }}"
+                        <img loading="lazy" src="{{ $fiche->image }}"
                             class="w-100"
                             style="object-fit: cover;"
                             alt="{{ $fiche->title }}">

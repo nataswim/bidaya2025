@@ -2012,7 +2012,7 @@
         <a href="{{ route('guide') }}">
 
             <div class="col-lg text-center">
-                <img src="{{ asset('assets/images/team/mode-emploi-nataswim.jpg') }}"
+                <img loading="lazy" src="{{ asset('assets/images/team/mode-emploi-nataswim.jpg') }}"
                     alt="Guide Nataswim"
                     class="img-fluid rounded-4 shadow-lg"
                     style="object-fit: cover;">

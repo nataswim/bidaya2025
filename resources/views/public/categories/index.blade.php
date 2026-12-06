@@ -42,7 +42,7 @@
                             <div class="col-12 col-md-3">
                                 <div class="category-image-wrapper">
                                     @if($category->image)
-                                        <img src="{{ $category->image }}" 
+                                        <img loading="lazy" src="{{ $category->image }}" 
                                              alt="{{ $category->name }}"
                                              class="category-image">
                                     @else
