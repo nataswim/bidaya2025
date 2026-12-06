@@ -186,7 +186,7 @@
                                 </li>
                             </ul>
                             <!-- Plan 3 mois -->
-                            <a href="https://buy.stripe.com/6oUeVd9R478716NgIvgnK00?client_reference_id={{ auth()->id() }}&prefilled_email={{ urlencode(auth()->user()->email) }}"
+                            <a href="https://buy.stripe.com/4gM7sLgfsgIH5n33VJgnK03?client_reference_id={{ auth()->id() }}&prefilled_email={{ urlencode(auth()->user()->email) }}"
                                 class="btn btn-outline-primary btn-lg w-100"
                                 target="_blank">
                                 <i class="fas fa-credit-card me-2"></i>S'inscrire pour 3 mois
