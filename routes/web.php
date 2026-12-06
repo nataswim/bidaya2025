@@ -94,7 +94,7 @@ Route::prefix('videos')->name('public.videos.')->group(function () {
 
 
 // Routes publiques
-Route::view('/', 'public.home')->name('home');
+Route::get('/', \App\Http\Controllers\HomeController::class)->name('home');
 Route::view('/about', 'public.about')->name('about');
 Route::view('/accessibilite', 'public.accessibility')->name('accessibility');
 Route::get('/cookies', [PublicController::class, 'cookies'])->name('cookies');

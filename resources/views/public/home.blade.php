@@ -62,13 +62,6 @@
         </div>
 
         <div class="row g-4">
-            @php
-            $recentArticles = App\Models\Post::where('status', 'published')
-            ->whereNotNull('published_at')
-            ->orderBy('published_at', 'desc')
-            ->limit(4)
-            ->get();
-            @endphp
 
             @forelse($recentArticles as $article)
             <div class="col-md-6 col-lg-3">
@@ -162,15 +155,6 @@
         </div>
 
         <div class="row g-4">
-            @php
-            $recentFiches = App\Models\Fiche::where('is_published', true)
-            ->where('visibility', 'public')
-            ->whereNotNull('published_at')
-            ->where('published_at', '<=', now())
-                ->orderBy('created_at', 'desc')
-                ->limit(4)
-                ->get();
-                @endphp
 
                 @forelse($recentFiches as $fiche)
                 <div class="col-md-6 col-lg-3">
@@ -267,10 +251,6 @@
                                 <i class="fas fa-clipboard-list me-3" style="font-size: 2rem;"></i>
                                 <div class="flex-grow-1">
                                     <h4 class="mb-1">Séances & Plans</h4>
-                                    @php
-                                        $workoutSectionsCount = \App\Models\WorkoutSection::where('is_active', true)->count();
-                                        $workoutsCount = \App\Models\Workout::count();
-                                    @endphp
                                     <p class="mb-0 opacity-75">{{ $workoutSectionsCount }} sections • {{ $workoutsCount }} workouts</p>
                                 </div>
                             </div>
@@ -301,9 +281,6 @@
                                 <i class="fas fa-dumbbell me-3" style="font-size: 2rem;"></i>
                                 <div class="flex-grow-1">
                                     <h4 class="mb-1">Exercices spécialisés</h4>
-                                    @php
-                                        $exercicesCount = \App\Models\Exercice::where('is_active', true)->count();
-                                    @endphp
                                     <p class="mb-0 opacity-75">{{ $exercicesCount }} {{ $exercicesCount > 1 ? 'exercices disponibles' : 'exercice disponible' }}</p>
                                 </div>
                             </div>
@@ -334,10 +311,6 @@
                                 <i class="fas fa-book-open me-3" style="font-size: 2rem;"></i>
                                 <div class="flex-grow-1">
                                     <h4 class="mb-1">Fiches techniques</h4>
-                                    @php
-                                        $fichesCount = \App\Models\Fiche::where('is_published', true)->where('visibility', 'public')->count();
-                                        $fichesCategoriesCount = \App\Models\FichesCategory::where('is_active', true)->count();
-                                    @endphp
                                     <p class="mb-0 opacity-75">{{ $fichesCategoriesCount }} catégories • {{ $fichesCount }} fiches</p>
                                 </div>
                             </div>
@@ -429,10 +402,6 @@
                                 <i class="fas fa-download me-3" style="font-size: 2rem;"></i>
                                 <div class="flex-grow-1">
                                     <h4 class="mb-1">Ressources téléchargeables</h4>
-                                    @php
-                                        $totalDownloads = \App\Models\Downloadable::where('status', 'active')->count();
-                                        $downloadCategoriesCount = \App\Models\DownloadCategory::where('status', 'active')->count();
-                                    @endphp
                                     <p class="mb-0 opacity-75">{{ $downloadCategoriesCount }} catégories • {{ $totalDownloads }} ressources</p>
                                 </div>
                             </div>
@@ -577,12 +546,6 @@
             </div>
 
             <div class="row g-4">
-                @php
-                $recentWorkouts = App\Models\Workout::with(['categories.section'])
-                ->orderBy('created_at', 'desc')
-                ->limit(4)
-                ->get();
-                @endphp
 
                 @forelse($recentWorkouts as $workout)
                 @php
@@ -649,13 +612,6 @@
             </div>
 
             <div class="row g-4">
-                @php
-                $recentDownloads = App\Models\Downloadable::with('category')
-                ->where('status', 'active')
-                ->orderBy('created_at', 'desc')
-                ->limit(4)
-                ->get();
-                @endphp
 
                 @forelse($recentDownloads as $download)
                 <div class="col-md-6 col-lg-3">
@@ -717,12 +673,6 @@
             </div>
 
             <div class="row g-4">
-                @php
-                $recentExercices = App\Models\Exercice::where('is_active', true)
-                ->orderBy('created_at', 'desc')
-                ->limit(4)
-                ->get();
-                @endphp
 
                 @forelse($recentExercices as $exercice)
                 <div class="col-md-6 col-lg-3">
