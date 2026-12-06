@@ -107,7 +107,8 @@
                 </div>
                 <div class="card-body p-3">
                     @php
-                        $total = $statistics['total_urls'] ?? 1;
+                          // Au moins 1 pour éviter une division par zéro quand la table est vide
+                        $total = max($statistics['total_urls'] ?? 0, 1);
                     @endphp
                     
                     <div class="mb-3">
