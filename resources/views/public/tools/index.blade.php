@@ -1,9 +1,7 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Outils & Calculateurs Sportifs - Hassan EL HAOUAT')
 @section('meta_description', 'Suite complete d\'outils et calculateurs pour optimiser votre sante, performance et entraînement sportif. Organises par categories specialisees, bases sur les recherches scientifiques 2024.')
-
-@section('body_class', 'tl-dark-page')
 
 @section('content')
 <div class="tl-theme">
@@ -752,12 +750,7 @@
                         <h6 class="text-info mb-2">Developpement & Expertise</h6>
                         <p class="mb-3">
                             Contenus et outils developpes par 
-                            <a href="https://www.facebook.com/Sports.Ressources/" 
-                               target="_blank" 
-                               rel="noopener noreferrer" 
-                               class="text-warning fw-bold text-decoration-none">
-                                M H El Haouat
-                                </a>
+                            <span class="fw-bold" style="color: #FDE100;">Hassan EL HAOUAT 2013</span>
                         </p>
                         <p class="small text-light opacity-75">
                             Sciences du sport, physiologie de l'exercice et developpement 
@@ -806,10 +799,6 @@
 </div>
 @endsection
 
-@push('styles')
-{{-- Couleurs noir et jaune des pages Outils --}}
-<link rel="stylesheet" href="{{ asset('css/outils.css') . '?v=' . filemtime(public_path('css/outils.css')) }}">
-@endpush
 
 
 

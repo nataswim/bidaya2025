@@ -4,9 +4,11 @@
         <a href="{{ route('home') }}" class="tl-bar__logo" aria-label="Nataswim, retour à l'accueil">
             <img src="{{ asset('assets/images/team/nataswim_app_logo_3.png') }}" alt="Nataswim" height="44">
         </a>
-        <a href="{{ route('tools.index') }}" class="tl-bar__back">
-            <i class="fas fa-arrow-left" aria-hidden="true"></i><span>Tous les outils</span>
-        </a>
+        @unless (request()->routeIs('tools.index'))
+            <a href="{{ route('tools.index') }}" class="tl-bar__back">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i><span>Tous les outils</span>
+            </a>
+        @endunless
     </div>
 </header>
 

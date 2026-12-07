@@ -31,13 +31,6 @@ class PublicPagesDataTest extends TestCase
             ->assertViewHas('publicFiches', 0);
     }
 
-    public function test_une_page_outil_recoit_les_derniers_articles(): void
-    {
-        $this->get(route('tools.bmi'))
-            ->assertOk()
-            ->assertViewHas('latestPosts');
-    }
-
     public function test_la_page_calculateur_1rm_s_affiche(): void
     {
         $this->get(route('tools.onermcalculator'))->assertOk();
@@ -46,11 +39,9 @@ class PublicPagesDataTest extends TestCase
     public function test_modifier_un_contenu_vide_les_caches_des_pages_publiques(): void
     {
         Cache::put(SiteStatsService::CACHE_KEY, ['test' => true], 600);
-        Cache::put('tools.latest_posts', collect(), 600);
 
         event('eloquent.saved: ' . Post::class, new Post());
 
         $this->assertFalse(Cache::has(SiteStatsService::CACHE_KEY));
-        $this->assertFalse(Cache::has('tools.latest_posts'));
     }
 }

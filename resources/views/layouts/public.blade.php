@@ -157,7 +157,12 @@
         @yield('content')
     </main>
     
-    @include('layouts.partials.public-footer')
+    {{-- Pages d'outils (layouts.tools) : simple lien retour vers l'accueil à la place du pied de page --}}
+    @hasSection('tool_page')
+        @include('layouts.partials.tools-footer')
+    @else
+        @include('layouts.partials.public-footer')
+    @endif
 
     {{-- Barre de navigation du bas sur téléphone --}}
     @include('layouts.partials.public-bottom-nav')

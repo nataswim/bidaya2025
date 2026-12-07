@@ -673,13 +673,7 @@
                         <h6 class="text-info mb-2">Developpement & Expertise</h6>
                         <p class="mb-3">
                             Contenus et outils developpes par 
-                            <a href="https://www.facebook.com/Sports.Ressources/" 
-                               target="_blank" 
-                               rel="noopener noreferrer" 
-                               class="text-warning fw-bold text-decoration-none">
-                                Med H El Haouat
-                                <i class="fas fa-external-link-alt ms-1 small"></i>
-                            </a>
+                            <span class="fw-bold" style="color: #FDE100;">Hassan EL HAOUAT 2013</span>
                         </p>
                         <p class="small text-light opacity-75">
                             Expert en sciences du sport, physiologie de l'exercice et developpement 
@@ -728,69 +722,7 @@
 
 
 
-<!-- Dernieres Publications -->
-<section class="py-5 bg-light">
-    <div class="container-lg">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="fw-bold mb-0">
-                <i class="fas fa-water text-primary me-2"></i>Dernieres Publications
-            </h2>
-            <a href="{{ route('public.index') }}" class="btn btn-outline-primary">
-                Tous les articles <i class="fas fa-angle-right ms-1"></i>
-            </a>
-        </div>
-        
-        
-        @if($latestPosts->count() > 0)
-            <div class="row g-4">
-                @foreach($latestPosts as $post)
-                    <div class="col-md-4">
-                        <div class="card h-100 shadow-sm hover-lift border-0">
-                            <div style="height: 180px; overflow: hidden;">
-                                @if($post->image)
-                                    <img loading="lazy" src="{{ $post->image }}" 
-                                         alt="{{ $post->name }}"
-                                         class="card-img-top"
-                                         style="height: 100%; width: 100%; object-fit: cover;">
-                                @else
-                                    <div class="bg-light d-flex align-items-center justify-content-center" style="height: 100%;">
-                                        <i class="fas fa-swimmer text-muted" style="font-size: 2.5rem;"></i>
-                                    </div>
-                                @endif
-                            </div>
-                            <div class="card-body">
-                                @if($post->category)
-                                    <div class="mb-2">
-                                        <span class="badge bg-primary">{{ $post->category->name }}</span>
-                                    </div>
-                                @endif
-                                <h3 class="card-title h5 mb-3">{{ $post->name }}</h3>
-                                @if($post->intro)
-                                    <p class="card-text text-muted small">
-                                        {!! Str::limit(strip_tags($post->intro), 100) !!}
-                                    </p>
-                                @endif
-                            </div>
-                            <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
-                                <small class="text-muted d-flex align-items-center">
-                                    <i class="fas fa-calendar me-1"></i>
-                                    {{ $post->published_at->format('d/m/Y') }}
-                                </small>
-                                <a href="{{ route('public.show', $post) }}" class="btn btn-sm btn-outline-primary">
-                                    Lire la suite
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        @else
-            <div class="alert alert-info" role="alert">
-                <i class="fas fa-water me-2"></i>Aucun article n'est disponible actuellement.
-            </div>
-        @endif
-    </div>
-</section>
+
 @endsection
 
 @push('styles')

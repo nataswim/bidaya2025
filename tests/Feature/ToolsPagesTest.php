@@ -36,12 +36,12 @@ class ToolsPagesTest extends TestCase
         }
     }
 
-    public function test_la_page_outils_garde_le_menu_et_liste_les_categories_en_couleurs(): void
+    public function test_la_page_outils_a_la_fine_barre_et_liste_les_categories_en_couleurs(): void
     {
         $response = $this->get(route('tools.index'))
             ->assertOk()
-            ->assertSee('id="navbarNav"', false)
-            ->assertDontSee('class="tl-bar"', false)
+            ->assertDontSee('id="navbarNav"', false)
+            ->assertSee('class="tl-bar"', false)
             ->assertDontSee('<video', false)
             ->assertSee(route('tools.departs-bip'), false);
 
@@ -78,11 +78,11 @@ class ToolsPagesTest extends TestCase
         }
     }
 
-    public function test_les_pages_categories_gardent_le_menu_et_la_natation_propose_le_nouvel_outil(): void
+    public function test_la_page_categorie_natation_propose_le_nouvel_outil(): void
     {
         $this->get(route('tools.category.swimming'))
             ->assertOk()
-            ->assertSee('id="navbarNav"', false)
+            ->assertDontSee('id="navbarNav"', false)
             ->assertSee(route('tools.departs-bip'), false);
     }
 
@@ -113,5 +113,39 @@ class ToolsPagesTest extends TestCase
 
         // Les autres pages du site gardent le fond clair
         $this->get(route('home'))->assertOk()->assertDontSee('tl-dark-page', false);
+    }
+
+    public function test_outils_et_categories_sans_menu_ni_pied_de_page_avec_retour_accueil(): void
+    {
+        $routes = ['tools.index', 'tools.category.health', 'tools.category.nutrition', 'tools.category.cardiac',
+            'tools.category.swimming', 'tools.category.running', 'tools.category.strength', 'tools.category.practical',
+            'tools.category.development', 'tools.bmi', 'tools.departs-bip', 'tools.departs-bip-avance'];
+
+        foreach ($routes as $name) {
+            $html = $this->get(route($name))->assertOk()
+                ->assertSee('class="tl-bar"', false)
+                ->assertDontSee('id="navbarNav"', false)
+                ->assertSee('class="tl-footer"', false)
+                ->assertSee('Retour à l\'accueil', false)
+                ->assertDontSee('Nous partageons nos connaissances')     // pied de page du site
+                ->assertDontSee('Dernieres Publications')
+                ->getContent();
+
+            // L'ancien lien auteur (texte « M H El Haouat » / « Med H El Haouat ») a disparu
+            $this->assertDoesNotMatchRegularExpression('#>\s*M(ed)? H El Haouat#', $html, $name);
+        }
+
+        // Pas de lien « Tous les outils » sur /outils lui-même
+        $this->get(route('tools.index'))->assertDontSee('Tous les outils');
+
+        // Le reste du site garde son pied de page
+        $this->get(route('home'))->assertOk()->assertSee('Nous partageons nos connaissances')->assertDontSee('class="tl-footer"', false);
+    }
+
+    public function test_auteur_affiche_hassan_el_haouat_2013(): void
+    {
+        foreach (['tools.index', 'tools.category.swimming', 'tools.bmi', 'tools.chronometre'] as $name) {
+            $this->get(route($name))->assertOk()->assertSee('Hassan EL HAOUAT 2013');
+        }
     }
 }

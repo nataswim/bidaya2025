@@ -8,9 +8,7 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Cache;
 use App\Http\Controllers\HomeController;
-use App\Models\Post;
 use App\Services\SiteStatsService;
-use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -67,23 +65,11 @@ class AppServiceProvider extends ServiceProvider
         $forgetCaches = function () {
             Cache::forget(HomeController::CACHE_KEY);
             Cache::forget(SiteStatsService::CACHE_KEY);
-            Cache::forget('tools.latest_posts');
         };
 
         foreach ($homeModels as $model) {
             $model::saved($forgetCaches);
             $model::deleted($forgetCaches);
         }
-
-        // Pages d'outils : les 3 derniers articles publiés, partagés par toutes les vues public.tools.*
-        View::composer('public.tools.*', function ($view) {
-            $view->with('latestPosts', Cache::remember('tools.latest_posts', now()->addMinutes(10), function () {
-                return Post::published()
-                    ->with('category')
-                    ->orderBy('published_at', 'desc')
-                    ->limit(3)
-                    ->get();
-            }));
-        });
     }
 }
