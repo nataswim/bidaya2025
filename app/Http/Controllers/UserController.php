@@ -35,9 +35,21 @@ class UserController extends Controller
             });
         }
 
+        // Filtre par rôle (liste déroulante « Tous les rôles »)
+        if ($request->filled('role')) {
+            $query->where('role_id', $request->integer('role'));
+        }
+
         $users = $query->orderBy('created_at', 'desc')->paginate(10);
 
-        return view('admin.users.index', compact('users', 'search'));
+        // Les 5 dernières connexions
+        $recentLogins = User::with('role')
+            ->whereNotNull('last_login_at')
+            ->orderBy('last_login_at', 'desc')
+            ->limit(5)
+            ->get();
+
+        return view('admin.users.index', compact('users', 'search', 'recentLogins'));
     }
 
     public function create()
@@ -149,6 +161,34 @@ class UserController extends Controller
 
         return redirect()->route('admin.users.index')
             ->with('success', 'Utilisateur mis A jour avec succes.');
+    }
+
+    /**
+     * Suppression de plusieurs comptes en une fois (même règle que destroy : anonymisation)
+     */
+    public function bulkDestroy(Request $request, AccountDeletionService $deletionService)
+    {
+        $this->checkAdminAccess();
+
+        $validated = $request->validate([
+            'user_ids' => ['required', 'array', 'min:1'],
+            'user_ids.*' => ['integer', 'exists:users,id'],
+        ], [
+            'user_ids.required' => 'Sélectionnez au moins un utilisateur.',
+        ]);
+
+        // Jamais son propre compte, ni un compte déjà supprimé
+        $users = User::whereIn('id', $validated['user_ids'])
+            ->where('id', '!=', auth()->id())
+            ->where(fn ($q) => $q->whereNull('status')->orWhere('status', '!=', 'deleted'))
+            ->get();
+
+        foreach ($users as $user) {
+            $deletionService->delete($user);
+        }
+
+        return redirect()->route('admin.users.index')
+            ->with('success', $users->count() . ' utilisateur(s) supprimé(s) (données personnelles effacées, paiements et médias conservés).');
     }
 
     public function destroy(User $user, AccountDeletionService $deletionService)

@@ -6,13 +6,53 @@
 
 @section('content')
 <div class="container-fluid">
+    {{-- Les 5 dernières connexions --}}
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white border-bottom p-3">
+            <h5 class="mb-0"><i class="fas fa-clock me-2 text-primary"></i>Dernières connexions</h5>
+        </div>
+        <div class="card-body p-0">
+            @if($recentLogins->isEmpty())
+                <p class="text-muted p-3 mb-0">Aucune connexion enregistrée pour le moment.</p>
+            @else
+                <ul class="list-group list-group-flush">
+                    @foreach($recentLogins as $login)
+                        <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-3">
+                            <span>
+                                <a href="{{ route('admin.users.show', $login) }}" class="fw-semibold text-decoration-none">{{ $login->name }}</a>
+                                <small class="text-muted ms-2">{{ $login->email }}</small>
+                                @if($login->role)
+                                    <span class="badge bg-info-subtle text-info ms-2">{{ $login->role->display_name }}</span>
+                                @endif
+                            </span>
+                            <small class="text-muted" title="{{ $login->last_login_at->format('d/m/Y H:i') }}">
+                                {{ $login->last_login_at->diffForHumans() }}
+                            </small>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
+    </div>
+
+    {{-- Formulaire de suppression multiple (les cases du tableau y sont rattachées par l'attribut form) --}}
+    <form method="POST" action="{{ route('admin.users.bulk-destroy') }}" id="bulk-delete-form"
+          onsubmit="return confirm('Supprimer les utilisateurs sélectionnés ? Leurs données personnelles seront effacées (paiements et médias conservés).');">
+        @csrf
+    </form>
+
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white border-bottom p-4">
             <div class="d-flex align-items-center justify-content-between">
                 <h5 class="mb-0">Liste des utilisateurs</h5>
-                <a href="{{ route('admin.users.create') }}" class="btn btn-primary">
-                    <i class="fas fa-user-plus me-2"></i>Nouvel utilisateur
-                </a>
+                <div class="d-flex gap-2">
+                    <button type="submit" form="bulk-delete-form" class="btn btn-outline-danger" id="bulk-delete-button" disabled>
+                        <i class="fas fa-trash me-2"></i>Supprimer la sélection (<span id="bulk-count">0</span>)
+                    </button>
+                    <a href="{{ route('admin.users.create') }}" class="btn btn-primary">
+                        <i class="fas fa-user-plus me-2"></i>Nouvel utilisateur
+                    </a>
+                </div>
             </div>
         </div>
         
@@ -61,6 +101,9 @@
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
+                        <th class="border-0 ps-4 py-3" style="width: 40px;">
+                            <input type="checkbox" class="form-check-input" id="select-all-users" aria-label="Tout sélectionner">
+                        </th>
                         <th class="border-0 px-4 py-3">Utilisateur</th>
                         <th class="border-0 py-3">Rôle</th>
                         <th class="border-0 py-3">Statut</th>
@@ -75,6 +118,12 @@
                     @endphp
                     @forelse($users as $user)
                         <tr>
+                            <td class="ps-4 py-3">
+                                @if($user->id !== auth()->id() && $user->status !== 'deleted')
+                                    <input type="checkbox" class="form-check-input user-checkbox" name="user_ids[]" value="{{ $user->id }}"
+                                           form="bulk-delete-form" aria-label="Sélectionner {{ $user->name }}">
+                                @endif
+                            </td>
                             <td class="px-4 py-3">
                                 <div class="d-flex align-items-center">
                                     <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3" 
@@ -88,8 +137,9 @@
                                     <div>
                                         <h6 class="mb-1">{{ $user->name }}</h6>
                                         <small class="text-muted">{{ $user->email }}</small>
-                                        @if($user->username)
-                                            <br><small class="text-info">@{{ $user->username }}</small>
+                                        {{-- Profil choisi à l'inscription (Nageur, Entraîneur…) --}}
+                                        @if($user->bio)
+                                            <br><small class="text-info">{{ str_replace(' | ', ', ', $user->bio) }}</small>
                                         @endif
                                     </div>
                                 </div>
@@ -198,7 +248,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center py-5">
+                            <td colspan="7" class="text-center py-5">
                                 <div class="text-muted">
                                     <i class="fas fa-users fa-2x mb-3"></i>
                                     <div>Aucun utilisateur trouvé</div>
@@ -240,6 +290,27 @@
 {{-- Script simplifié sans AJAX --}}
 @push('scripts')
 <script>
+// Sélection multiple pour la suppression groupée
+document.addEventListener('DOMContentLoaded', function () {
+    const selectAll = document.getElementById('select-all-users');
+    const checkboxes = document.querySelectorAll('.user-checkbox');
+    const button = document.getElementById('bulk-delete-button');
+    const counter = document.getElementById('bulk-count');
+
+    const refresh = () => {
+        const count = document.querySelectorAll('.user-checkbox:checked').length;
+        counter.textContent = count;
+        button.disabled = count === 0;
+        selectAll.checked = count > 0 && count === checkboxes.length;
+    };
+
+    selectAll?.addEventListener('change', () => {
+        checkboxes.forEach(cb => cb.checked = selectAll.checked);
+        refresh();
+    });
+    checkboxes.forEach(cb => cb.addEventListener('change', refresh));
+});
+
 document.addEventListener('DOMContentLoaded', function() {
     // Gestion du changement de rôle avec formulaire
     const roleSelectors = document.querySelectorAll('.role-selector-form');
