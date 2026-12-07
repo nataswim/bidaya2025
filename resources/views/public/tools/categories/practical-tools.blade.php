@@ -3,6 +3,8 @@
 @section('title', 'Outils Pratiques & Chronometrage - Utilitaires Sportifs Professionnels')
 @section('meta_description', 'Outils pratiques pour l\'entraînement sportif : chronometrage professionnel multi-athletes, carte interactive parcours. Interface optimisee pour coaches et sportifs.')
 
+@section('body_class', 'tl-dark-page')
+
 @section('content')
 <div class="tl-theme">
 <!-- Section titre -->

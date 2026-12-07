@@ -65,7 +65,7 @@ class ToolsPagesTest extends TestCase
 
     public function test_les_pages_outils_sont_en_noir_et_jaune_sans_icones(): void
     {
-        $routes = ['tools.index', 'tools.departs-bip', 'tools.category.health', 'tools.category.nutrition',
+        $routes = ['tools.index', 'tools.departs-bip', 'tools.departs-bip-avance', 'tools.category.health', 'tools.category.nutrition',
             'tools.category.cardiac', 'tools.category.swimming', 'tools.category.running',
             'tools.category.strength', 'tools.category.practical', 'tools.category.development'];
 
@@ -84,5 +84,34 @@ class ToolsPagesTest extends TestCase
             ->assertOk()
             ->assertSee('id="navbarNav"', false)
             ->assertSee(route('tools.departs-bip'), false);
+    }
+
+    public function test_l_outil_departs_avec_bip_avance_s_affiche_et_est_reference(): void
+    {
+        $this->get('/outils/departs-bip-avance')
+            ->assertOk()
+            ->assertSee('Départs avec bip avancé')
+            ->assertSee('Lancer le bloc')
+            ->assertSee('Répéter le bloc')
+            ->assertSee('Ajouter un départ')
+            ->assertSee('class="tl-bar"', false)
+            ->assertDontSee('id="navbarNav"', false);
+
+        $this->get(route('tools.index'))->assertSee(route('tools.departs-bip-avance'), false);
+        $this->get(route('tools.category.swimming'))->assertSee(route('tools.departs-bip-avance'), false);
+    }
+
+    public function test_les_pages_outils_ont_le_fond_fonce(): void
+    {
+        $routes = ['tools.index', 'tools.category.swimming', 'tools.departs-bip', 'tools.departs-bip-avance', 'tools.bmi', 'tools.chronometre'];
+
+        foreach ($routes as $name) {
+            $this->get(route($name))->assertOk()
+                ->assertSee('<body class="bg-light tl-dark-page">', false)
+                ->assertSee('css/outils.css', false);
+        }
+
+        // Les autres pages du site gardent le fond clair
+        $this->get(route('home'))->assertOk()->assertDontSee('tl-dark-page', false);
     }
 }

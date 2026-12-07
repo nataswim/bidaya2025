@@ -3,6 +3,8 @@
 @section('title', 'Outils Performance Cardiaque & Zones d\'Entraînement - Physiologie Evidence-Based')
 @section('meta_description', 'Outils scientifiques pour optimiser votre entraînement cardiaque : zones d\'entraînement personnalisees et coherence cardiaque. Approche physiologique securisee et evidence-based.')
 
+@section('body_class', 'tl-dark-page')
+
 @section('content')
 <div class="tl-theme">
 <!-- Section titre -->

@@ -70,3 +70,30 @@
 .tl-cat--yellow { background: var(--tl-yellow); color: var(--tl-black); }
 .tl-cat--dark:is(:hover, :focus-visible) { background: var(--tl-yellow); color: var(--tl-black); }
 .tl-cat--yellow:is(:hover, :focus-visible) { background: var(--tl-black); color: var(--tl-yellow); }
+
+/* ---------- Fond foncé #194148 : /outils, catégories et toutes les pages d'outils (body.tl-dark-page) ---------- */
+body.tl-dark-page { background-color: #194148 !important; }
+body.tl-dark-page main section.bg-light { background-color: #194148 !important; }
+body.tl-dark-page .tl-cats { background: transparent; border-bottom: 0; }
+
+/* Textes posés directement sur le fond foncé : titres en jaune, textes clairs.
+   Rien ne change dans les cartes, encadrés, tableaux, boîtes blanches et bandeaux de titre. */
+body.tl-dark-page main :is(h1, h2, h3, h4, h5, h6):not(:is(.card, .alert, .bg-white, .bg-warning, .modal, .table, .list-group, .tl-title,
+    .nataswim-titre1, .nataswim-titre2, .nataswim-titre3, .nataswim-titre4, .nataswim-titre5, [style*="background"]) *) {
+    color: var(--tl-yellow) !important;
+}
+body.tl-dark-page main :is(p, li, small, label, dt, dd, .lead, .text-muted, .text-dark, .text-secondary):not(.btn):not(.badge):not(:is(.card, .alert,
+    .bg-white, .bg-warning, .modal, .table, .list-group, .btn, .tl-title, .nataswim-titre1, .nataswim-titre2, .nataswim-titre3, .nataswim-titre4,
+    .nataswim-titre5, [style*="background"]) *) {
+    color: #e6eef0 !important;
+}
+
+/* Boutons à contour posés sur le fond foncé : jaune */
+body.tl-dark-page main :is(.btn-outline-primary, .btn-outline-info, .btn-outline-success, .btn-outline-warning, .btn-outline-danger,
+    .btn-outline-secondary, .btn-outline-dark):not(:is(.card, .alert, .bg-white, .bg-warning, .modal, [style*="background"]) *) {
+    border-color: var(--tl-yellow) !important; color: var(--tl-yellow) !important; background: transparent !important;
+}
+body.tl-dark-page main :is(.btn-outline-primary, .btn-outline-info, .btn-outline-success, .btn-outline-warning, .btn-outline-danger,
+    .btn-outline-secondary, .btn-outline-dark):not(:is(.card, .alert, .bg-white, .bg-warning, .modal, [style*="background"]) *):is(:hover, :focus-visible) {
+    background: var(--tl-yellow) !important; color: var(--tl-black) !important;
+}

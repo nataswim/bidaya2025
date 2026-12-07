@@ -3,6 +3,8 @@
 @section('title', 'Outils en Developpement - Roadmap et Innovations Futures Evidence-Based')
 @section('meta_description', 'Aperçu des futurs outils sportifs en developpement : biomecanique, recuperation, nutrition specialisee, psychologie sportive. Roadmap basee sur les besoins utilisateurs et recherches scientifiques.')
 
+@section('body_class', 'tl-dark-page')
+
 @section('content')
 <div class="tl-theme">
 <!-- Section titre -->

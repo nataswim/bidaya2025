@@ -3,6 +3,8 @@
 @section('title', 'Outils & Calculateurs Sportifs - Hassan EL HAOUAT')
 @section('meta_description', 'Suite complete d\'outils et calculateurs pour optimiser votre sante, performance et entraînement sportif. Organises par categories specialisees, bases sur les recherches scientifiques 2024.')
 
+@section('body_class', 'tl-dark-page')
+
 @section('content')
 <div class="tl-theme">
 
@@ -266,6 +268,25 @@
                                 </div>
                                 <p class="card-text text-muted small mb-0">
                                     Séries à intervalle fixe : bips 3-2-1, départ et temps de chaque nageur
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Départs avec bip avancé -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{{ route('tools.departs-bip-avance') }}" class="text-decoration-none">
+                        <div class="card h-100 shadow-sm border-0 hover-lift">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start mb-3">
+                                    <div class="flex-grow-1">
+                                        <h5 class="card-title text-dark mb-1">Départs avec bip avancé</h5>
+                                        <span class="badge bg-success small">Nouveau</span>
+                                    </div>
+                                </div>
+                                <p class="card-text text-muted small mb-0">
+                                    Bloc de départs à intervalles différents (ex. 1'00 / 2'00 / 3'00) répété plusieurs fois
                                 </p>
                             </div>
                         </div>

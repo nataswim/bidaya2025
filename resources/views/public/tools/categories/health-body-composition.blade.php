@@ -3,6 +3,8 @@
 @section('title', 'Outils Sante & Composition Corporelle - Analyse Scientifique Evidence-Based')
 @section('meta_description', 'Collection d\'outils scientifiques pour analyser votre sante et composition corporelle : IMC, masse grasse, TDEE, indices fitness. Bases sur les recherches 2024.')
 
+@section('body_class', 'tl-dark-page')
+
 @section('content')
 <div class="tl-theme">
 <!-- Section titre -->

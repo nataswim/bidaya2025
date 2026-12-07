@@ -3,6 +3,8 @@
 @section('title', 'Outils Sports Aquatiques & Natation - Analyse Technique et Performance Evidence-Based')
 @section('meta_description', 'Suite complete d\'outils scientifiques pour natation et sports aquatiques : prediction performance, planification, technique, VNC, triathlon. Approche securisee et biomecanique.')
 
+@section('body_class', 'tl-dark-page')
+
 @section('content')
 <div class="tl-theme">
 <!-- Section titre -->
@@ -249,6 +251,34 @@
                                     <p class="card-text text-muted mb-3">
                                         Séries à intervalle fixe : bips 3-2-1 et bip de départ,
                                         chrono de chaque nageur, temps par répétition et export CSV.
+                                    </p>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <small class="text-primary fw-semibold">Acceder A l'outil →</small>
+                                        <div class="d-flex align-items-center text-muted">
+                                            <small>Jusqu'à 8 nageurs</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 8. Départs avec bip avancé -->
+            <div class="col-lg-6">
+                <a href="{{ route('tools.departs-bip-avance') }}" class="text-decoration-none">
+                    <div class="card h-100 shadow-lg border-0 bg-white hover-lift">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0 text-dark fw-bold">Départs avec bip avancé</h5>
+                                        <span class="badge bg-success ms-2">Nouveau</span>
+                                    </div>
+                                    <p class="card-text text-muted mb-3">
+                                        Un bloc de départs à intervalles différents (ex. 1'00, 2'00, 3'00)
+                                        répété plusieurs fois, avec bips, chrono par nageur et export CSV.
                                     </p>
                                     <div class="d-flex align-items-center justify-content-between">
                                         <small class="text-primary fw-semibold">Acceder A l'outil →</small>

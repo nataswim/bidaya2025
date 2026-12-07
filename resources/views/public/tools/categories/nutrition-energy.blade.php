@@ -3,6 +3,8 @@
 @section('title', 'Outils Nutrition & energie Sportive - Calculateurs Evidence-Based')
 @section('meta_description', 'Outils scientifiques pour optimiser votre nutrition sportive : conversion calories-macros, besoins energetiques personnalises, hydratation. Approche equilibree et evidence-based.')
 
+@section('body_class', 'tl-dark-page')
+
 @section('content')
 <div class="tl-theme">
 <!-- Section titre -->

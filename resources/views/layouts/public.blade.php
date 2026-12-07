@@ -121,7 +121,7 @@
 
 
 </head>
-<body class="bg-light">
+<body class="bg-light @yield('body_class')">
     {{-- Pages d'outils (layouts.tools) : fine barre à la place du menu du haut --}}
     @hasSection('tool_page')
         @include('layouts.partials.tools-bar')

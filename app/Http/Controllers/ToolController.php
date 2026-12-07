@@ -95,6 +95,14 @@ public function swimmingEfficiency()
         return view('public.tools.departs-bip');
     }
 
+    /**
+     * Départs avec bip avancé : un bloc de départs à intervalles différents, répété plusieurs fois
+     */
+    public function swimStartBeepsAdvanced()
+    {
+        return view('public.tools.departs-bip-avance');
+    }
+
 public function healthBodyComposition()
 {
     return view('public.tools.categories.health-body-composition');

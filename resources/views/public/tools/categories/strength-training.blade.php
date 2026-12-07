@@ -3,6 +3,8 @@
 @section('title', 'Outils Force & Musculation - Approche Securisee et Progressive Evidence-Based')
 @section('meta_description', 'Outils scientifiques pour musculation securisee : calcul charges, progression graduelle, prevention blessures. Approche equilibree privilegiant sante et developpement harmonieux.')
 
+@section('body_class', 'tl-dark-page')
+
 @section('content')
 <div class="tl-theme">
 <!-- Section titre -->

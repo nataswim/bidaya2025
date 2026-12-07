@@ -179,10 +179,6 @@
 </div>
 @endsection
 
-@push('styles')
-{{-- Couleurs noir et jaune des pages Outils --}}
-<link rel="stylesheet" href="{{ asset('css/outils.css') . '?v=' . filemtime(public_path('css/outils.css')) }}">
-@endpush
 
 
 @push('styles')

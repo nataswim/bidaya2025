@@ -206,6 +206,7 @@ Route::get('/outils/calculateur-tdee', [ToolController::class, 'tdeeCalculator']
 Route::get('/outils/planificateur-triathlon', [ToolController::class, 'triathlonPlanner'])->name('tools.triathlon-planner');
 Route::get('/outils/efficacite-technique-natation', [ToolController::class, 'swimmingEfficiency'])->name('tools.swimming-efficiency');
 Route::get('/outils/departs-bip', [ToolController::class, 'swimStartBeeps'])->name('tools.departs-bip');
+Route::get('/outils/departs-bip-avance', [ToolController::class, 'swimStartBeepsAdvanced'])->name('tools.departs-bip-avance');
 
 // Routes outils par categories
 Route::get('/outils', [ToolController::class, 'index'])->name('tools.index');

@@ -3,6 +3,8 @@
 @section('title', 'Outils Course A Pied & Endurance - Planification Securisee Evidence-Based')
 @section('meta_description', 'Outils scientifiques pour course A pied et endurance : planification progressive, prevention blessures, approche securisee. Biomecanique et physiologie de l\'endurance evidence-based.')
 
+@section('body_class', 'tl-dark-page')
+
 @section('content')
 <div class="tl-theme">
 <!-- Section titre -->

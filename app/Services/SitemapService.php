@@ -138,6 +138,7 @@ class SitemapService
             '/outils/planificateur-triathlon',
             '/outils/efficacite-technique-natation',
             '/outils/departs-bip',
+            '/outils/departs-bip-avance',
         ];
 
         foreach ($tools as $tool) {
