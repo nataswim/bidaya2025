@@ -41,13 +41,20 @@
                 <p class="lead mb-4">
                     Choisissez la durée qui vous convient : 12 / 6 / 3 mois.
                 </p>
+
+                @if($selectedPlan)
+                    <div class="alert alert-success">
+                        Vous avez choisi la formule <strong>{{ $plans[$selectedPlan]['duration_months'] }} mois</strong>.
+                        Cliquez sur « S'inscrire pour {{ $plans[$selectedPlan]['duration_months'] }} mois » pour régler votre inscription.
+                    </div>
+                @endif
             </div>
         </div>
 
         <div class="row g-4 justify-content-center mb-5">
             <!-- Plan 12 mois -->
             <div class="col-lg-4 col-md-6">
-                <article class="card h-100 border-primary shadow">
+                <article class="card h-100 border-primary shadow" @if($selectedPlan === '12_months') style="outline: 3px solid #198754; outline-offset: 4px;" @endif>
                     <div class="card-header bg-primary text-white text-center py-3">
                         <span class="badge bg-white text-primary">Meilleure valeur</span>
                     </div>
@@ -103,7 +110,7 @@
 
             <!-- Plan 6 mois -->
             <div class="col-lg-4 col-md-6">
-                <article class="card h-100 border-0 shadow-sm">
+                <article class="card h-100 border-0 shadow-sm" @if($selectedPlan === '6_months') style="outline: 3px solid #198754; outline-offset: 4px;" @endif>
                     <div class="card-body p-4 text-center">
                         <div class="mb-3">
                             <i class="fas fa-user-tie text-warning" style="font-size: 2.5rem;"></i>
@@ -157,7 +164,7 @@
 
             <!-- Plan 3 mois -->
             <div class="col-lg-4 col-md-6">
-                <article class="card h-100 border-0 shadow-sm">
+                <article class="card h-100 border-0 shadow-sm" @if($selectedPlan === '3_months') style="outline: 3px solid #198754; outline-offset: 4px;" @endif>
                     <div class="card-body p-4 text-center">
                         <div class="mb-3">
                             <i class="fas fa-swimmer text-danger" style="font-size: 2.5rem;"></i>

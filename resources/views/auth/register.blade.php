@@ -233,11 +233,10 @@
                                                 <div class="col-12">
                                                     <div class="form-check">
                                                         <input class="form-check-input bio-checkbox" type="checkbox"
-                                                            name="bio_options[]" value="Entraîneur / Coach (sportif, personnel, mental, etc.)"
-                                                            id="bio1" {{ in_array('Entraîneur / Coach (sportif, personnel, mental, etc.)', old('bio_options', [])) ? 'checked' : '' }}>
+                                                            name="bio_options[]" value="Entraîneur / Coach"
+                                                            id="bio1" {{ in_array('Entraîneur / Coach', old('bio_options', [])) ? 'checked' : '' }}>
                                                         <label class="form-check-label" for="bio1">
-                                                            <i class="fas fa-dumbbell text-primary me-2"></i>
-                                                            Je suis Entraîneur / Coach (sportif, personnel, mental, etc.)
+                                                            Entraîneur / Coach
                                                         </label>
                                                     </div>
                                                 </div>
@@ -246,11 +245,10 @@
                                                 <div class="col-12">
                                                     <div class="form-check">
                                                         <input class="form-check-input bio-checkbox" type="checkbox"
-                                                            name="bio_options[]" value="Enseignant / Professeur (EPS, universitaire, scolaire)"
-                                                            id="bio2" {{ in_array('Enseignant / Professeur (EPS, universitaire, scolaire)', old('bio_options', [])) ? 'checked' : '' }}>
+                                                            name="bio_options[]" value="Enseignant / Professeur"
+                                                            id="bio2" {{ in_array('Enseignant / Professeur', old('bio_options', [])) ? 'checked' : '' }}>
                                                         <label class="form-check-label" for="bio2">
-                                                            <i class="fas fa-chalkboard-teacher text-success me-2"></i>
-                                                            Je suis Enseignant / Professeur (EPS, universitaire, scolaire)
+                                                            Enseignant / Professeur
                                                         </label>
                                                     </div>
                                                 </div>
@@ -259,11 +257,10 @@
                                                 <div class="col-12">
                                                     <div class="form-check">
                                                         <input class="form-check-input bio-checkbox" type="checkbox"
-                                                            name="bio_options[]" value="Dirigeant / Manager (club, association, fédération, structure privée)"
-                                                            id="bio3" {{ in_array('Dirigeant / Manager (club, association, fédération, structure privée)', old('bio_options', [])) ? 'checked' : '' }}>
+                                                            name="bio_options[]" value="Triathlète"
+                                                            id="bio3" {{ in_array('Triathlète', old('bio_options', [])) ? 'checked' : '' }}>
                                                         <label class="form-check-label" for="bio3">
-                                                            <i class="fas fa-users-cog text-info me-2"></i>
-                                                            Je suis Dirigeant / Manager (club, association, fédération, structure privée)
+                                                            Triathlète
                                                         </label>
                                                     </div>
                                                 </div>
@@ -272,89 +269,10 @@
                                                 <div class="col-12">
                                                     <div class="form-check">
                                                         <input class="form-check-input bio-checkbox" type="checkbox"
-                                                            name="bio_options[]" value="Sportif / Athlète (professionnel ou amateur de haut niveau)"
-                                                            id="bio4" {{ in_array('Sportif / Athlète (professionnel ou amateur de haut niveau)', old('bio_options', [])) ? 'checked' : '' }}>
+                                                            name="bio_options[]" value="Nageur / Nageuse"
+                                                            id="bio4" {{ in_array('Nageur / Nageuse', old('bio_options', [])) ? 'checked' : '' }}>
                                                         <label class="form-check-label" for="bio4">
-                                                            <i class="fas fa-medal text-warning me-2"></i>
-                                                            Je suis Sportif / Athlète (professionnel ou amateur de haut niveau)
-                                                        </label>
-                                                    </div>
-                                                </div>
-
-                                                <!-- Option 5 -->
-                                                <div class="col-12">
-                                                    <div class="form-check">
-                                                        <input class="form-check-input bio-checkbox" type="checkbox"
-                                                            name="bio_options[]" value="Pratiquant régulier / Amateur"
-                                                            id="bio5" {{ in_array('Pratiquant régulier / Amateur', old('bio_options', [])) ? 'checked' : '' }}>
-                                                        <label class="form-check-label" for="bio5">
-                                                            <i class="fas fa-running text-secondary me-2"></i>
-                                                            Je suis Pratiquant régulier / Amateur
-                                                        </label>
-                                                    </div>
-                                                </div>
-
-                                                <!-- Option 6 -->
-                                                <div class="col-12">
-                                                    <div class="form-check">
-                                                        <input class="form-check-input bio-checkbox" type="checkbox"
-                                                            name="bio_options[]" value="Étudiant / Stagiaire (formation initiale ou continue)"
-                                                            id="bio6" {{ in_array('Étudiant / Stagiaire (formation initiale ou continue)', old('bio_options', [])) ? 'checked' : '' }}>
-                                                        <label class="form-check-label" for="bio6">
-                                                            <i class="fas fa-graduation-cap text-primary me-2"></i>
-                                                            Je suis Étudiant / Stagiaire (formation initiale ou continue)
-                                                        </label>
-                                                    </div>
-                                                </div>
-
-                                                <!-- Option 7 -->
-                                                <div class="col-12">
-                                                    <div class="form-check">
-                                                        <input class="form-check-input bio-checkbox" type="checkbox"
-                                                            name="bio_options[]" value="Professionnel en formation continue"
-                                                            id="bio7" {{ in_array('Professionnel en formation continue', old('bio_options', [])) ? 'checked' : '' }}>
-                                                        <label class="form-check-label" for="bio7">
-                                                            <i class="fas fa-user-graduate text-success me-2"></i>
-                                                            Je suis Professionnel en formation continue
-                                                        </label>
-                                                    </div>
-                                                </div>
-
-                                                <!-- Option 8 -->
-                                                <div class="col-12">
-                                                    <div class="form-check">
-                                                        <input class="form-check-input bio-checkbox" type="checkbox"
-                                                            name="bio_options[]" value="Chercheur / Consultant / Expert (dans le domaine du sport ou de la performance)"
-                                                            id="bio8" {{ in_array('Chercheur / Consultant / Expert (dans le domaine du sport ou de la performance)', old('bio_options', [])) ? 'checked' : '' }}>
-                                                        <label class="form-check-label" for="bio8">
-                                                            <i class="fas fa-microscope text-info me-2"></i>
-                                                            Je suis Chercheur / Consultant / Expert (dans le domaine du sport ou de la performance)
-                                                        </label>
-                                                    </div>
-                                                </div>
-
-                                                <!-- Option 9 -->
-                                                <div class="col-12">
-                                                    <div class="form-check">
-                                                        <input class="form-check-input bio-checkbox" type="checkbox"
-                                                            name="bio_options[]" value="À la recherche de ressources (veille, connaissances, outils professionnels)"
-                                                            id="bio9" {{ in_array('À la recherche de ressources (veille, connaissances, outils professionnels)', old('bio_options', [])) ? 'checked' : '' }}>
-                                                        <label class="form-check-label" for="bio9">
-                                                            <i class="fas fa-search text-warning me-2"></i>
-                                                            Je suis à la recherche de ressources (veille, connaissances, outils professionnels)
-                                                        </label>
-                                                    </div>
-                                                </div>
-
-                                                <!-- Option 10 -->
-                                                <div class="col-12">
-                                                    <div class="form-check">
-                                                        <input class="form-check-input bio-checkbox" type="checkbox"
-                                                            name="bio_options[]" value="Professionnel de santé (kinésithérapeute, préparateur physique, médecin du sport, nutritionniste)"
-                                                            id="bio10" {{ in_array('Professionnel de santé (kinésithérapeute, préparateur physique, médecin du sport, nutritionniste)', old('bio_options', [])) ? 'checked' : '' }}>
-                                                        <label class="form-check-label" for="bio10">
-                                                            <i class="fas fa-heartbeat text-danger me-2"></i>
-                                                            Je suis Professionnel de santé (kinésithérapeute, préparateur physique, médecin du sport, nutritionniste)
+                                                            Nageur / Nageuse
                                                         </label>
                                                     </div>
                                                 </div>
@@ -367,7 +285,6 @@
                                                             id="bio_other_checkbox"
                                                             {{ old('bio_other_text') ? 'checked' : '' }}>
                                                         <label class="form-check-label" for="bio_other_checkbox">
-                                                            <i class="fas fa-edit text-muted me-2"></i>
                                                             Autre (à préciser)
                                                         </label>
                                                     </div>
@@ -401,6 +318,44 @@
 
                                 <!-- Champ caché pour stocker la bio finale -->
                                 <input type="hidden" name="bio" id="bio_hidden">
+                            </div>
+
+                            <!-- SECTION 4 : Formule d'inscription (obligatoire) -->
+                            <div class="mb-5">
+                                <h5 class="fw-bold mb-3 pb-2 border-bottom text-primary">
+                                    Choisissez votre formule d'inscription
+                                </h5>
+
+                                <label class="form-label fw-semibold">
+                                    Formule <span class="text-danger">*</span>
+                                </label>
+
+                                <div class="card border-0 bg-light">
+                                    <div class="card-body p-3">
+                                        <div class="row g-2">
+                                            @foreach(config('stripe.plans') as $planKey => $plan)
+                                                <div class="col-md-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="plan"
+                                                            id="plan_{{ $planKey }}" value="{{ $planKey }}" required
+                                                            {{ old('plan') === $planKey ? 'checked' : '' }}>
+                                                        <label class="form-check-label" for="plan_{{ $planKey }}">
+                                                            <strong>{{ $plan['duration_months'] }} mois</strong>
+                                                            <span class="text-muted">— {{ number_format($plan['price'] / 100, 0, ',', ' ') }} €</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+
+                                        @error('plan')
+                                        <div class="text-danger mt-2 small">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <small class="text-muted">
+                                    Le paiement se fait à l'étape suivante, sur la page des tarifs.
+                                </small>
                             </div>
 
                             <!-- Conditions d'utilisation -->

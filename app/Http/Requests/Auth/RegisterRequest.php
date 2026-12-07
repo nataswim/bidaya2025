@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules;
 
 class RegisterRequest extends FormRequest
@@ -37,6 +38,9 @@ class RegisterRequest extends FormRequest
             'bio' => ['required', 'string', 'max:500'], // Augmenté car plusieurs options peuvent être sélectionnées
             'bio_options' => ['nullable', 'array'], // Optionnel car géré via JavaScript
             'bio_other_text' => ['nullable', 'string', 'max:100'],
+
+            // Étape 4 : Formule d'inscription (3, 6 ou 12 mois, voir config/stripe.php)
+            'plan' => ['required', Rule::in(array_keys(config('stripe.plans')))],
         ];
     }
 
@@ -48,6 +52,8 @@ class RegisterRequest extends FormRequest
             'date_of_birth.before' => 'Vous devez avoir au moins 17 ans pour vous inscrire.',
             'phone.regex' => 'Le numéro de téléphone doit être au format français valide (ex: 0612345678 ou +33612345678).',
             'bio.required' => 'Veuillez sélectionner au moins une option de profil.',
+            'plan.required' => 'Veuillez choisir une formule d\'inscription.',
+            'plan.in' => 'La formule choisie n\'est pas valide.',
         ];
     }
 

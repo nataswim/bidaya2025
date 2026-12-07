@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Log;
 
 class PaymentController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         // Initialiser Stripe ici
         Stripe::setApiKey(config('stripe.secret_key'));
@@ -19,7 +19,10 @@ class PaymentController extends Controller
         $plans = config('stripe.plans');
         $hasCompletedPayment = $user->payments()->where('status', 'completed')->exists();
 
-        return view('payments.index', compact('plans', 'hasCompletedPayment'));
+        // Formule choisie à l'inscription (?plan=3_months|6_months|12_months)
+        $selectedPlan = array_key_exists((string) $request->query('plan'), $plans) ? $request->query('plan') : null;
+
+        return view('payments.index', compact('plans', 'hasCompletedPayment', 'selectedPlan'));
     }
 
     public function createPaymentIntent(Request $request)

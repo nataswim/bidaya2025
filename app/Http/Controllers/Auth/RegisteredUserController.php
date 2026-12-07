@@ -74,7 +74,8 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false))
-            ->with('success', 'Bienvenue ! Votre compte a été créé avec succès.');
+        // Étape suivante : la page Tarifs, avec la formule choisie mise en avant
+        return redirect()->route('payments.index', ['plan' => $request->validated('plan')])
+            ->with('success', 'Bienvenue ! Votre compte a été créé. Finalisez votre inscription en réglant la formule choisie.');
     }
 }

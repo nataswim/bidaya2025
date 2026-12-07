@@ -39,7 +39,8 @@ class RegistrationTest extends TestCase
             'last_name' => 'User',
             'date_of_birth' => '1990-05-12',
             'phone' => '0612345678',
-            'bio' => 'Nageur loisir',
+            'bio' => 'Nageur / Nageuse',
+            'plan' => '6_months',
         ], $remplacements);
     }
 
@@ -53,7 +54,8 @@ class RegistrationTest extends TestCase
         $response = $this->post('/register', $this->donneesInscription());
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        // Étape suivante : la page Tarifs avec la formule choisie
+        $response->assertRedirect(route('payments.index', ['plan' => '6_months']));
 
         // Le nouveau compte reçoit le rôle visiteur
         $this->assertSame('visitor', User::where('email', 'test@example.com')->first()->role->slug);
@@ -78,5 +80,44 @@ class RegistrationTest extends TestCase
 
         $response->assertSessionHasErrors('date_of_birth');
         $this->assertGuest();
+    }
+
+    public function test_registration_requires_a_plan(): void
+    {
+        $response = $this->post('/register', $this->donneesInscription(['plan' => '']));
+
+        $response->assertSessionHasErrors('plan');
+        $this->assertGuest();
+    }
+
+    public function test_registration_refuses_an_unknown_plan(): void
+    {
+        $response = $this->post('/register', $this->donneesInscription(['plan' => '24_months']));
+
+        $response->assertSessionHasErrors('plan');
+        $this->assertGuest();
+    }
+
+    public function test_registration_form_shows_the_profiles_and_the_plans(): void
+    {
+        $this->get('/register')
+            ->assertOk()
+            ->assertSee('Entraîneur / Coach')
+            ->assertSee('Enseignant / Professeur')
+            ->assertSee('Triathlète')
+            ->assertSee('Nageur / Nageuse')
+            ->assertSee('Autre (à préciser)')
+            ->assertDontSee('Chercheur / Consultant')
+            ->assertSee('name="plan"', false);
+    }
+
+    public function test_the_pricing_page_highlights_the_chosen_plan(): void
+    {
+        $this->post('/register', $this->donneesInscription(['plan' => '12_months']));
+
+        $this->get(route('payments.index', ['plan' => '12_months']))
+            ->assertOk()
+            ->assertSee('Vous avez choisi la formule')
+            ->assertSee('12 mois');
     }
 }
