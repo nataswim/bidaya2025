@@ -39,6 +39,8 @@ class RegistrationTest extends TestCase
             'last_name' => 'User',
             'date_of_birth' => '1990-05-12',
             'phone' => '0612345678',
+            'country' => 'FR',
+            'city' => 'Lyon',
             'bio' => 'Nageur / Nageuse',
             'plan' => '6_months',
         ], $remplacements);
@@ -58,7 +60,34 @@ class RegistrationTest extends TestCase
         $response->assertRedirect(route('payments.index', ['plan' => '6_months']));
 
         // Le nouveau compte reçoit le rôle visiteur
-        $this->assertSame('visitor', User::where('email', 'test@example.com')->first()->role->slug);
+        $user = User::where('email', 'test@example.com')->first();
+        $this->assertSame('visitor', $user->role->slug);
+
+        // Pays et ville enregistrés
+        $this->assertSame('FR', $user->country);
+        $this->assertSame('Lyon', $user->city);
+        $this->assertSame('Lyon, France', $user->location);
+    }
+
+    public function test_registration_requires_country_and_city(): void
+    {
+        $this->post('/register', $this->donneesInscription(['country' => '', 'city' => '']))
+            ->assertSessionHasErrors(['country', 'city']);
+        $this->assertGuest();
+
+        // Pays inconnu refusé
+        $this->post('/register', $this->donneesInscription(['country' => 'ZZ']))
+            ->assertSessionHasErrors('country');
+        $this->assertGuest();
+    }
+
+    public function test_the_form_shows_country_and_city_with_france_selected(): void
+    {
+        $this->get('/register')
+            ->assertOk()
+            ->assertSee('name="country"', false)
+            ->assertSee('name="city"', false)
+            ->assertSee('<option value="FR" selected>France</option>', false);
     }
 
     public function test_registration_requires_the_personal_information(): void

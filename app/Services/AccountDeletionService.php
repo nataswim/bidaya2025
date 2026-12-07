@@ -44,6 +44,8 @@ class AccountDeletionService
                 'avatar' => null,
                 'bio' => null,
                 'phone' => null,
+                'country' => null,
+                'city' => null,
                 'date_of_birth' => null,
                 'preferences' => null,
                 'last_login_ip' => null,

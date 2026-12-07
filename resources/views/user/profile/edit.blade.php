@@ -101,6 +101,26 @@
                                        class="form-control">
                             </div>
 
+                            {{-- Pays et ville --}}
+                            <div class="col-md-6">
+                                <label for="country" class="form-label fw-semibold">Pays</label>
+                                <select name="country" id="country" autocomplete="country" class="form-select @error('country') is-invalid @enderror">
+                                    <option value="">Choisir…</option>
+                                    @foreach (\App\Support\Countries::LIST as $code => $countryName)
+                                        <option value="{{ $code }}" @selected(old('country', auth()->user()->country) === $code)>{{ $countryName }}</option>
+                                    @endforeach
+                                </select>
+                                @error('country')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="city" class="form-label fw-semibold">Ville</label>
+                                <input type="text" name="city" id="city" maxlength="100" autocomplete="address-level2"
+                                       value="{{ old('city', auth()->user()->city) }}"
+                                       class="form-control @error('city') is-invalid @enderror">
+                                @error('city')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+
                             <div class="col-12">
                                 <label for="bio" class="form-label fw-semibold">Biographie</label>
                                 <textarea name="bio" 

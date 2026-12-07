@@ -15,7 +15,7 @@ class User extends Authenticatable
         'name', 'email', 'password', 'username', 'first_name', 'last_name',
         'role_id', 'avatar', 'bio', 'phone', 'date_of_birth', 'status',
         'last_login_at', 'last_login_ip', 'login_count', 'preferences',
-        'locale', 'timezone', 'premium_until', 'messages_read_at',
+        'locale', 'timezone', 'premium_until', 'messages_read_at', 'country', 'city',
     ];
 
     protected $hidden = [
@@ -74,6 +74,14 @@ class User extends Authenticatable
 {
     return $this->hasMany(Payment::class);
 }
+
+    /** « Ville, Pays » pour l'affichage (ou null) */
+    public function getLocationAttribute(): ?string
+    {
+        $parts = array_filter([$this->city, \App\Support\Countries::name($this->country)]);
+
+        return $parts ? implode(', ', $parts) : null;
+    }
 
     /** Appareils abonnés aux notifications de l'application */
     public function pushSubscriptions()

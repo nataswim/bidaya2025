@@ -146,6 +146,10 @@
                                         @if($user->bio)
                                             <br><small class="text-info">{{ str_replace(' | ', ', ', $user->bio) }}</small>
                                         @endif
+                                        {{-- Ville et pays --}}
+                                        @if($user->location)
+                                            <br><small class="text-muted"><i class="fas fa-map-marker-alt me-1"></i>{{ $user->location }}</small>
+                                        @endif
                                     </div>
                                 </div>
                             </td>

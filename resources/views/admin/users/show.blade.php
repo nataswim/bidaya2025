@@ -76,6 +76,16 @@
                             </div>
                         @endif
 
+                        {{-- Ville et pays (inscription) --}}
+                        @if($user->location)
+                            <div class="col-md-6 mt-3">
+                                <div class="border-start border-primary border-3 ps-3">
+                                    <small class="text-muted d-block">Ville et pays</small>
+                                    <strong>{{ $user->location }}</strong>
+                                </div>
+                            </div>
+                        @endif
+
                         @if($user->locale || $user->timezone)
                             <div class="col-md-6 mt-3">
                                 <div class="border-start border-warning border-3 ps-3">

@@ -35,6 +35,8 @@ class RegisterRequest extends FormRequest
 
             // Étape 3 : Coordonnées et profil
             'phone' => ['required', 'string', 'regex:/^(\+33|0)[1-9](\d{2}){4}$/'],
+            'country' => ['required', 'string', Rule::in(\App\Support\Countries::codes())],
+            'city' => ['required', 'string', 'min:2', 'max:100'],
             'bio' => ['required', 'string', 'max:500'], // Augmenté car plusieurs options peuvent être sélectionnées
             'bio_options' => ['nullable', 'array'], // Optionnel car géré via JavaScript
             'bio_other_text' => ['nullable', 'string', 'max:100'],
@@ -71,6 +73,8 @@ class RegisterRequest extends FormRequest
             'last_name' => 'nom',
             'date_of_birth' => 'date de naissance',
             'phone' => 'téléphone',
+            'country' => 'pays',
+            'city' => 'ville',
             'bio' => 'biographie',
         ];
     }

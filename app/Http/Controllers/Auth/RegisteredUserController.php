@@ -61,6 +61,8 @@ class RegisteredUserController extends Controller
             
             // Coordonnées et bio
             'phone' => $request->phone,
+            'country' => $request->country,
+            'city' => trim($request->city),
             'bio' => $request->bio,
             
             // Configuration par défaut

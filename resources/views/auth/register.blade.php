@@ -209,6 +209,46 @@
                                     </div>
                                     <small class="text-muted">Format français ou international</small>
                                 </div>
+
+                                {{-- Pays et ville --}}
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="country" class="form-label fw-semibold">
+                                            Pays <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0">
+                                                <i class="fas fa-globe-europe text-muted"></i>
+                                            </span>
+                                            <select name="country" id="country" autocomplete="country"
+                                                class="form-select border-start-0 @error('country') is-invalid @enderror" required>
+                                                @foreach (\App\Support\Countries::LIST as $code => $countryName)
+                                                    <option value="{{ $code }}" @selected(old('country', \App\Support\Countries::DEFAULT) === $code)>{{ $countryName }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('country')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="city" class="form-label fw-semibold">
+                                            Ville <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0">
+                                                <i class="fas fa-map-marker-alt text-muted"></i>
+                                            </span>
+                                            <input type="text" name="city" id="city" maxlength="100" autocomplete="address-level2"
+                                                value="{{ old('city') }}"
+                                                class="form-control border-start-0 @error('city') is-invalid @enderror"
+                                                placeholder="Ex : Lyon" required>
+                                            @error('city')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- SECTION 3 : Profil utilisateur -->
