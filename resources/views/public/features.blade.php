@@ -1,796 +1,279 @@
 @extends('layouts.public')
 
 @section('title', 'Fonctionnalités')
-@section('meta_description', 'Toutes les fonctionnalités de Nataswim : articles, fiches techniques, exercices, plans d\'entraînement, vidéos, carnets personnels et outils de calcul.')
-
-@section('content')
-
-<!-- Hero Section -->
-<section class="bg-primary text-white py-5">
-    <div class="container-lg">
-        <div class="row align-items-center">
-            <div class="col-lg-7 mb-4 mb-lg-0">
-                <div class="d-flex align-items-center mb-3">
-                    <i class="fas fa-water me-3 fs-1"></i>
-                    <h1 class="display-4 fw-bold mb-0">Fonctionnalités</h1>
-                </div>
-                <p class="lead mb-4">
-                    Des fonctionnalités conçues spécifiquement pour améliorer vos performances  et vous 
-                    aider à atteindre vos objectifs.
-                </p>
-            </div>
-            <div class="col-lg-5 text-center">
-                <div class="bg-white bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center" 
-                     style="width: 200px; height: 200px;">
-                    <i class="fas fa-swimming-pool" style="font-size: 5rem;"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<section class="py-5 bg-light">
-    <div class="container-lg">
-        <header class="text-center mb-5">
-            <h2 class="fw-bold display-6">Outils & contenus complets</h2>
-            <p class="lead text-muted mx-auto" style="max-width: 700px;">
-                Tout ce dont vous avez besoin pour progresser, comprendre et améliorer vos performances
-            </p>
-        </header>
-        
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-            <!-- 1. Séances & Plans -->
-            <div class="col">
-                <a href="{{ route('public.workouts.index') }}" class="text-decoration-none">
-                    <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
-                        <div class="card-header bg-primary text-white">
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-clipboard-list me-3" style="font-size: 2rem;"></i>
-                                <div class="flex-grow-1">
-                                    <h4 class="mb-1">Séances & Plans</h4>
-                                    <p class="mb-0 opacity-75">{{ $workoutSectionsCount }} sections • {{ $workoutsCount }} workouts</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body p-4">
-                            <p class="card-text text-muted mb-3">
-                                Programmes structurés pour tous niveaux : technique, endurance, sprint. Plans hebdomadaires et cycles d'entraînement pour les sportifs.
-                            </p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="text-primary fw-bold">Choisir vos plans →</span>
-                                <div class="d-flex gap-1">
-                                    <span class="badge bg-success">Débutant</span>
-                                    <span class="badge bg-warning">Avancé</span>
-                                    <span class="badge bg-danger">Pro</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            
-            <!-- 2. Exercices spécialisés -->
-            <div class="col">
-                <a href="{{ route('exercices.index') }}" class="text-decoration-none">
-                    <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
-                        <div class="card-header bg-success text-white">
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-dumbbell me-3" style="font-size: 2rem;"></i>
-                                <div class="flex-grow-1">
-                                    <h4 class="mb-1">Exercices spécialisés</h4>
-                                    <p class="mb-0 opacity-75">{{ $exercicesCount }} {{ $exercicesCount > 1 ? 'exercices disponibles' : 'exercice disponible' }}</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body p-4">
-                            <p class="card-text text-muted mb-3">
-                                Bibliothèque d'exercices musculation, natation et préparation physique. Techniques détaillées avec vidéos et conseils professionnels.
-                            </p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="text-success fw-bold">Voir les exercices →</span>
-                                <div class="d-flex gap-1">
-                                    <span class="badge bg-info">Vidéos</span>
-                                    <span class="badge bg-primary">Détaillés</span>
-                                    <span class="badge bg-warning">Techniques</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            
-            <!-- 3. Fiches techniques -->
-            <div class="col">
-                <a href="{{ route('public.fiches.index') }}" class="text-decoration-none">
-                    <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
-                        <div class="card-header bg-info text-white">
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-book-open me-3" style="font-size: 2rem;"></i>
-                                <div class="flex-grow-1">
-                                    <h4 class="mb-1">Fiches techniques</h4>
-                                    <p class="mb-0 opacity-75">{{ $fichesCategoriesCount }} catégories • {{ $fichesCount }} fiches</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body p-4">
-                            <p class="card-text text-muted mb-3">
-                                Des guides complets sur les techniques, préparation physique, entraînement, sciences, stratégies et plus.
-                            </p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="text-info fw-bold">Accéder aux fiches →</span>
-                                <div class="d-flex gap-1">
-                                    <span class="badge bg-success">Sciences</span>
-                                    <span class="badge bg-primary">Techniques</span>
-                                    <span class="badge bg-warning">Stratégies</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            
-            <!-- 4. Calculateurs & Outils -->
-            <div class="col">
-                <a href="{{ route('tools.index') }}" class="text-decoration-none">
-                    <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
-                        <div class="card-header bg-warning text-dark">
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-calculator me-3" style="font-size: 2rem;"></i>
-                                <div class="flex-grow-1">
-                                    <h4 class="mb-1">Calculateurs & Outils</h4>
-                                    <p class="mb-0 opacity-75">18 outils spécialisés disponibles</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body p-4">
-                            <p class="card-text text-muted mb-3">
-                                Outils de calcul spécialisés : VNC, prédicteur de temps natation, zones cardiaques, planification triathlon.
-                            </p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="text-warning fw-bold">Utiliser nos outils →</span>
-                                <div class="d-flex gap-1">
-                                    <span class="badge bg-success">Gratuit</span>
-                                    <span class="badge bg-primary">Précis</span>
-                                    <span class="badge bg-info">Pratique</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            
-            <!-- 5. Suivi de progression -->
-            <div class="col">
-                <div class="card h-100 shadow-lg border-0 bg-white category-card opacity-75">
-                    <div class="card-header bg-secondary text-white">
-                        <div class="d-flex align-items-center">
-                            <i class="fas fa-chart-line me-3" style="font-size: 2rem;"></i>
-                            <div class="flex-grow-1">
-                                <h4 class="mb-1">Suivi de progression</h4>
-                                <p class="mb-0 opacity-75">Bientôt disponible</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body p-4">
-                        <p class="card-text text-muted mb-3">
-                            Enregistrez vos performances, analysez votre évolution avec graphiques et statistiques détaillés.
-                        </p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="text-secondary fw-bold">Prochainement →</span>
-                            <div class="d-flex gap-1">
-                                <span class="badge bg-info">Statistiques</span>
-                                <span class="badge bg-success">Graphiques</span>
-                                <span class="badge bg-primary">Analyses</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- 6. Ressources téléchargeables -->
-            <div class="col">
-                <a href="{{ route('ebook.index') }}" class="text-decoration-none">
-                    <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
-                        <div class="card-header bg-danger text-white">
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-download me-3" style="font-size: 2rem;"></i>
-                                <div class="flex-grow-1">
-                                    <h4 class="mb-1">Ressources téléchargeables</h4>
-                                    <p class="mb-0 opacity-75">{{ $downloadCategoriesCount }} catégories • {{ $totalDownloads }} ressources</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body p-4">
-                            <p class="card-text text-muted mb-3">
-                                Documents PDF, vidéos d'entraînement, guides techniques et supports pédagogiques pour techniciens, sportifs et entraîneurs.
-                            </p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="text-danger fw-bold">Télécharger les documents →</span>
-                                <div class="d-flex gap-1">
-                                    <span class="badge bg-success">PDF</span>
-                                    <span class="badge bg-primary">Vidéos</span>
-                                    <span class="badge bg-warning">Guides</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-
-<!--  Section -->
-<section class="bg-gradient-primary text-white py-5">
-    <div class="container-lg">
-        <div class="row align-items-center">
-
-        <div class="col-12 text-center">
-                {{-- Lien texte vers le guide (remplace l'ancienne image) --}}
-                <a href="{{ route('guide') }}" class="btn btn-light btn-lg fw-semibold px-4">Comment utiliser l'application</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-                        
-
-
-
-<!-- Fonctionnalités principales -->
-<section class="py-5 bg-white">
-    <div class="container-lg">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold mb-4">Fonctionnalités</h2>
-            <p class="lead text-muted mx-auto" style="max-width: 700px;">
-                Des outils puissants pour optimiser vos entraînements et suivre vos progrès avec précision
-            </p>
-        </div>
-
-        <div class="row g-4">
-            <!-- Planification avancée -->
-            <div class="col-md-6 col-lg-3">
-                <article class="card border-0 shadow-sm h-100 text-center">
-                    <div class="card-body p-4">
-                        <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
-                             style="width: 100px; height: 100px;">
-                            <i class="fas fa-swimming-pool text-primary" style="font-size: 3rem;"></i>
-                        </div>
-                        <h3 class="h4 mb-3">Planification avancée</h3>
-                        <p class="text-muted">
-                            Créez et personnalisez des plans d'entraînement détaillés adaptés à votre niveau, vos objectifs 
-                            et votre emploi du temps. Organisez vos séances de manière optimale.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Suivi de performance -->
-            <div class="col-md-6 col-lg-3">
-                <article class="card border-0 shadow-sm h-100 text-center">
-                    <div class="card-body p-4">
-                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
-                             style="width: 100px; height: 100px;">
-                            <i class="fas fa-chart-line text-success" style="font-size: 3rem;"></i>
-                        </div>
-                        <h3 class="h4 mb-3">Suivi de performance</h3>
-                        <p class="text-muted">
-                            Suivez en temps réel votre progression avec des statistiques détaillées, des graphiques 
-                            d'évolution et des analyses comparatives pour optimiser vos performances.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Bibliothèque d'exercices -->
-            <div class="col-md-6 col-lg-3">
-                <article class="card border-0 shadow-sm h-100 text-center">
-                    <div class="card-body p-4">
-                        <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
-                             style="width: 100px; height: 100px;">
-                            <i class="fas fa-clipboard-list text-danger" style="font-size: 3rem;"></i>
-                        </div>
-                        <h3 class="h4 mb-3">Bibliothèque d'exercices</h3>
-                        <p class="text-muted">
-                            Accédez à une bibliothèque complète d'exercices techniques spécifiques, classés 
-                            par niveau, style et objectif d'entraînement.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Gestion des séries -->
-            <div class="col-md-6 col-lg-3">
-                <article class="card border-0 shadow-sm h-100 text-center">
-                    <div class="card-body p-4">
-                        <div class="bg-info bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
-                             style="width: 100px; height: 100px;">
-                            <i class="fas fa-stopwatch text-info" style="font-size: 3rem;"></i>
-                        </div>
-                        <h3 class="h4 mb-3">Gestion des séries</h3>
-                        <p class="text-muted">
-                            Créez et suivez des séries personnalisées avec contrôle précis des distances, 
-                            répétitions, intensités et temps de récupération.
-                        </p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Fonctionnalités spécifiques -->
-<section class="py-5 bg-light">
-    <div class="container-lg">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold mb-4">Fonctionnalités spécialisées</h2>
-            <p class="lead text-muted mx-auto" style="max-width: 700px;">
-                Développées spécifiquement pour les besoins des sportifs et entraîneurs
-            </p>
-        </div>
-
-        <div class="row g-4">
-            <!-- Entraînement technique -->
-            <div class="col-md-6 col-lg-4">
-                <article class="card border-0 shadow-sm h-100">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
-                                <i class="fas fa-dumbbell text-primary"></i>
-                            </div>
-                            <h3 class="h5 mb-0">Entraînement technique</h3>
-                        </div>
-                        <p class="text-muted mb-0">
-                            Améliorez votre technique de nage grâce à des exercices ciblés pour chaque style : 
-                            crawl, brasse, dos et papillon.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Analyse de vitesse -->
-            <div class="col-md-6 col-lg-4">
-                <article class="card border-0 shadow-sm h-100">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
-                                <i class="fas fa-tachometer-alt text-success"></i>
-                            </div>
-                            <h3 class="h5 mb-0">Analyse de vitesse</h3>
-                        </div>
-                        <p class="text-muted mb-0">
-                            Mesurez et analysez vos performances par section de nage, identifiez vos points forts et 
-                            vos opportunités d'amélioration.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Gestion de l'intensité -->
-            <div class="col-md-6 col-lg-4">
-                <article class="card border-0 shadow-sm h-100">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-danger bg-opacity-10 rounded-circle p-3 me-3">
-                                <i class="fas fa-heartbeat text-danger"></i>
-                            </div>
-                            <h3 class="h5 mb-0">Gestion de l'intensité</h3>
-                        </div>
-                        <p class="text-muted mb-0">
-                            Contrôlez l'intensité de vos entraînements grâce à des indicateurs de fréquence cardiaque 
-                            et d'effort perçu.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Modèles de séances -->
-            <div class="col-md-6 col-lg-4">
-                <article class="card border-0 shadow-sm h-100">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
-                                <i class="fas fa-list-alt text-warning"></i>
-                            </div>
-                            <h3 class="h5 mb-0">Modèles de séances</h3>
-                        </div>
-                        <p class="text-muted mb-0">
-                            Utilisez des modèles de séances pré-établis ou créez et sauvegardez vos propres modèles 
-                            pour une réutilisation facile.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Espace coach -->
-            <div class="col-md-6 col-lg-4">
-                <article class="card border-0 shadow-sm h-100">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
-                                <i class="fas fa-user-cog text-info"></i>
-                            </div>
-                            <h3 class="h5 mb-0">Espace coach</h3>
-                        </div>
-                        <p class="text-muted mb-0">
-                            Fonctionnalités dédiées aux entraîneurs pour créer, assigner et suivre les programmes 
-                            d'entraînement de leurs athlètes.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Historique complet -->
-            <div class="col-md-6 col-lg-4">
-                <article class="card border-0 shadow-sm h-100">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-secondary bg-opacity-10 rounded-circle p-3 me-3">
-                                <i class="fas fa-database text-secondary"></i>
-                            </div>
-                            <h3 class="h5 mb-0">Historique complet</h3>
-                        </div>
-                        <p class="text-muted mb-0">
-                            Archivage et visualisation de l'historique complet de vos entraînements, avec possibilité 
-                            d'export et d'analyse.
-                        </p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Interface intuitive -->
-<section class="py-5 bg-white">
-    <div class="container-lg">
-        <div class="row align-items-center">
-            <div class="col-lg-6 mb-4 mb-lg-0">
-                <h2 class="fw-bold mb-4">Interface intuitive et puissante</h2>
-                <p class="mb-4">
-                    Notre application a été conçue pour offrir une expérience utilisateur optimale, que vous soyez 
-                    un nageur débutant ou un athlète de haut niveau.
-                </p>
-                <ul class="list-unstyled">
-                    <li class="d-flex align-items-center mb-3">
-                        <i class="fas fa-check-circle text-success me-3"></i>
-                        <span>Navigation simple et intuitive pour tous les niveaux</span>
-                    </li>
-                    <li class="d-flex align-items-center mb-3">
-                        <i class="fas fa-check-circle text-success me-3"></i>
-                        <span>Visualisation claire de vos données et statistiques</span>
-                    </li>
-                    <li class="d-flex align-items-center mb-3">
-                        <i class="fas fa-check-circle text-success me-3"></i>
-                        <span>Personnalisation complète selon vos préférences</span>
-                    </li>
-                    <li class="d-flex align-items-center">
-                        <i class="fas fa-check-circle text-success me-3"></i>
-                        <span>Accessible sur tous vos appareils, même au bord du bassin</span>
-                    </li>
-                </ul>
-            </div>
-            <div class="col-lg-6">
-                <div class="bg-light rounded p-5 text-center">
-                    <i class="fas fa-laptop text-primary" style="font-size: 8rem; opacity: 0.1;"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Avantages -->
-<section class="py-5 bg-primary text-white">
-    <div class="container-lg">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold mb-3">Avantages Nataswim</h2>
-            <p class="lead mx-auto" style="max-width: 700px;">
-                Pourquoi des milliers de nageurs et d'entraîneurs nous font confiance
-            </p>
-        </div>
-
-        <div class="row g-4">
-            <!-- Progression structurée -->
-            <div class="col-md-6">
-                <article class="card bg-white bg-opacity-10 border-0 h-100">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-white rounded-circle p-2 me-3">
-                                <i class="fas fa-check-circle text-success fs-4"></i>
-                            </div>
-                            <h3 class="h5 mb-0">Progression structurée</h3>
-                        </div>
-                        <p class="mb-0 opacity-75">
-                            Progressez de manière méthodique et scientifique avec des plans adaptés à votre niveau 
-                            actuel et vos objectifs.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Expertise intégrée -->
-            <div class="col-md-6">
-                <article class="card bg-white bg-opacity-10 border-0 h-100">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-white rounded-circle p-2 me-3">
-                                <i class="fas fa-lightbulb text-warning fs-4"></i>
-                            </div>
-                            <h3 class="h5 mb-0">Expertise intégrée</h3>
-                        </div>
-                        <p class="mb-0 opacity-75">
-                            Bénéficiez de l'expertise d'entraîneurs professionnels dans la conception de vos programmes 
-                            d'entraînement.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Communauté motivante -->
-            <div class="col-md-6">
-                <article class="card bg-white bg-opacity-10 border-0 h-100">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-white rounded-circle p-2 me-3">
-                                <i class="fas fa-users text-info fs-4"></i>
-                            </div>
-                            <h3 class="h5 mb-0">Communauté motivante</h3>
-                        </div>
-                        <p class="mb-0 opacity-75">
-                            Rejoignez une communauté de nageurs partageant les mêmes objectifs pour rester motivé et 
-                            échanger des conseils.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Accessibilité maximale -->
-            <div class="col-md-6">
-                <article class="card bg-white bg-opacity-10 border-0 h-100">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-white rounded-circle p-2 me-3">
-                                <i class="fas fa-mobile-alt text-primary fs-4"></i>
-                            </div>
-                            <h3 class="h5 mb-0">Accessibilité maximale</h3>
-                        </div>
-                        <p class="mb-0 opacity-75">
-                            Accédez à vos plans et suivez vos performances depuis n'importe quel appareil, même au 
-                            bord du bassin.
-                        </p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Témoignages -->
-<section class="py-5 bg-light">
-    <div class="container-lg">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold mb-3">Ce qu'en disent nos utilisateurs</h2>
-            <p class="lead text-muted mx-auto" style="max-width: 700px;">
-                Découvrez comment notre application aide les nageurs à atteindre leurs objectifs
-            </p>
-        </div>
-
-        <div class="row g-4">
-            <!-- Témoignage 1 -->
-            <div class="col-md-4">
-                <article class="card h-100 border-0 shadow-sm">
-                    <div class="card-body p-4">
-                        <div class="mb-3">
-                            <i class="fas fa-star text-warning"></i>
-                            <i class="fas fa-star text-warning"></i>
-                            <i class="fas fa-star text-warning"></i>
-                            <i class="fas fa-star text-warning"></i>
-                            <i class="fas fa-star text-warning"></i>
-                        </div>
-                        <p class="mb-4 fst-italic">
-                            "Cette application a révolutionné mon approche de l'entraînement. J'ai amélioré mon 200m 
-                            papillon de 3 secondes en seulement deux mois grâce aux séries personnalisées et au suivi précis."
-                        </p>
-                        <div class="d-flex align-items-center">
-                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" 
-                                 style="width: 45px; height: 45px;">
-                                <span class="fw-bold">S</span>
-                            </div>
-                            <div>
-                                <h5 class="mb-0 fw-semibold">Sophie E.</h5>
-                                <small class="text-muted">Nageuse de compétition</small>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Témoignage 2 -->
-            <div class="col-md-4">
-                <article class="card h-100 border-0 shadow-sm">
-                    <div class="card-body p-4">
-                        <div class="mb-3">
-                            <i class="fas fa-star text-warning"></i>
-                            <i class="fas fa-star text-warning"></i>
-                            <i class="fas fa-star text-warning"></i>
-                            <i class="fas fa-star text-warning"></i>
-                            <i class="fas fa-star text-warning"></i>
-                        </div>
-                        <p class="mb-4 fst-italic">
-                            "En tant qu'entraîneur, je peux désormais gérer facilement les programmes de toute mon équipe. 
-                            La possibilité de personnaliser les plans selon le niveau de chaque nageur est inestimable."
-                        </p>
-                        <div class="d-flex align-items-center">
-                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" 
-                                 style="width: 45px; height: 45px;">
-                                <span class="fw-bold">N</span>
-                            </div>
-                            <div>
-                                <h5 class="mb-0 fw-semibold">Nicolas G.</h5>
-                                <small class="text-muted">Coach de club</small>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Témoignage 3 -->
-            <div class="col-md-4">
-                <article class="card h-100 border-0 shadow-sm">
-                    <div class="card-body p-4">
-                        <div class="mb-3">
-                            <i class="fas fa-star text-warning"></i>
-                            <i class="fas fa-star text-warning"></i>
-                            <i class="fas fa-star text-warning"></i>
-                            <i class="fas fa-star text-warning"></i>
-                            <i class="fas fa-star text-warning"></i>
-                        </div>
-                        <p class="mb-4 fst-italic">
-                            "La planification intuitive et le suivi détaillé m'ont permis d'améliorer considérablement mes 
-                            performances. L'application s'est parfaitement intégrée à ma préparation pour mon premier triathlon."
-                        </p>
-                        <div class="d-flex align-items-center">
-                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" 
-                                 style="width: 45px; height: 45px;">
-                                <span class="fw-bold">T</span>
-                            </div>
-                            <div>
-                                <h5 class="mb-0 fw-semibold">Thomas D.</h5>
-                                <small class="text-muted">Triathlète amateur</small>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- CTA -->
-<section class="py-5 bg-primary text-white text-center">
-    <div class="container-lg py-3">
-        <h2 class="mb-4 fw-bold">Prêt à transformer votre entraînement ?</h2>
-        <p class="lead mb-4 mx-auto" style="max-width: 700px;">
-            Rejoignez des milliers de sportifs et entraîneurs qui utilisent notre application pour atteindre 
-            leurs objectifs.
-        </p>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="{{ route('contact') }}" class="btn btn-light btn-lg">
-                Nous contacter
-                <i class="fas fa-chevron-right ms-2"></i>
-            </a>
-        </div>
-    </div>
-</section>
-
-@endsection
+@section('meta_description', 'Les fonctionnalités de Nataswim : apprendre (articles, fiches, vidéos, formations), s\'entraîner (séances, exercices, plans) et progresser (planification, statistiques, carnets, application).')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/guide.css') . '?v=' . filemtime(public_path('css/guide.css')) }}">
 <style>
-/* Cards catégories - Design amélioré */
-.category-card {
-    transition: all 0.3s ease;
-    overflow: hidden;
-    border-radius: 12px;
-}
-
-.category-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 25px 50px rgba(0,0,0,0.15) !important;
-}
-
-.category-card .card-header {
-    border-bottom: 3px solid rgba(255,255,255,0.2);
-    padding: 1.25rem;
-}
-
-.category-card .card-header h4 {
-    font-size: 1.25rem;
-    margin-bottom: 0.25rem;
-}
-
-/* Effets hover spécifiques par couleur */
-.category-card:hover .bg-primary {
-    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%) !important;
-}
-
-.category-card:hover .bg-success {
-    background: linear-gradient(135deg, #198754 0%, #146c43 100%) !important;
-}
-
-.category-card:hover .bg-info {
-    background: linear-gradient(135deg, #0dcaf0 0%, #0aa2c0 100%) !important;
-}
-
-.category-card:hover .bg-warning {
-    background: linear-gradient(135deg, #ffc107 0%, #cc9a06 100%) !important;
-}
-
-.category-card:hover .bg-danger {
-    background: linear-gradient(135deg, #dc3545 0%, #bb0a31 100%) !important;
-}
-
-.category-card:hover .bg-secondary {
-    background: linear-gradient(135deg, #6c757d 0%, #565e64 100%) !important;
-}
-
-/* Amélioration des badges */
-.category-card .badge {
-    font-size: 0.7rem;
-    padding: 0.35rem 0.65rem;
-    font-weight: 600;
-}
-
-.hover-lift {
-    transition: all 0.3s ease;
-}
-
-.hover-lift:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .category-card .card-header h4 {
-        font-size: 1.1rem;
-    }
-    
-    .category-card .card-header i {
-        font-size: 1.5rem !important;
-    }
-    
-    .category-card .badge {
-        font-size: 0.65rem;
-        padding: 0.25rem 0.5rem;
-    }
-}
-
-/* Animation au chargement */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.category-card {
-    animation: fadeInUp 0.6s ease-out;
-}
-
-.category-card:nth-child(1) { animation-delay: 0.1s; }
-.category-card:nth-child(2) { animation-delay: 0.2s; }
-.category-card:nth-child(3) { animation-delay: 0.3s; }
-.category-card:nth-child(4) { animation-delay: 0.4s; }
-.category-card:nth-child(5) { animation-delay: 0.5s; }
-.category-card:nth-child(6) { animation-delay: 0.6s; }
+    /* Compléments propres à la page Fonctionnalités */
+    .ft-stat { text-align: center; padding: 1rem .5rem; }
+    .ft-stat strong { display: block; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; color: var(--gd-primary); line-height: 1.1; }
+    .ft-stat span { font-size: .9rem; color: #4d6472; }
+    .ft-pillar { border-radius: 20px; background: #fff; border: 1px solid var(--gd-line); padding: 1.75rem; height: 100%; display: flex; flex-direction: column; }
+    .ft-pillar-head { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; }
+    .ft-pillar-head .gd-icon { margin-bottom: 0; }
+    .ft-pillar ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+    .ft-pillar li { display: flex; gap: .7rem; padding: .55rem 0; border-top: 1px solid var(--gd-line); }
+    .ft-pillar li:first-child { border-top: 0; }
+    .ft-pillar li i { color: var(--gd-aqua); margin-top: .25rem; width: 18px; text-align: center; }
+    .ft-pillar li a { color: var(--gd-dark); font-weight: 600; text-decoration: none; }
+    .ft-pillar li a:hover { color: var(--gd-primary); }
+    .ft-pillar li small { display: block; color: #5f7482; }
+    .ft-quote { background: #fff; border: 1px solid var(--gd-line); border-radius: 18px; padding: 1.5rem; height: 100%; display: flex; flex-direction: column; }
+    .ft-quote blockquote { font-style: italic; color: #33505f; flex: 1; }
+    .ft-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--gd-primary), var(--gd-aqua)); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .ft-tool { display: flex; align-items: center; gap: .8rem; background: #fff; border: 1px solid var(--gd-line); border-radius: 14px; padding: .9rem 1rem; color: var(--gd-dark); text-decoration: none; height: 100%; transition: transform .2s ease, box-shadow .2s ease; }
+    .ft-tool:hover, .ft-tool:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(1, 115, 180, .14); color: var(--gd-dark); }
+    .ft-tool i { font-size: 1.3rem; color: var(--gd-primary); width: 28px; text-align: center; }
+    .ft-final { background: linear-gradient(135deg, var(--gd-primary), var(--gd-deep)); color: #fff; border-radius: 24px; padding: 2.5rem 1.5rem; text-align: center; }
+    .ft-final .btn-light { color: var(--gd-primary); font-weight: 700; }
 </style>
 @endpush
+
+@section('content')
+@php
+    // Compteurs fournis par SiteStatsService ; formules depuis config/stripe.php
+    $plans = config('stripe.plans');
+    $stats = array_filter([
+        ['value' => $workoutsCount ?? 0, 'label' => 'séances prêtes'],
+        ['value' => $exercicesCount ?? 0, 'label' => 'exercices'],
+        ['value' => $fichesPublishedCount ?? ($fichesCount ?? 0), 'label' => 'fiches techniques'],
+        ['value' => $totalDownloads ?? 0, 'label' => 'documents à télécharger'],
+    ], fn ($s) => $s['value'] > 0);
+@endphp
+<div class="gd">
+
+    {{-- En-tête --}}
+    <header class="gd-hero">
+        <div class="container-lg">
+            <span class="gd-chip mb-3"><i class="fas fa-water" aria-hidden="true"></i>Natation · Triathlon · Préparation physique</span>
+            <h1 class="mb-3">Fonctionnalités</h1>
+            <p class="lead mb-4">Des fonctionnalités conçues spécifiquement pour améliorer vos performances et vous aider à atteindre vos objectifs.</p>
+            <div class="d-flex flex-wrap gap-2">
+                @auth
+                    <a href="{{ route('user.dashboard') }}" class="btn btn-light btn-lg"><i class="fas fa-circle-user me-2" aria-hidden="true"></i>Ouvrir mon espace</a>
+                @else
+                    <a href="{{ route('register') }}" class="btn btn-light btn-lg"><i class="fas fa-user-plus me-2" aria-hidden="true"></i>Créer mon compte</a>
+                @endauth
+                <a href="#outils" class="btn btn-outline-light btn-lg"><i class="fas fa-calculator me-2" aria-hidden="true"></i>Essayer un outil gratuit</a>
+            </div>
+        </div>
+    </header>
+
+    {{-- Chiffres clés (contenus réellement publiés) --}}
+    @if ($stats)
+        <section class="bg-white border-bottom" aria-label="Chiffres clés">
+            <div class="container-lg">
+                <div class="row">
+                    @foreach ($stats as $stat)
+                        <div class="col-6 col-md-3 ft-stat">
+                            <strong>{{ number_format($stat['value'], 0, ',', ' ') }}</strong>
+                            <span>{{ $stat['label'] }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- 3 piliers --}}
+    <section class="gd-section">
+        <div class="container-lg">
+            <span class="gd-kicker">Tout au même endroit</span>
+            <h2 class="mb-2">Apprendre, s'entraîner, progresser</h2>
+            <p class="text-muted mb-4">Nataswim réunit les contenus d'un centre de formation et les outils de suivi d'un carnet d'entraînement.</p>
+            <div class="row g-4">
+                @foreach ([
+                    ['fa-graduation-cap', 'Apprendre', 'Comprendre la technique et la physiologie.', [
+                        ['fa-newspaper', 'Articles', 'Dossiers natation, triathlon, santé', 'public.index'],
+                        ['fa-file-alt', 'Fiches techniques', 'Technique de nage, éducatifs, pédagogie', 'public.fiches.index'],
+                        ['fa-video', 'Vidéos', 'Démonstrations et analyses de mouvements', 'public.videos.index'],
+                        ['fa-layer-group', 'Catalogue de formation', 'Parcours en sections, modules et unités', 'public.catalogue.index'],
+                    ]],
+                    ['fa-person-swimming', 'S\'entraîner', 'Des contenus prêts à l\'emploi, au bord du bassin.', [
+                        ['fa-list-ol', 'Séances', 'Par niveau, objectif et discipline', 'public.workouts.index'],
+                        ['fa-dumbbell', 'Exercices', 'Musculation et préparation physique', 'exercices.index'],
+                        ['fa-route', 'Plans d\'entraînement', 'Programmes en cycles et séances', 'user.training.index'],
+                        ['fa-download', 'Documents & eBooks', 'Guides, plans et supports à télécharger', 'ebook.index'],
+                    ]],
+                    ['fa-chart-line', 'Progresser', 'Planifier, mesurer, s\'améliorer.', [
+                        ['fa-calendar-alt', 'Planification', 'Calendrier, séances à venir et réalisées', 'user.calendar.index'],
+                        ['fa-chart-column', 'Mes progrès', 'Kilomètres, régularité, ressenti, douleurs', 'user.progress'],
+                        ['fa-book', 'Carnets', 'Vos contenus rangés par thème, export PDF', 'user.notebooks.index'],
+                        ['fa-mobile-screen-button', 'Application', 'Sur l\'écran d\'accueil, avec notifications', 'application'],
+                    ]],
+                ] as [$icon, $title, $text, $items])
+                    <div class="col-lg-4">
+                        <div class="ft-pillar">
+                            <div class="ft-pillar-head">
+                                <span class="gd-icon" aria-hidden="true"><i class="fas {{ $icon }}"></i></span>
+                                <div>
+                                    <h3 class="h4 fw-bold mb-0">{{ $title }}</h3>
+                                    <small class="text-muted">{{ $text }}</small>
+                                </div>
+                            </div>
+                            <ul>
+                                @foreach ($items as [$itemIcon, $itemTitle, $itemText, $route])
+                                    <li>
+                                        <i class="fas {{ $itemIcon }}" aria-hidden="true"></i>
+                                        <span><a href="{{ route($route) }}">{{ $itemTitle }}</a><small>{{ $itemText }}</small></span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Comment ça marche --}}
+    <section class="gd-section gd-section--alt">
+        <div class="container-lg">
+            <span class="gd-kicker">Simple</span>
+            <h2 class="mb-4">Comment ça marche ?</h2>
+            <div class="row g-4 pt-2">
+                @foreach ([
+                    ['Créez votre compte', 'En 2 minutes, en indiquant votre profil : nageur, triathlète, entraîneur, enseignant…'],
+                    ['Choisissez votre formule', '3, 6 ou 12 mois, en paiement unique : tout le contenu et les outils de suivi sont débloqués.'],
+                    ['Entraînez-vous et progressez', 'Planifiez, réalisez, complétez vos séances : vos statistiques se construisent toutes seules.'],
+                ] as $i => [$title, $text])
+                    <div class="col-md-4">
+                        <div class="gd-step">
+                            <span class="gd-step-num" aria-hidden="true">{{ $i + 1 }}</span>
+                            <h3>{{ $title }}</h3>
+                            <p class="mb-0">{{ $text }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Pour qui --}}
+    <section class="gd-section">
+        <div class="container-lg">
+            <span class="gd-kicker">Pour qui ?</span>
+            <h2 class="mb-4">Un espace qui s'adapte à vous</h2>
+            <div class="row g-4">
+                @foreach ([
+                    ['fa-person-swimming', 'Nageurs et triathlètes', 'Des séances adaptées à votre niveau, un calendrier, et des graphiques pour voir vos progrès semaine après semaine.'],
+                    ['fa-chalkboard-user', 'Entraîneurs', 'Fiches techniques, éducatifs, séances réutilisables et carnets pour préparer vos groupes plus vite.'],
+                    ['fa-school', 'Enseignants et clubs', 'Des supports pédagogiques et des documents prêts à imprimer. Inscriptions collectives sur demande.'],
+                ] as [$icon, $title, $text])
+                    <div class="col-md-4">
+                        <div class="gd-card">
+                            <span class="gd-icon" aria-hidden="true"><i class="fas {{ $icon }}"></i></span>
+                            <h3>{{ $title }}</h3>
+                            <p class="mb-0">{{ $text }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Outils gratuits : essayer tout de suite --}}
+    <section id="outils" class="gd-section gd-section--alt">
+        <div class="container-lg">
+            <span class="gd-kicker">Gratuit, sans inscription</span>
+            <h2 class="mb-2">Essayez dès maintenant</h2>
+            <p class="text-muted mb-4">Nos outils et calculateurs sont accessibles à tous.</p>
+            <div class="row g-3">
+                @foreach ([
+                    ['fa-stopwatch', 'Chronomètre natation', 'tools.chronometre'],
+                    ['fa-chart-line', 'Prédicteur de temps natation', 'tools.swimming-predictor'],
+                    ['fa-gauge-high', 'Calculateur de VNC', 'tools.vnc'],
+                    ['fa-person-swimming', 'Planificateur natation', 'tools.swimming-planner'],
+                    ['fa-medal', 'Planificateur triathlon', 'tools.triathlon-planner'],
+                    ['fa-weight-scale', 'Calculateur d\'IMC', 'tools.bmi'],
+                ] as [$icon, $title, $route])
+                    @if (Route::has($route))
+                        <div class="col-sm-6 col-lg-4">
+                            <a href="{{ route($route) }}" class="ft-tool">
+                                <i class="fas {{ $icon }}" aria-hidden="true"></i>
+                                <span class="fw-semibold flex-fill">{{ $title }}</span>
+                                <i class="fas fa-arrow-right small" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    @endif
+                @endforeach
+            </div>
+            <div class="text-center mt-4">
+                <a href="{{ route('tools.index') }}" class="btn btn-outline-primary">Voir tous les outils</a>
+            </div>
+        </div>
+    </section>
+
+    {{-- Témoignages --}}
+    <section class="gd-section">
+        <div class="container-lg">
+            <span class="gd-kicker">Ils utilisent Nataswim</span>
+            <h2 class="mb-4">Ce qu'en disent nos utilisateurs</h2>
+            <div class="row g-4">
+                @foreach ([
+                    ['Cette application a révolutionné mon approche de l\'entraînement. J\'ai amélioré mon 200m papillon de 3 secondes en seulement deux mois grâce aux séries personnalisées et au suivi précis.', 'Sophie E.', 'Nageuse de compétition'],
+                    ['En tant qu\'entraîneur, je peux désormais gérer facilement les programmes de toute mon équipe. La possibilité de personnaliser les plans selon le niveau de chaque nageur est inestimable.', 'Nicolas G.', 'Coach de club'],
+                    ['La planification intuitive et le suivi détaillé m\'ont permis d\'améliorer considérablement mes performances. L\'application s\'est parfaitement intégrée à ma préparation pour mon premier triathlon.', 'Thomas D.', 'Triathlète amateur'],
+                ] as [$quote, $name, $role])
+                    <div class="col-md-4">
+                        <figure class="ft-quote mb-0">
+                            <div class="text-warning mb-2" aria-label="5 étoiles sur 5">
+                                @for ($i = 0; $i < 5; $i++)<i class="fas fa-star" aria-hidden="true"></i>@endfor
+                            </div>
+                            <blockquote class="mb-3">« {{ $quote }} »</blockquote>
+                            <figcaption class="d-flex align-items-center gap-3">
+                                <span class="ft-avatar" aria-hidden="true">{{ mb_substr($name, 0, 1) }}</span>
+                                <span><strong class="d-block">{{ $name }}</strong><small class="text-muted">{{ $role }}</small></span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Application --}}
+    <section class="gd-section pt-0">
+        <div class="container-lg">
+            <div class="gd-app-band d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div>
+                    <h2 class="h4 text-white mb-1"><i class="fas fa-mobile-screen-button me-2" aria-hidden="true"></i>Nataswim dans votre poche</h2>
+                    <p class="mb-0 opacity-75">Installez l'application en 30 secondes : plein écran, barre de navigation et notifications.</p>
+                </div>
+                <a href="{{ route('application') }}" class="btn btn-light btn-lg">Installer l'application</a>
+            </div>
+        </div>
+    </section>
+
+    {{-- Formules + appel final --}}
+    <section class="gd-section gd-section--alt">
+        <div class="container-lg">
+            <div class="ft-final">
+                <h2 class="text-white mb-2">Prêt à transformer votre entraînement ?</h2>
+                <p class="mb-4 opacity-75">Accès complet à tous les contenus et outils de suivi, en paiement unique, sans renouvellement automatique.</p>
+                <div class="row g-3 justify-content-center mb-4">
+                    @foreach ($plans as $key => $plan)
+                        <div class="col-4 col-md-3 col-lg-2">
+                            <div class="rounded-4 p-2 {{ $key === '12_months' ? 'bg-white text-dark' : 'border border-light border-opacity-50' }}">
+                                <div class="small fw-semibold">{{ str_replace(' Premium', '', $plan['name']) }}</div>
+                                <div class="h4 fw-bold mb-0 {{ $key === '12_months' ? 'text-gd' : '' }}">{{ number_format($plan['price'] / 100, 0, ',', ' ') }} €</div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    @auth
+                        <a href="{{ route('payments.index') }}" class="btn btn-light btn-lg"><i class="fas fa-crown me-2" aria-hidden="true"></i>Choisir ma formule</a>
+                    @else
+                        <a href="{{ route('register') }}" class="btn btn-light btn-lg"><i class="fas fa-user-plus me-2" aria-hidden="true"></i>Créer mon compte</a>
+                    @endauth
+                    <a href="{{ route('guide') }}" class="btn btn-outline-light btn-lg">Comment utiliser l'application</a>
+                </div>
+                <p class="small mt-3 mb-0 opacity-75">Clubs, groupes, centres de formation : <a href="{{ route('contact') }}" class="text-white fw-semibold">contactez-nous</a>.</p>
+            </div>
+        </div>
+    </section>
+</div>
+@endsection
