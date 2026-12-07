@@ -6,6 +6,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nataswim">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+{{-- Notifications (Web Push) : seulement si les clés sont configurées --}}
+@if (filled(config('services.webpush.public_key')))
+    <meta name="vapid-public-key" content="{{ config('services.webpush.public_key') }}">
+    <meta name="push-user" content="{{ auth()->id() ?? 'guest' }}">
+    <script src="{{ asset('js/push.js') . '?v=' . filemtime(public_path('js/push.js')) }}" defer></script>
+@endif
 <script>
     // Garde l'invitation d'installation (Android, Chrome, Edge) pour le bouton « Installer l'application »
     window.nataswimInstallPrompt = null;

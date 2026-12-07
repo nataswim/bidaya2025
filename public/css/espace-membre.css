@@ -54,3 +54,11 @@
 .mbr-steps li i { color: var(--n-line); }
 .mbr-steps li.is-done { color: var(--n-muted); text-decoration: line-through; }
 .mbr-steps li.is-done i { color: #198754; }
+
+/* Cloche des messages (barre du haut) */
+.mbr-bell { margin-left: auto; position: relative; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; color: var(--n-dark); margin-right: .5rem; }
+.mbr-bell:hover, .mbr-bell:focus-visible { background: var(--n-soft); color: var(--n-primary); }
+.mbr-bell i { font-size: 1.15rem; }
+.mbr-bell-count { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #e03131; color: #fff; font-size: .68rem; font-weight: 700; line-height: 18px; text-align: center; }
+.mbr-message-new { background: var(--n-soft); }
+.mbr-bell + .adm-topbar-right { margin-left: 0; }

@@ -117,6 +117,15 @@
                 </button>
                 <span class="adm-area-chip"><i class="fas fa-swimmer me-2" aria-hidden="true"></i>Espace membre</span>
 
+                {{-- Cloche : messages de Nataswim non lus --}}
+                @php $unreadMessages = $me ? \App\Models\AppMessage::unreadCountFor($me) : 0; @endphp
+                <a href="{{ route('user.messages') }}" class="mbr-bell" aria-label="Messages{{ $unreadMessages ? ' : ' . $unreadMessages . ' non lu(s)' : '' }}">
+                    <i class="fas fa-bell" aria-hidden="true"></i>
+                    @if ($unreadMessages)
+                        <span class="mbr-bell-count">{{ $unreadMessages > 9 ? '9+' : $unreadMessages }}</span>
+                    @endif
+                </a>
+
                 <div class="adm-topbar-right dropdown">
                     <button class="adm-account dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <span class="adm-account-avatar" aria-hidden="true">{{ $initials }}</span>

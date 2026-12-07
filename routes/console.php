@@ -19,3 +19,6 @@ Schedule::command('sitemap:auto')->dailyAt('04:20')->withoutOverlapping();
 
 // Rappel par e-mail avant la fin du Premium (15 jours puis 3 jours avant), chaque matin
 Schedule::command('premium:remind')->dailyAt('07:40');
+
+// Notification « Nouvel article » aux abonnés de l'application, toutes les 15 minutes
+Schedule::command('articles:notify-new')->everyFifteenMinutes();

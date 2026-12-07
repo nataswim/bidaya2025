@@ -258,6 +258,8 @@ Route::middleware(['auth'])->prefix('user')->name('user.')->group(function () {
     Route::get('/dashboard', \App\Http\Controllers\User\DashboardController::class)->name('dashboard');
     // Mes progrès (statistiques du calendrier)
     Route::get('/progres', [\App\Http\Controllers\User\ProgressController::class, 'index'])->name('progress');
+    // Messages de l'application (cloche)
+    Route::get('/messages', [\App\Http\Controllers\User\MessageController::class, 'index'])->name('messages');
     // Ancienne page de liste (vide) : redirige vers le tableau de bord
     Route::redirect('/', '/user/dashboard')->name('index');
     Route::view('profile/edit', 'user.profile.edit')->name('profile.edit');
@@ -385,6 +387,10 @@ Route::patch('users/{user}/update-role', [UserController::class, 'updateRole'])-
     // Premiums qui expirent (relances)
     Route::get('premiums-expiring', [\App\Http\Controllers\Admin\ExpiringPremiumController::class, 'index'])->name('premiums.expiring');
     Route::post('premiums-expiring/{user}/remind', [\App\Http\Controllers\Admin\ExpiringPremiumController::class, 'remind'])->name('premiums.remind');
+    // Notifications de l'application
+    Route::get('app-notifications', [\App\Http\Controllers\Admin\AppNotificationController::class, 'index'])->name('app-notifications.index');
+    Route::post('app-notifications', [\App\Http\Controllers\Admin\AppNotificationController::class, 'store'])->name('app-notifications.store');
+    Route::get('app-notifications/users', [\App\Http\Controllers\Admin\AppNotificationController::class, 'searchUsers'])->name('app-notifications.users');
 
     Route::get('profile', [AdminProfileController::class, 'show'])->name('profile.show');
     Route::get('profile/edit', [AdminProfileController::class, 'edit'])->name('profile.edit');
@@ -598,3 +604,9 @@ Route::prefix('catalogue-units/{catalogueUnit}')->name('catalogue-units.')->grou
 
 // ========== WEBHOOK STRIPE (appelé par Stripe, hors authentification) ==========
 Route::post('/stripe/webhook', \App\Http\Controllers\StripeWebhookController::class)->name('stripe.webhook');
+
+// Abonnement d'un appareil aux notifications de l'application (connecté ou non)
+Route::post('/push/subscriptions', [\App\Http\Controllers\PushSubscriptionController::class, 'store'])
+    ->middleware('throttle:30,1')->name('push.subscribe');
+Route::delete('/push/subscriptions', [\App\Http\Controllers\PushSubscriptionController::class, 'destroy'])
+    ->middleware('throttle:30,1')->name('push.unsubscribe');

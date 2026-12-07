@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Mail\PremiumEndingMail;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\AppMessageService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -22,7 +23,7 @@ class RemindPremiumUsers extends Command
 
     protected $description = 'Envoie un rappel aux membres Premium dont l\'accès se termine dans 15 ou 3 jours';
 
-    public function handle(): int
+    public function handle(AppMessageService $messages): int
     {
         $premiumRole = Role::where('slug', 'user')->first();
 
@@ -43,6 +44,15 @@ class RemindPremiumUsers extends Command
                 try {
                     Mail::to($user->email)->send(new PremiumEndingMail($user, $days));
                     $sent++;
+                } catch (\Throwable $e) {
+                    report($e);
+                }
+
+                // Même rappel dans l'application (notification + cloche de l'espace membre)
+                try {
+                    $messages->sendToUsers([$user], 'Votre Premium se termine bientôt',
+                        "Votre accès Premium se termine dans {$days} jour(s). Pensez à le renouveler.",
+                        route('payments.index'), 'premium');
                 } catch (\Throwable $e) {
                     report($e);
                 }

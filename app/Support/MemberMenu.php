@@ -36,6 +36,7 @@ class MemberMenu
 
             ['heading' => 'Mon compte', 'items' => [
                 ['label' => 'Mon profil', 'icon' => 'fa-user', 'route' => 'user.profile.edit', 'active' => ['user.profile.*']],
+                ['label' => 'Messages', 'icon' => 'fa-bell', 'route' => 'user.messages', 'active' => ['user.messages']],
                 ['label' => 'Abonnement', 'icon' => 'fa-crown', 'links' => [
                     ['label' => 'Passer Premium', 'route' => 'payments.index', 'active' => ['payments.index'], 'roles' => ['visitor']],
                     ['label' => 'Historique abonnements', 'route' => 'payments.history', 'active' => ['payments.history']],

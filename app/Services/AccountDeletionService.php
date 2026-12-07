@@ -27,6 +27,8 @@ class AccountDeletionService
 
             // Traces de connexion et jetons
             DB::table('sessions')->where('user_id', $user->id)->delete();
+            // Appareils abonnés aux notifications
+            DB::table('push_subscriptions')->where('user_id', $user->id)->delete();
             DB::table('password_reset_tokens')->where('email', $user->email)->delete();
 
             // Historique de téléchargements conservé pour les statistiques, sans lien avec la personne

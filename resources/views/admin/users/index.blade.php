@@ -37,7 +37,7 @@
 
     {{-- Formulaire de suppression multiple (les cases du tableau y sont rattachées par l'attribut form) --}}
     <form method="POST" action="{{ route('admin.users.bulk-destroy') }}" id="bulk-delete-form"
-          onsubmit="return confirm('Supprimer les utilisateurs sélectionnés ? Leurs données personnelles seront effacées (paiements et médias conservés).');">
+          onsubmit="if (this.dataset.skipConfirm) { delete this.dataset.skipConfirm; return true; } return confirm('Supprimer les utilisateurs sélectionnés ? Leurs données personnelles seront effacées (paiements et médias conservés).');">
         @csrf
     </form>
 
@@ -46,7 +46,12 @@
             <div class="d-flex align-items-center justify-content-between">
                 <h5 class="mb-0">Liste des utilisateurs</h5>
                 <div class="d-flex gap-2">
-                    <button type="submit" form="bulk-delete-form" class="btn btn-outline-danger" id="bulk-delete-button" disabled>
+                    {{-- Envoyer une notification aux membres cochés --}}
+                    <button type="submit" form="bulk-delete-form" formaction="{{ route('admin.app-notifications.index') }}" formmethod="get" formnovalidate
+                            class="btn btn-outline-primary bulk-action" disabled onclick="this.form.dataset.skipConfirm = '1'">
+                        <i class="fas fa-bell me-2"></i>Notifier la sélection
+                    </button>
+                    <button type="submit" form="bulk-delete-form" class="btn btn-outline-danger bulk-action" id="bulk-delete-button" disabled>
                         <i class="fas fa-trash me-2"></i>Supprimer la sélection (<span id="bulk-count">0</span>)
                     </button>
                     <a href="{{ route('admin.users.create') }}" class="btn btn-primary">
@@ -300,7 +305,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const refresh = () => {
         const count = document.querySelectorAll('.user-checkbox:checked').length;
         counter.textContent = count;
-        button.disabled = count === 0;
+        document.querySelectorAll('.bulk-action').forEach(b => b.disabled = count === 0);
         selectAll.checked = count > 0 && count === checkboxes.length;
     };
 
