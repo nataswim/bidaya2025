@@ -35,21 +35,22 @@ class PublicMenu
     ];
 
     /**
-     * Rubriques : label, icône, page principale, motifs de route « active », catégories [[nom, url], …]
+     * Rubriques : label, icône, couleurs [fond clair, texte], page principale, motifs de route « active »,
+     * catégories [[nom, url], …]
      */
     public static function build(): array
     {
         $categories = Cache::remember(self::CACHE_KEY, now()->addMinutes(self::CACHE_MINUTES), fn () => self::categories());
 
         return [
-            ['label' => 'Dossiers', 'icon' => 'fa-newspaper', 'route' => 'public.index', 'active' => ['public.index', 'public.show', 'public.categor*'], 'items' => $categories['posts']],
-            ['label' => 'Fiches', 'icon' => 'fa-file-lines', 'route' => 'public.fiches.index', 'active' => ['public.fiches.*'], 'items' => $categories['fiches']],
-            ['label' => 'Vidéos', 'icon' => 'fa-circle-play', 'route' => 'public.videos.index', 'active' => ['public.videos.*'], 'items' => $categories['videos']],
-            ['label' => 'Entraînements', 'icon' => 'fa-person-swimming', 'route' => 'public.workouts.index', 'active' => ['public.workouts.*'], 'items' => $categories['workouts']],
-            ['label' => 'Ressources', 'icon' => 'fa-download', 'route' => 'ebook.index', 'active' => ['ebook.*'], 'items' => $categories['downloads']],
-            ['label' => 'Musculation', 'icon' => 'fa-dumbbell', 'route' => 'exercices.index', 'active' => ['exercices.*'], 'items' => $categories['exercices']],
-            ['label' => 'Outils', 'icon' => 'fa-calculator', 'route' => 'tools.index', 'active' => ['tools.*'], 'items' => self::tools()],
-            ['label' => 'Veille', 'icon' => 'fa-graduation-cap', 'route' => 'public.catalogue.index', 'active' => ['public.catalogue.*'], 'items' => $categories['catalogue']],
+            ['label' => 'Dossiers', 'colors' => ['#e7f1ff', '#0b5ed7'], 'icon' => 'fa-newspaper', 'route' => 'public.index', 'active' => ['public.index', 'public.show', 'public.categor*'], 'items' => $categories['posts']],
+            ['label' => 'Fiches', 'colors' => ['#e6f7ef', '#137a4b'], 'icon' => 'fa-file-lines', 'route' => 'public.fiches.index', 'active' => ['public.fiches.*'], 'items' => $categories['fiches']],
+            ['label' => 'Vidéos', 'colors' => ['#fdeaea', '#b02a37'], 'icon' => 'fa-circle-play', 'route' => 'public.videos.index', 'active' => ['public.videos.*'], 'items' => $categories['videos']],
+            ['label' => 'Entraînements', 'colors' => ['#e3f6f9', '#00737f'], 'icon' => 'fa-person-swimming', 'route' => 'public.workouts.index', 'active' => ['public.workouts.*'], 'items' => $categories['workouts']],
+            ['label' => 'Ressources', 'colors' => ['#fff3dc', '#975500'], 'icon' => 'fa-download', 'route' => 'ebook.index', 'active' => ['ebook.*'], 'items' => $categories['downloads']],
+            ['label' => 'Musculation', 'colors' => ['#f1ebfb', '#6a3fb5'], 'icon' => 'fa-dumbbell', 'route' => 'exercices.index', 'active' => ['exercices.*'], 'items' => $categories['exercices']],
+            ['label' => 'Outils', 'colors' => ['#fdebf7', '#9c2276'], 'icon' => 'fa-calculator', 'route' => 'tools.index', 'active' => ['tools.*'], 'items' => self::tools()],
+            ['label' => 'Veille', 'colors' => ['#eef4e0', '#4b6614'], 'icon' => 'fa-graduation-cap', 'route' => 'public.catalogue.index', 'active' => ['public.catalogue.*'], 'items' => $categories['catalogue']],
         ];
     }
 

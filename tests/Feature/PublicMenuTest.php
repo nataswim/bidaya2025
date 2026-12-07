@@ -47,4 +47,39 @@ class PublicMenuTest extends TestCase
             ->assertSee(route('public.catalogue.index'))
             ->assertSee('action="' . route('search') . '"', false);
     }
+
+    public function test_compte_sous_le_menu_et_icones_sur_telephone_pour_un_visiteur(): void
+    {
+        $html = $this->get(route('home'))->assertOk()->getContent();
+
+        // Téléphone : Connexion et Créer un compte à côté du menu ☰
+        preg_match('#pm-mobile-account">(.*?)</div>#s', $html, $mobile);
+        $this->assertStringContainsString(route('login'), $mobile[1]);
+        $this->assertStringContainsString(route('register'), $mobile[1]);
+
+        // Ordinateur : « Créer un compte » et « Connexion » sous le menu
+        preg_match('#pm-account">(.*?)</div>#s', $html, $desktop);
+        $this->assertStringContainsString('Créer un compte', $desktop[1]);
+        $this->assertStringContainsString('Connexion', $desktop[1]);
+    }
+
+    public function test_chaque_rubrique_a_sa_couleur(): void
+    {
+        $html = $this->get(route('home'))->assertOk()->getContent();
+
+        $this->assertSame(8, substr_count($html, 'style="--pm-bg:'));
+        $this->assertStringContainsString('--pm-bg: #e7f1ff; --pm-fg: #0b5ed7;', $html);
+    }
+
+    public function test_un_membre_connecte_a_son_compte_sur_telephone_et_sous_le_menu(): void
+    {
+        $role = \App\Models\Role::firstOrCreate(['slug' => 'user'], ['name' => 'user', 'display_name' => 'Premium']);
+        $user = \App\Models\User::factory()->create(['role_id' => $role->id, 'first_name' => 'Léa']);
+
+        $this->actingAs($user)->get(route('home'))
+            ->assertOk()
+            ->assertSee('aria-label="Mon espace"', false)
+            ->assertSee('Se déconnecter')
+            ->assertDontSee('Créer un compte</a>', false);
+    }
 }

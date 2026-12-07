@@ -11,8 +11,24 @@
                 style="height: 80px; width: auto;">
         </a>
 
+        {{-- Téléphone : accès au compte à côté du menu ☰ --}}
+        <div class="d-flex align-items-center gap-2 ms-auto me-2 d-lg-none pm-mobile-account">
+            @auth
+                <a href="{{ route('user.dashboard') }}" class="pm-round pm-round--user" aria-label="Mon espace">
+                    {{ mb_strtoupper(mb_substr(auth()->user()->first_name ?: auth()->user()->name, 0, 1)) }}
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="pm-round" aria-label="Connexion" title="Connexion">
+                    <i class="fas fa-right-to-bracket" aria-hidden="true"></i><span>Connexion</span>
+                </a>
+                <a href="{{ route('register') }}" class="pm-round pm-round--primary" aria-label="Créer un compte" title="Créer un compte">
+                    <i class="fas fa-user-plus" aria-hidden="true"></i><span>Inscription</span>
+                </a>
+            @endauth
+        </div>
+
         <!-- Toggle mobile -->
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Ouvrir le menu">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -22,7 +38,7 @@
             <ul class="navbar-nav me-auto ms-lg-4 pm-nav">
                 @foreach (\App\Support\PublicMenu::build() as $i => $section)
                     @php $isActive = request()->routeIs(...$section['active']); @endphp
-                    <li class="nav-item pm-item {{ $section['items'] ? 'dropdown' : '' }}">
+                    <li class="nav-item pm-item {{ $section['items'] ? 'dropdown' : '' }}" style="--pm-bg: {{ $section['colors'][0] }}; --pm-fg: {{ $section['colors'][1] }};">
                             <a class="nav-link pm-link {{ $isActive ? 'active' : '' }}" href="{{ route($section['route']) }}"
                                @if ($isActive) aria-current="page" @endif>
                                 <i class="fas {{ $section['icon'] }} me-1" aria-hidden="true"></i>{{ $section['label'] }}
@@ -57,64 +73,38 @@
                 </div>
             </div>
 
-            <!-- Section utilisateur -->
-            <div class="d-flex align-items-center">
-                @auth
-                <div class="dropdown">
-                    <button class="btn btn-outline-primary dropdown-toggle d-flex align-items-center"
-                        type="button"
-                        id="userDropdown"
-                        data-bs-toggle="dropdown">
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2"
-                            style="width: 32px; height: 32px; font-size: 14px;">
-                            {{ substr(auth()->user()->name, 0, 1) }}
-                        </div>
-                        <span class="d-none d-md-inline">{{ auth()->user()->first_name ?: auth()->user()->name }}</span>
-                    </button>
+        </div>
 
+        {{-- Ordinateur : compte sous le menu, pour que le menu tienne sur toute la largeur --}}
+        <div class="w-100 d-none d-lg-flex justify-content-end align-items-center gap-2 pm-account">
+            @auth
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-primary dropdown-toggle d-flex align-items-center" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center me-2" style="width: 26px; height: 26px; font-size: 13px;">
+                            {{ mb_strtoupper(mb_substr(auth()->user()->first_name ?: auth()->user()->name, 0, 1)) }}
+                        </span>
+                        {{ auth()->user()->first_name ?: auth()->user()->name }}
+                    </button>
                     <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2">
                         @if(auth()->user()->hasRole('admin'))
-                        <li>
-                            <a class="dropdown-item py-2" href="{{ route('admin.dashboard') }}">
-                                <i class="fas fa-cog text-danger me-2"></i>Administration
-                            </a>
-                        </li>
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
+                            <li><a class="dropdown-item py-2" href="{{ route('admin.dashboard') }}"><i class="fas fa-cog text-danger me-2"></i>Administration</a></li>
+                            <li><hr class="dropdown-divider"></li>
                         @endif
-                        <li>
-                            <a class="dropdown-item py-2" href="{{ route('user.dashboard') }}">
-                                <i class="fas fa-tachometer-alt text-dark me-2"></i>Mon tableau de bord
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item py-2" href="{{ route('user.profile.edit') }}">
-                                <i class="fas fa-user text-info me-2"></i>Mon profil
-                            </a>
-                        </li>
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
+                        <li><a class="dropdown-item py-2" href="{{ route('user.dashboard') }}"><i class="fas fa-tachometer-alt text-dark me-2"></i>Mon tableau de bord</a></li>
+                        <li><a class="dropdown-item py-2" href="{{ route('user.profile.edit') }}"><i class="fas fa-user text-info me-2"></i>Mon profil</a></li>
+                        <li><hr class="dropdown-divider"></li>
                         <li>
                             <form method="POST" action="{{ route('logout') }}" class="d-inline">
                                 @csrf
-                                <button type="submit" class="dropdown-item py-2 text-danger">
-                                    <i class="fas fa-sign-out-alt me-2"></i>Se déconnecter
-                                </button>
+                                <button type="submit" class="dropdown-item py-2 text-danger"><i class="fas fa-sign-out-alt me-2"></i>Se déconnecter</button>
                             </form>
                         </li>
                     </ul>
                 </div>
-                @else
-                <div class="d-flex gap-2">
-                    <a href="{{ route('login') }}" class="btn btn-sm btn-success d-flex align-items-center px-2 text-white">
-                        <i class="fas fa-user-plus"></i> Connexion
-                    </a>
-
-                </div>
-                @endauth
-            </div>
+            @else
+                <a href="{{ route('register') }}" class="btn btn-sm btn-primary"><i class="fas fa-user-plus me-1" aria-hidden="true"></i>Créer un compte</a>
+                <a href="{{ route('login') }}" class="btn btn-sm btn-outline-primary"><i class="fas fa-right-to-bracket me-1" aria-hidden="true"></i>Connexion</a>
+            @endauth
         </div>
     </div>
 </nav>
@@ -125,14 +115,25 @@
     /* ========== MENU PRINCIPAL (rubriques + catégories) ========== */
     .pm-nav { gap: .15rem; align-items: center; }
     .pm-item { display: flex; align-items: center; flex-wrap: wrap; position: relative; }
-    .pm-link { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: .3rem; font-weight: 600; color: #0173b4 !important; padding: .5rem .45rem !important; border-radius: 8px; white-space: nowrap; }
-    .pm-link:hover, .pm-link:focus-visible { background: #eaf5fb; }
-    .pm-link.active { background: #0173b4; color: #fff !important; }
-    .pm-caret { padding: .25rem .35rem; color: #0173b4; border: 0; font-size: .7rem; line-height: 1; }
-    .pm-caret:hover, .pm-caret:focus-visible, .pm-caret.show { color: #093b4d; background: #eaf5fb; }
-    .pm-menu { border: 0; border-radius: 12px; box-shadow: 0 12px 28px rgba(9, 59, 77, .18); padding: .4rem; max-height: 70vh; overflow-y: auto; min-width: 230px; }
-    .pm-menu .dropdown-item { border-radius: 8px; padding: .45rem .7rem; color: #093b4d; white-space: normal; }
-    .pm-menu .dropdown-item:hover, .pm-menu .dropdown-item:focus { background: #eaf5fb; color: #0173b4; }
+    /* Chaque rubrique a sa couleur claire (--pm-bg) et sa couleur de texte (--pm-fg), définies dans App\Support\PublicMenu */
+    .pm-item { background: var(--pm-bg); border-radius: 10px; padding-right: .1rem; }
+    .pm-link { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: .3rem; font-weight: 600; color: var(--pm-fg) !important; padding: .45rem .5rem !important; border-radius: 10px; white-space: nowrap; }
+    .pm-link:hover, .pm-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+    .pm-link.active { background: var(--pm-fg); color: #fff !important; }
+    .pm-caret { padding: .25rem .35rem; color: var(--pm-fg); border: 0; font-size: .7rem; line-height: 1; border-radius: 6px; }
+    .pm-caret:hover, .pm-caret:focus-visible, .pm-caret.show { background: rgba(255, 255, 255, .7); color: var(--pm-fg); }
+    /* Sous-menu dans la couleur de sa rubrique */
+    .pm-menu { background: var(--pm-bg); border: 0; border-top: 4px solid var(--pm-fg); border-radius: 12px; box-shadow: 0 12px 28px rgba(9, 59, 77, .18); padding: .4rem; max-height: 70vh; overflow-y: auto; min-width: 230px; }
+    .pm-menu .dropdown-item { border-radius: 8px; padding: .45rem .7rem; color: #1f2d3d; white-space: normal; }
+    .pm-menu .dropdown-item:hover, .pm-menu .dropdown-item:focus { background: #fff; color: var(--pm-fg); }
+    /* Compte : sous le menu (ordinateur) et à côté du ☰ (téléphone) */
+.pm-account { padding-top: .35rem; }
+    /* Autorise la 2e ligne (compte) sous le menu sur ordinateur */
+    .navbar.navbar-expand-lg, .navbar.navbar-expand-lg > .container-lg { flex-wrap: wrap; }
+    .pm-round { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 52px; height: 46px; padding: 0 .35rem; border-radius: 12px; background: #eaf5fb; color: #0173b4; text-decoration: none; font-size: 1.05rem; }
+    .pm-round span { font-size: .6rem; font-weight: 700; line-height: 1; }
+    .pm-round--primary { background: #0173b4; color: #fff; }
+    .pm-round--user { min-width: 44px; width: 44px; height: 44px; border-radius: 50%; background: #0173b4; color: #fff; font-weight: 700; }
     .pm-search-btn { width: 40px; height: 40px; border-radius: 50%; color: #0173b4; background: #eaf5fb; border: 0; }
     .pm-search { min-width: 300px; }
     .navbar-brand { flex-shrink: 0; }
@@ -151,7 +152,7 @@
         .pm-link { padding: .5rem .35rem !important; font-size: .95rem; }
     }
     @media (max-width: 991.98px) {
-        .pm-item { justify-content: space-between; }
+        .pm-item { justify-content: space-between; margin-bottom: .35rem; width: 100%; }
         .pm-item > .pm-menu { flex-basis: 100%; }
         .pm-caret { padding: .6rem .9rem; font-size: .85rem; }
         .pm-menu { position: static !important; box-shadow: none; border-left: 3px solid #00acc0; border-radius: 0; margin: 0 0 .5rem .5rem; max-height: none; }
