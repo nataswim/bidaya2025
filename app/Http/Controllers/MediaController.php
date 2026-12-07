@@ -7,9 +7,11 @@ use App\Models\MediaCategory;
 use App\Http\Requests\StoreMediaRequest;
 use App\Http\Requests\StoreMediaCategoryRequest;
 use App\Http\Requests\BulkMediaActionRequest;
+use App\Http\Requests\UpdateMediaRequest;
+use App\Services\MediaUploadService;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class MediaController extends Controller
@@ -30,7 +32,7 @@ class MediaController extends Controller
 
         $search = $request->input('search');
         $categoryId = $request->input('category');
-        $perPage = $request->input('per_page', 24);
+        $perPage = min(max((int) $request->input('per_page', 24), 1), 100);
 
         $query = Media::with(['category', 'uploader'])
             ->latest();
@@ -79,8 +81,8 @@ class MediaController extends Controller
                 case 'change_category':
                     $categoryId = $request->input('category_id');
                     $count = $this->bulkChangeCategory($mediaIds, $categoryId);
-                    $categoryName = $categoryId 
-                        ? MediaCategory::find($categoryId)->name 
+                    $categoryName = $categoryId
+                        ? MediaCategory::find($categoryId)->name
                         : 'Aucune catégorie';
                     return redirect()->back()
                         ->with('success', "{$count} média(s) déplacé(s) vers « {$categoryName} » avec succès.");
@@ -90,12 +92,12 @@ class MediaController extends Controller
                         ->with('error', 'Action non reconnue.');
             }
         } catch (\Exception $e) {
-            \Log::error('Erreur action en masse médias', [
+            Log::error('Erreur action en masse médias', [
                 'error' => $e->getMessage(),
                 'action' => $action,
                 'media_ids' => $mediaIds
             ]);
-            
+
             return redirect()->back()
                 ->with('error', 'Erreur lors de l\'action en masse. Veuillez réessayer.');
         }
@@ -107,12 +109,9 @@ class MediaController extends Controller
     private function bulkDelete(array $mediaIds): int
     {
         $media = Media::whereIn('id', $mediaIds)->get();
-        
+
+        // Le fichier physique est supprimé par le modèle Media (événement « deleting »)
         foreach ($media as $item) {
-            // Supprimer le fichier physique
-            if (Storage::disk('public')->exists($item->path)) {
-                Storage::disk('public')->delete($item->path);
-            }
             $item->delete();
         }
 
@@ -134,7 +133,7 @@ class MediaController extends Controller
     public function categoryMedia(MediaCategory $category)
     {
         $this->checkAdminAccess();
-        
+
         $media = $category->media()
             ->with(['uploader'])
             ->latest()
@@ -146,7 +145,7 @@ class MediaController extends Controller
     /**
      * Upload de fichiers
      */
-    public function store(StoreMediaRequest $request)
+    public function store(StoreMediaRequest $request, MediaUploadService $uploader)
     {
         $this->checkAdminAccess();
 
@@ -160,14 +159,14 @@ class MediaController extends Controller
             if ($file instanceof UploadedFile && $file->isValid()) {
                 $customName = $names[$index] ?? null;
                 $altText = $altTexts[$index] ?? null;
-                
-                $uploadedFiles[] = $this->uploadFile($file, $categoryId, $customName, $altText);
+
+                $uploadedFiles[] = $uploader->upload($file, $categoryId, $customName, $altText);
             }
         }
 
         $count = count($uploadedFiles);
-        $message = $count === 1 
-            ? 'Fichier uploade avec succes.' 
+        $message = $count === 1
+            ? 'Fichier uploade avec succes.'
             : "{$count} fichiers uploades avec succes.";
 
         return redirect()->route('admin.media.index')
@@ -180,30 +179,19 @@ class MediaController extends Controller
     public function show(Media $media)
     {
         $this->checkAdminAccess();
-        
+
         $media->load(['category', 'uploader']);
         $categories = MediaCategory::active()->ordered()->get();
-        
+
         return view('admin.media.show', compact('media', 'categories'));
     }
 
     /**
      * Mettre à jour un media
      */
-    public function update(Request $request, Media $media)
+    public function update(UpdateMediaRequest $request, Media $media)
     {
-        $this->checkAdminAccess();
-
-        $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'alt_text' => ['nullable', 'string', 'max:255'],
-            'description' => ['nullable', 'string', 'max:1000'],
-            'media_category_id' => ['nullable', 'exists:media_categories,id'],
-        ]);
-
-        $media->update($request->only([
-            'name', 'alt_text', 'description', 'media_category_id'
-        ]));
+        $media->update($request->validated());
 
         return redirect()->route('admin.media.show', $media)
             ->with('success', 'Media mis à jour avec succes.');
@@ -215,7 +203,7 @@ class MediaController extends Controller
     public function destroy(Media $media)
     {
         $this->checkAdminAccess();
-        
+
         $media->delete();
 
         return redirect()->route('admin.media.index')
@@ -261,7 +249,7 @@ class MediaController extends Controller
     public function categories()
     {
         $this->checkAdminAccess();
-        
+
         $categories = MediaCategory::withCount('media')
             ->ordered()
             ->get();
@@ -299,7 +287,7 @@ class MediaController extends Controller
     public function destroyCategory(MediaCategory $category)
     {
         $this->checkAdminAccess();
-        
+
         // Verifier s'il y a des medias dans cette categorie
         if ($category->media()->count() > 0) {
             return redirect()->back()
@@ -315,88 +303,6 @@ class MediaController extends Controller
     // ========== MÉTHODES PRIVÉES ==========
 
     /**
-     * Upload d'un fichier
-     */
-    private function uploadFile(UploadedFile $file, ?int $categoryId = null, ?string $customName = null, ?string $altText = null): Media
-    {
-        // Generer un nom unique pour le fichier
-        $fileName = $this->generateUniqueFileName($file);
-        
-        // Creer le dossier media s'il n'existe pas
-        $mediaPath = 'media';
-        if (!Storage::disk('public')->exists($mediaPath)) {
-            Storage::disk('public')->makeDirectory($mediaPath);
-        }
-        
-        // Chemin complet
-        $filePath = $mediaPath . '/' . $fileName;
-        
-        // Stocker le fichier
-        Storage::disk('public')->putFileAs($mediaPath, $file, $fileName);
-        
-        // Recuperer les metadonnees
-        $metadata = $this->extractMetadata($file, $filePath);
-        
-        // Creer l'enregistrement en base
-        return Media::create([
-            'name' => $customName ?: $this->cleanFileName($file->getClientOriginalName()),
-            'file_name' => $fileName,
-            'original_name' => $file->getClientOriginalName(),
-            'mime_type' => $file->getMimeType(),
-            'path' => $filePath,
-            'size' => $file->getSize(),
-            'metadata' => $metadata,
-            'alt_text' => $altText,
-            'media_category_id' => $categoryId,
-        ]);
-    }
-
-    /**
-     * Generer un nom de fichier unique
-     */
-    private function generateUniqueFileName(UploadedFile $file): string
-    {
-        $extension = $file->getClientOriginalExtension();
-        $timestamp = now()->format('Y-m-d_H-i-s');
-        $random = Str::random(8);
-        
-        return $timestamp . '_' . $random . '.' . $extension;
-    }
-
-    /**
-     * Nettoyer le nom du fichier pour l'affichage
-     */
-    private function cleanFileName(string $originalName): string
-    {
-        $name = pathinfo($originalName, PATHINFO_FILENAME);
-        return Str::title(str_replace(['_', '-'], ' ', $name));
-    }
-
-    /**
-     * Extraire les metadonnees du fichier
-     */
-    private function extractMetadata(UploadedFile $file, string $storedPath): array
-    {
-        $metadata = [];
-        
-        // Si c'est une image, recuperer les dimensions
-        if (str_starts_with($file->getMimeType(), 'image/')) {
-            $fullPath = Storage::disk('public')->path($storedPath);
-            
-            if (file_exists($fullPath)) {
-                $imageInfo = getimagesize($fullPath);
-                if ($imageInfo !== false) {
-                    $metadata['width'] = $imageInfo[0];
-                    $metadata['height'] = $imageInfo[1];
-                    $metadata['type'] = $imageInfo['mime'];
-                }
-            }
-        }
-        
-        return $metadata;
-    }
-
-    /**
      * Obtenir les statistiques des medias
      */
     private function getMediaStats(): array
@@ -405,7 +311,7 @@ class MediaController extends Controller
         $totalSize = Media::sum('size');
         $categoriesCount = MediaCategory::active()->count();
         $recentUploads = Media::where('created_at', '>=', now()->subDays(7))->count();
-        
+
         return [
             'total_media' => $totalMedia,
             'total_size' => $totalSize,
@@ -421,26 +327,27 @@ class MediaController extends Controller
     private function formatBytes(int $bytes): string
     {
         if ($bytes === 0) return '0 B';
-        
+
         $units = ['B', 'KB', 'MB', 'GB'];
-        
+
         for ($i = 0; $bytes > 1024 && $i < count($units) - 1; $i++) {
             $bytes /= 1024;
         }
-        
+
         return round($bytes, 2) . ' ' . $units[$i];
     }
+
     /**
- * API pour récupérer les catégories (pour les modales)
- */
-public function categoriesApi()
-{
-    $this->checkAdminAccess();
-    
-    $categories = MediaCategory::active()
-        ->ordered()
-        ->get(['id', 'name', 'color']);
-    
-    return response()->json($categories);
-}
+     * API pour récupérer les catégories (pour les modales)
+     */
+    public function categoriesApi()
+    {
+        $this->checkAdminAccess();
+
+        $categories = MediaCategory::active()
+            ->ordered()
+            ->get(['id', 'name', 'color']);
+
+        return response()->json($categories);
+    }
 }
