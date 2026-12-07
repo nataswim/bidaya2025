@@ -1587,15 +1587,10 @@
     <div class="container-lg">
         <div class="row align-items-center">
 
-        <a href="{{ route('guide') }}">
-
-            <div class="col-lg text-center">
-                <img loading="lazy" src="{{ asset('assets/images/team/mode-emploi-nataswim.jpg') }}"
-                    alt="Guide Nataswim"
-                    class="img-fluid rounded-4 shadow-lg"
-                    style="object-fit: cover;">
+        <div class="col-12 text-center">
+                {{-- Lien texte vers le guide (remplace l'ancienne image) --}}
+                <a href="{{ route('guide') }}" class="btn btn-light btn-lg fw-semibold px-4">Comment utiliser l'application</a>
             </div>
-            </a>
         </div>
     </div>
 </section>
