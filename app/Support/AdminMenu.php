@@ -89,6 +89,7 @@ class AdminMenu
                 ['label' => 'Permissions', 'icon' => 'fa-key', 'route' => 'admin.permissions.index', 'active' => ['admin.permissions.*']],
                 ['label' => 'Intelligence artificielle', 'icon' => 'fa-robot', 'route' => 'admin.aitext.settings', 'active' => ['admin.aitext.*']],
                 ['label' => 'Sitemap', 'icon' => 'fa-sitemap', 'route' => 'admin.sitemap.index', 'active' => ['admin.sitemap.*']],
+                ['label' => 'Aperçu des espaces', 'icon' => 'fa-eye', 'route' => 'admin.area-preview', 'active' => ['admin.area-preview']],
             ]],
         ];
     }

@@ -352,6 +352,9 @@ Route::patch('training/plans/{plan}/statut', [\App\Http\Controllers\User\Trainin
 Route::prefix('admin')->middleware(['auth'])->name('admin.')->group(function () {
     // Tableau de bord admin : réservé aux admins (redirection des autres dans le contrôleur)
     Route::get('/', \App\Http\Controllers\Admin\DashboardController::class)->name('dashboard');
+
+    // Aperçu des espaces (liens vers les pages de chaque espace, nouvel onglet)
+    Route::get('apercu-des-espaces', \App\Http\Controllers\Admin\AreaPreviewController::class)->name('area-preview');
     
 // Gestion des sections de workout
     Route::resource('workout-sections', WorkoutSectionController::class)->parameters([
