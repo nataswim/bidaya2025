@@ -6,27 +6,7 @@
 @section('content')
 
 <!-- Section titre -->
-<section class="py-5 text-center nataswim-titre3">
-
-<div class="container-lg">
-    <div class="container-lg">
-        <div class="row align-items-center">
-            <div class="col-lg-7 mb-2 mb-lg-0" style=" background-color: #f9f5f4; color: #00acc0; padding: 20px 0px; border-radius: 10px; ">
-                <h1 class="display-5 fw-bold mb-3"> Calculateur Efficacite Technique Natation</h1>
-                <p>Analysez votre efficacite technique en natation avec DPS (Distance Par Stroke) et SWOLF</p>
-            </div>
-            <div class="col-lg-5 text-center">
-                <a href="{{ route('public.categories.index') }}">
-                    <img src="{{ asset('assets/images/team/nataswim-application-banner-5.jpg') }}"
-                        alt="Guide Nataswim"
-                        class="img-fluid rounded-4"
-                        style="max-height: 300px; object-fit: cover;">
-                </a>
-
-            </div>
-        </div>
-    </div>
-</section>
+@include('public.tools.partials.header', ['title' => 'Calculateur Efficacite Technique Natation'])
 
 <!-- Calculateur Principal -->
 <section class="py-5 bg-light">
@@ -559,7 +539,7 @@
                 <i class="fas fa-arrow-left me-2"></i>Essayer d'autres outils
             </a>
         </div>
-<section class="py-5 bg-primary text-white">
+<section class="py-5 bg-primary text-white tl-about">
 
     <div class="container">
 

@@ -5,18 +5,14 @@
 
 @section('content')
 <!-- Section titre -->
-<section class="py-5 text-white text-center nataswim-titre3">
-    <div class="container py-3">
-        <h1 class="display-4 fw-bold d-flex align-items-center justify-content-center gap-3 mb-3">
-            Coherence Cardiaque
-        </h1>        
-        <!-- Instructions -->
-        <div id="instructionsAlert" class="alert alert-info border-0 shadow-sm" 
+@include('public.tools.partials.header', ['title' => 'Coherence Cardiaque'])
+
+<div class="container mt-3">
+    <div id="instructionsAlert" class="alert alert-info border-0 shadow-sm" 
              style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);">
             
         </div>
-    </div>
-</section>
+</div>
 
 <!-- Interface principale -->
 <section class="py-5 bg-light">
@@ -285,7 +281,7 @@
                 <i class="fas fa-arrow-left me-2"></i>Essayer d'autres outils
             </a>
         </div>
-<section class="py-5 bg-primary text-white">
+<section class="py-5 bg-primary text-white tl-about">
 
     <div class="container">
 

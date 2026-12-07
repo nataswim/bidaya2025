@@ -97,3 +97,6 @@ body.tl-dark-page main :is(.btn-outline-primary, .btn-outline-info, .btn-outline
     .btn-outline-secondary, .btn-outline-dark):not(:is(.card, .alert, .bg-white, .bg-warning, .modal, [style*="background"]) *):is(:hover, :focus-visible) {
     background: var(--tl-yellow) !important; color: var(--tl-black) !important;
 }
+
+/* Section « À propos de nos outils » en bas des anciens outils : noir et jaune */
+body.tl-dark-page .tl-about { background: var(--tl-black) !important; border-top: 4px solid var(--tl-yellow); color: #fff; }

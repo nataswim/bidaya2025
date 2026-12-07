@@ -165,4 +165,31 @@ class ToolsPagesTest extends TestCase
         $this->get(route('tools.index'))->assertSee(route('tools.intervalles'), false);
         $this->get(route('tools.category.swimming'))->assertSee(route('tools.intervalles'), false);
     }
+
+    public function test_anciens_outils_titre_compact_sans_image_et_a_propos_en_noir(): void
+    {
+        $tools = ['tools.bmi', 'tools.calories', 'tools.fitness', 'tools.hydratation', 'tools.tdee-calculator', 'tools.vnc',
+            'tools.carte-interactive', 'tools.chronometre', 'tools.chronometre-pro', 'tools.coherence-cardiaque',
+            'tools.kcal-macros', 'tools.swimming-efficiency', 'tools.masse-grasse', 'tools.onermcalculator',
+            'tools.swimming-planner', 'tools.triathlon-planner', 'tools.swimming-predictor', 'tools.running-planner',
+            'tools.heart-rate-zones'];
+
+        foreach ($tools as $name) {
+            $html = $this->get(route($name))->assertOk()->getContent();
+
+            // Titre compact noir et jaune, sans image ni bandeau turquoise
+            $start = strpos($html, '<section class="tl-title">');
+            $this->assertNotFalse($start, $name);
+            $title = substr($html, $start, strpos($html, '</section>', $start) - $start);
+            $this->assertStringNotContainsString('<img', $title, $name);
+            $this->assertStringNotContainsString('<p', $title, $name);
+            $this->assertStringNotContainsString('nataswim-titre3', $html, $name);
+
+            // Section « A Propos de nos Outils » en noir
+            $this->assertStringContainsString('tl-about', $html, $name);
+        }
+
+        // Le bandeau d'instructions utilisé par le script de cohérence cardiaque est conservé
+        $this->get(route('tools.coherence-cardiaque'))->assertSee('id="instructionsAlert"', false);
+    }
 }

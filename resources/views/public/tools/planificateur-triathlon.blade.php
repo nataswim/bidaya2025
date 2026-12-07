@@ -5,14 +5,7 @@
 
 @section('content')
 <!-- Section titre -->
-<section class="py-5 text-white text-center nataswim-titre3">
-    <div class="container py-3">
-        <h1 class="display-4 fw-bold d-flex align-items-center justify-content-center gap-3 mb-3">
-            Planificateur d'Entraînement Triathlon
-        </h1>
-        
-    </div>
-</section>
+@include('public.tools.partials.header', ['title' => 'Planificateur d\'Entraînement Triathlon'])
 
 <!-- Planificateur Principal -->
 <section class="py-5 bg-light">
@@ -701,7 +694,7 @@
                 <i class="fas fa-arrow-left me-2"></i>Essayer d'autres outils
             </a>
         </div>
-<section class="py-5 bg-primary text-white">
+<section class="py-5 bg-primary text-white tl-about">
 
     <div class="container">
 
