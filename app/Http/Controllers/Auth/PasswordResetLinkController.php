@@ -36,9 +36,14 @@ class PasswordResetLinkController extends Controller
             $request->only('email')
         );
 
+        // Messages en français (le site est en APP_LOCALE=en)
         return $status == Password::RESET_LINK_SENT
-                    ? back()->with('status', __($status))
+                    ? back()->with('status', 'Un lien de réinitialisation vient de vous être envoyé par e-mail.')
                     : back()->withInput($request->only('email'))
-                        ->withErrors(['email' => __($status)]);
+                        ->withErrors(['email' => match ($status) {
+                            Password::INVALID_USER => 'Aucun compte ne correspond à cette adresse e-mail.',
+                            Password::RESET_THROTTLED => 'Un lien vient déjà d\'être envoyé. Veuillez patienter avant de réessayer.',
+                            default => 'Impossible d\'envoyer le lien pour le moment. Veuillez réessayer.',
+                        }]);
     }
 }

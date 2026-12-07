@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Cache;
 use App\Http\Controllers\HomeController;
 use App\Models\Post;
@@ -28,6 +30,25 @@ class AppServiceProvider extends ServiceProvider
        // Configuration de la pagination Bootstrap 5
         Paginator::defaultView('pagination::bootstrap-5');
         Paginator::defaultSimpleView('pagination::simple-bootstrap-5');
+
+        // E-mail de réinitialisation du mot de passe en français
+        ResetPassword::toMailUsing(function (object $notifiable, string $token) {
+            $url = url(route('password.reset', [
+                'token' => $token,
+                'email' => $notifiable->getEmailForPasswordReset(),
+            ], false));
+
+            $expire = config('auth.passwords.' . config('auth.defaults.passwords') . '.expire');
+
+            return (new MailMessage)
+                ->subject('Réinitialisation de votre mot de passe')
+                ->greeting('Bonjour,')
+                ->line('Vous recevez cet e-mail car une réinitialisation du mot de passe a été demandée pour votre compte.')
+                ->action('Choisir un nouveau mot de passe', $url)
+                ->line("Ce lien est valable {$expire} minutes.")
+                ->line('Si vous n\'êtes pas à l\'origine de cette demande, ignorez simplement cet e-mail.')
+                ->salutation('L\'équipe ' . config('app.name'));
+        });
 
         // Vider les caches des pages publiques dès qu'un contenu affiché est modifié
         $homeModels = [

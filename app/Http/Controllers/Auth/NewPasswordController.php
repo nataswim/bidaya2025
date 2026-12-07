@@ -54,9 +54,14 @@ class NewPasswordController extends Controller
         // If the password was successfully reset, we will redirect the user back to
         // the application's home authenticated view. If there is an error we can
         // redirect them back to where they came from with their error message.
+        // Messages en français (le site est en APP_LOCALE=en)
         return $status == Password::PASSWORD_RESET
-                    ? redirect()->route('login')->with('status', __($status))
+                    ? redirect()->route('login')->with('status', 'Votre mot de passe a été réinitialisé. Vous pouvez vous connecter.')
                     : back()->withInput($request->only('email'))
-                        ->withErrors(['email' => __($status)]);
+                        ->withErrors(['email' => match ($status) {
+                            Password::INVALID_USER => 'Aucun compte ne correspond à cette adresse e-mail.',
+                            Password::INVALID_TOKEN => 'Ce lien de réinitialisation est invalide ou a expiré. Demandez-en un nouveau.',
+                            default => 'Impossible de réinitialiser le mot de passe. Veuillez réessayer.',
+                        }]);
     }
 }
