@@ -1,29 +1,4 @@
-@php
-$chiffre1 = mt_rand(55, 188);
-$chiffre2 = mt_rand(79, 123);
-@endphp
-
 <footer class="text-light" style="background-color: #034047 !important;border-top: 20px solid #f9f5f4;margin-top: 50px;border-left: 20px solid #00acc1;border-right: 20px solid #00acc1;border-bottom: 20px solid #f9f5f4;">
-    <!-- statistiques  -->
-<section class="py-5 bg-primary text-white text-center">
-    <div class="container-lg">
-        <p class="lead mb-4">
-            Nous sommes là pour répondre à vos questions.
-        </p>
-        <a href="{{ route('contact') }}" class="btn btn-light btn-lg">
-            Contactez notre équipe !
-        </a>
-    </div>
-</section>
-
-
-
-    <div class="w-100 text-center" style="background-color: #00acc1;padding: 20px 0px;">
-<a href="https://nataswimshop.com/boutique/" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none" style="text-shadow: 2px 2px 4px #000;>
-        <p class="mb-0">En Ligne : - Visiteurs : {{ $chiffre1 }} | Membres : {{ $chiffre2 }}</p>
- </a>
-    </div>
-
     <!-- Contenu principal du footer -->
     <div class="py-5">
         <div class="container-lg">
