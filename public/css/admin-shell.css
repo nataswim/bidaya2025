@@ -1,0 +1,223 @@
+/*
+ * ==========================================================================
+ *  Cadre de l'administration Nataswim
+ * ==========================================================================
+ *  Menu blanc à gauche, barre du haut, contenu sur fond gris clair,
+ *  cartes blanches arrondies. Couleurs du site (resources/scss/_variables.scss).
+ *  Mise en page : resources/views/layouts/admin.blade.php
+ * ==========================================================================
+ */
+
+.adm {
+    --n-primary: #0173b4;      /* bleu Nataswim */
+    --n-secondary: #00acc0;    /* turquoise */
+    --n-aqua: #0f5c78;
+    --n-dark: #093b4d;         /* titres */
+    --n-ink: #1f3a48;          /* texte du menu */
+    --n-soft: #e6f2f9;         /* fond d'un élément actif */
+    --n-bg: #f4f7fa;           /* fond des pages */
+    --n-line: #e3e9ef;         /* bordures */
+    --n-muted: #6b7c8a;
+
+    --adm-sidebar-w: 256px;
+    --adm-topbar-h: 64px;
+
+    --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bs-body-bg: var(--n-bg);
+    --bs-primary: var(--n-primary);
+    --bs-primary-rgb: 1, 115, 180;
+    --bs-link-color: var(--n-primary);
+    --bs-link-color-rgb: 1, 115, 180;
+
+    background: var(--n-bg);
+    color: var(--n-ink);
+    font-family: var(--bs-body-font-family);
+}
+
+.adm h1, .adm h2, .adm h3, .adm h4, .adm h5, .adm h6,
+.adm .h1, .adm .h2, .adm .h3, .adm .h4, .adm .h5, .adm .h6 {
+    color: var(--n-dark);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.adm .btn-primary { --bs-btn-bg: var(--n-primary); --bs-btn-border-color: var(--n-primary); --bs-btn-hover-bg: #015d92; --bs-btn-hover-border-color: #015d92; }
+.adm .btn-outline-primary { --bs-btn-color: var(--n-primary); --bs-btn-border-color: var(--n-primary); --bs-btn-hover-bg: var(--n-primary); --bs-btn-hover-border-color: var(--n-primary); }
+.adm .text-primary { color: var(--n-primary) !important; }
+.adm .bg-primary { background-color: var(--n-primary) !important; }
+
+.adm .adm-skip { position: absolute; z-index: 2000; left: 1rem; top: .5rem; background: #fff; padding: .5rem 1rem; border-radius: 8px; }
+
+/* --------------------------------------------------------------------------
+ *  Cadre
+ * ------------------------------------------------------------------------ */
+.adm-shell { display: flex; min-height: 100vh; }
+.adm-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.adm-content { flex: 1 0 auto; padding: 1.75rem 1.25rem 2.5rem; outline: none; }
+@media (min-width: 1200px) { .adm-content { padding: 2rem 2rem 3rem; } }
+
+.adm-page-head { margin-bottom: 1.5rem; }
+
+/* --------------------------------------------------------------------------
+ *  Menu de gauche
+ * ------------------------------------------------------------------------ */
+.adm-sidebar {
+    width: var(--adm-sidebar-w);
+    background: #fff;
+    border-right: 1px solid var(--n-line);
+    display: flex;
+    flex-direction: column;
+}
+@media (min-width: 992px) {
+    .adm-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        flex: 0 0 var(--adm-sidebar-w);
+        overflow-y: auto;
+    }
+}
+@media (max-width: 991.98px) {
+    .adm-sidebar.offcanvas-lg { --bs-offcanvas-width: 280px; }
+}
+
+.adm-sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid var(--n-line);
+    min-height: var(--adm-topbar-h);
+}
+.adm-logo { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--n-dark); }
+.adm-logo img { border-radius: 50%; }
+.adm-logo span { display: flex; flex-direction: column; line-height: 1.15; }
+.adm-logo strong { font-size: 1.05rem; color: var(--n-dark); }
+.adm-logo small { font-size: .75rem; color: var(--n-muted); font-weight: 600; }
+
+.adm-nav { padding: .75rem .65rem 1rem; flex: 1 1 auto; }
+.adm-nav-heading {
+    margin: 1.1rem .6rem .35rem;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--n-muted);
+}
+.adm-nav-list { list-style: none; margin: 0; padding: 0; }
+
+.adm-nav-link {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    width: 100%;
+    padding: .55rem .7rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--n-ink);
+    font-size: .92rem;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+}
+.adm-nav-link i.fa-fw { color: var(--n-muted); }
+.adm-nav-link:hover, .adm-nav-link:focus-visible { background: var(--n-bg); color: var(--n-dark); }
+.adm-nav-link.active { background: var(--n-soft); color: var(--n-primary); font-weight: 700; }
+.adm-nav-link.active i.fa-fw, .adm-nav-group.is-active > .adm-nav-toggle i.fa-fw { color: var(--n-primary); }
+.adm-nav-group.is-active > .adm-nav-toggle { color: var(--n-dark); font-weight: 700; }
+
+.adm-nav-caret { margin-left: auto; font-size: .7rem; transition: transform .2s; color: var(--n-muted); }
+.adm-nav-toggle:not(.collapsed) .adm-nav-caret { transform: rotate(90deg); }
+
+.adm-nav-sub { list-style: none; margin: .15rem 0 .35rem; padding: 0 0 0 2.35rem; }
+.adm-nav-sublink {
+    display: block;
+    padding: .35rem .6rem;
+    border-radius: 6px;
+    color: var(--n-ink);
+    font-size: .87rem;
+    text-decoration: none;
+}
+.adm-nav-sublink:hover, .adm-nav-sublink:focus-visible { background: var(--n-bg); color: var(--n-dark); }
+.adm-nav-sublink.active { color: var(--n-primary); font-weight: 700; background: var(--n-soft); }
+
+.adm-sidebar-foot { padding: .75rem .65rem 1rem; border-top: 1px solid var(--n-line); }
+
+/* --------------------------------------------------------------------------
+ *  Barre du haut
+ * ------------------------------------------------------------------------ */
+.adm-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: var(--adm-topbar-h);
+    padding: .5rem 1.25rem;
+    background: #fff;
+    border-bottom: 1px solid var(--n-line);
+}
+.adm-burger { border: 0; background: var(--n-bg); color: var(--n-dark); border-radius: 8px; width: 40px; height: 40px; }
+.adm-area-chip { display: inline-flex; align-items: center; padding: .35rem .8rem; border-radius: 999px; background: var(--n-soft); color: var(--n-primary); font-weight: 700; font-size: .85rem; }
+.adm-topbar-right { margin-left: auto; }
+.adm-account { display: flex; align-items: center; gap: .6rem; border: 0; background: transparent; padding: .25rem .4rem; border-radius: 10px; color: var(--n-ink); }
+.adm-account:hover, .adm-account:focus-visible { background: var(--n-bg); }
+.adm-account-avatar { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--n-primary); color: #fff; font-weight: 700; font-size: .85rem; }
+.adm-account-text { flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.adm-account-text strong { font-size: .88rem; color: var(--n-dark); }
+.adm-account-text small { font-size: .75rem; color: var(--n-muted); }
+
+/* --------------------------------------------------------------------------
+ *  Pied de page
+ * ------------------------------------------------------------------------ */
+.adm-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: 1rem 1.5rem; border-top: 1px solid var(--n-line); background: #fff; font-size: .82rem; color: var(--n-muted); }
+.adm-footer a { color: var(--n-muted); }
+
+/* --------------------------------------------------------------------------
+ *  Cartes Bootstrap harmonisées
+ * ------------------------------------------------------------------------ */
+.adm .card { border-radius: 12px; }
+
+/* --------------------------------------------------------------------------
+ *  Tableau de bord : chiffres clés
+ * ------------------------------------------------------------------------ */
+.adm-kpi-title { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--n-muted); margin: 0 0 .6rem; }
+.adm-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    height: 100%;
+    padding: .95rem 1.05rem;
+    background: #fff;
+    border-radius: 12px;
+    border-left: 5px solid var(--k, var(--n-primary));
+    box-shadow: 0 1px 3px rgb(0 0 0 / 7%);
+    color: var(--n-ink);
+    text-decoration: none;
+}
+.adm-kpi:hover, .adm-kpi:focus-visible { box-shadow: 0 6px 16px rgb(0 0 0 / 11%); color: var(--n-ink); }
+.adm-kpi-label { font-size: .85rem; font-weight: 700; color: var(--k, var(--n-primary)); }
+.adm-kpi-value { font-size: 1.85rem; font-weight: 800; line-height: 1.1; color: var(--n-dark); }
+.adm-kpi-line { font-size: .8rem; color: var(--n-muted); }
+
+/* --------------------------------------------------------------------------
+ *  Tableau de bord : accès rapide par rubrique
+ * ------------------------------------------------------------------------ */
+.adm-section { margin-top: 2rem; padding: 1.25rem; border-radius: 14px; background: var(--s-bg, #fff); }
+.adm-section-title { font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--s-fg, var(--n-dark)); margin: 0 0 1rem; }
+.adm-section--1 { --s-bg: #e6f2f9; --s-fg: #0173b4; }
+.adm-section--2 { --s-bg: #e3f7f9; --s-fg: #00808f; }
+.adm-section--3 { --s-bg: #e7eff3; --s-fg: #0f5c78; }
+.adm-section--4 { --s-bg: #eef1f6; --s-fg: #093b4d; }
+.adm-section--5 { --s-bg: #e9f4f1; --s-fg: #176b55; }
+.adm-section--6 { --s-bg: #f3eef7; --s-fg: #5b3c7d; }
+
+.adm-card { height: 100%; padding: 1rem 1.1rem; background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgb(0 0 0 / 6%); }
+.adm-card-title { display: flex; align-items: center; gap: .55rem; font-weight: 700; color: var(--n-dark); text-decoration: none; }
+.adm-card-title i { color: var(--s-fg, var(--n-primary)); }
+.adm-card-title:hover, .adm-card-title:focus-visible { color: var(--n-primary); }
+.adm-card-links { list-style: none; margin: .6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem .9rem; font-size: .85rem; }
+.adm-card-links a { color: var(--n-muted); text-decoration: none; }
+.adm-card-links a:hover, .adm-card-links a:focus-visible { color: var(--n-primary); text-decoration: underline; }
