@@ -4,6 +4,7 @@
 @section('meta_description', 'Collection d\'outils scientifiques pour analyser votre sante et composition corporelle : IMC, masse grasse, TDEE, indices fitness. Bases sur les recherches 2024.')
 
 @section('content')
+<div class="tl-theme">
 <!-- Section titre -->
 <section class="py-5 text-white text-center nataswim-titre3">
     <div class="container">
@@ -12,7 +13,7 @@
             <ol class="breadcrumb">
                 <li class="breadcrumb-item">
                     <a href="{{ route('tools.index') }}" class="text-white text-decoration-none">
-                        <i class="fas fa-home me-1"></i>Outils
+                        Outils
                     </a>
                 </li>
                 <li class="breadcrumb-item active text-white" aria-current="page">
@@ -24,7 +25,6 @@
         <div class="row align-items-center">
             <div class="col-lg-8">
                 <h1 class="display-5 fw-bold mb-3">
-                    <i class="fas fa-heartbeat me-3"></i>
                     Sante & Composition Corporelle
                 </h1>
                 <p class="lead mb-4">
@@ -33,16 +33,11 @@
                 </p>
                 <div class="alert alert-info border-0 bg-white bg-opacity-25">
                     <small>
-                        <i class="fas fa-water me-2"></i>
                         <strong>4 outils disponibles</strong> - De l'essentiel au niveau professionnel
                     </small>
                 </div>
             </div>
             <div class="col-lg-4 text-center">
-                <div class="bg-white bg-opacity-10 rounded-circle p-4 d-inline-flex align-items-center justify-content-center" 
-                     style="width: 150px; height: 150px;">
-                    <i class="fas fa-heartbeat text-white" style="font-size: 4rem;"></i>
-                </div>
             </div>
         </div>
     </div>
@@ -59,9 +54,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift">
                         <div class="card-body p-4">
                             <div class="d-flex align-items-start">
-                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 me-3">
-                                    <i class="fas fa-users text-primary" style="font-size: 1.5rem;"></i>
-                                </div>
                                 <div class="flex-grow-1">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title mb-0 text-dark fw-bold">Calculateur IMC & Composition</h5>
@@ -74,7 +66,6 @@
                                     <div class="d-flex align-items-center justify-content-between">
                                         <small class="text-primary fw-semibold">Acceder A l'outil →</small>
                                         <div class="d-flex align-items-center text-muted">
-                                            <i class="fas fa-clock me-1"></i>
                                             <small>2-3 min</small>
                                         </div>
                                     </div>
@@ -91,9 +82,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift">
                         <div class="card-body p-4">
                             <div class="d-flex align-items-start">
-                                <div class="bg-warning bg-opacity-10 rounded-3 p-3 me-3">
-                                    <i class="fas fa-weight text-warning" style="font-size: 1.5rem;"></i>
-                                </div>
                                 <div class="flex-grow-1">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title mb-0 text-dark fw-bold">Calculateur Masse Grasse</h5>
@@ -106,7 +94,6 @@
                                     <div class="d-flex align-items-center justify-content-between">
                                         <small class="text-primary fw-semibold">Acceder A l'outil →</small>
                                         <div class="d-flex align-items-center text-muted">
-                                            <i class="fas fa-clock me-1"></i>
                                             <small>5-8 min</small>
                                         </div>
                                     </div>
@@ -123,9 +110,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift">
                         <div class="card-body p-4">
                             <div class="d-flex align-items-start">
-                                <div class="bg-danger bg-opacity-10 rounded-3 p-3 me-3">
-                                    <i class="fas fa-fire text-danger" style="font-size: 1.5rem;"></i>
-                                </div>
                                 <div class="flex-grow-1">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title mb-0 text-dark fw-bold">Calculateur TDEE & Metabolisme</h5>
@@ -138,7 +122,6 @@
                                     <div class="d-flex align-items-center justify-content-between">
                                         <small class="text-primary fw-semibold">Acceder A l'outil →</small>
                                         <div class="d-flex align-items-center text-muted">
-                                            <i class="fas fa-clock me-1"></i>
                                             <small>8-12 min</small>
                                         </div>
                                     </div>
@@ -155,9 +138,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift">
                         <div class="card-body p-4">
                             <div class="d-flex align-items-start">
-                                <div class="bg-success bg-opacity-10 rounded-3 p-3 me-3">
-                                    <i class="fas fa-chart-line text-success" style="font-size: 1.5rem;"></i>
-                                </div>
                                 <div class="flex-grow-1">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title mb-0 text-dark fw-bold">Calculateur Fitness Global</h5>
@@ -170,7 +150,6 @@
                                     <div class="d-flex align-items-center justify-content-between">
                                         <small class="text-primary fw-semibold">Acceder A l'outil →</small>
                                         <div class="d-flex align-items-center text-muted">
-                                            <i class="fas fa-clock me-1"></i>
                                             <small>4-6 min</small>
                                         </div>
                                     </div>
@@ -186,7 +165,7 @@
         <!-- Retour A l'index -->
         <div class="text-center mt-5">
             <a href="{{ route('tools.index') }}" class="btn btn-outline-primary btn-lg">
-                <i class="fas fa-arrow-left me-2"></i>Retour aux Categories
+                Retour aux Categories
             </a>
         </div>
     </div>
@@ -198,7 +177,6 @@
         <div class="card">
             <div class="card-header bg-primary text-white">
                 <h3 class="mb-2">
-                    <i class="fas fa-lightbulb me-2"></i>
                     Pourquoi Analyser sa Composition Corporelle ?
                 </h3>
             </div>
@@ -241,7 +219,7 @@
 <!-- Section Credit et Contact -->
      <div class="card mb-4">
             <a href="{{ route('tools.index') }}" class="btn btn-success btn-lg">
-                <i class="fas fa-arrow-left me-2"></i>Essayer d'autres outils
+                Essayer d'autres outils
             </a>
         </div>
 <section class="py-5 bg-primary text-white">
@@ -260,8 +238,7 @@
                                rel="noopener noreferrer" 
                                class="text-warning fw-bold text-decoration-none">
                                 Med H El Haouat
-                                <i class="fas fa-external-link-alt ms-1 small"></i>
-                            </a>
+                                </a>
                         </p>
                         <p class="small text-light opacity-75">
                             Expert en sciences du sport, physiologie de l'exercice et developpement 
@@ -276,13 +253,13 @@
                         </p>
                         <div class="d-flex flex-wrap gap-2">
                             <a href="{{ route('contact') }}" class="btn btn-outline-light btn-sm">
-                                <i class="fas fa-envelope me-2"></i>Nous Contacter
+                                Nous Contacter
                             </a>
                             <a href="https://www.facebook.com/Sports.Ressources/" 
                                target="_blank" 
                                rel="noopener noreferrer" 
                                class="btn btn-outline-info btn-sm">
-                                <i class="fab fa-linkedin me-2"></i>LinkedIn
+                                LinkedIn
                             </a>
                         </div>
                     </div>
@@ -315,11 +292,10 @@
     <div class="container-lg">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="fw-bold mb-0">
-                <i class="fas fa-water text-primary me-2"></i>Dernieres Publications
+                Dernieres Publications
             </h2>
             <a href="{{ route('public.index') }}" class="btn btn-outline-primary">
-                Tous les articles <i class="fas fa-angle-right ms-1"></i>
-            </a>
+                Tous les articles </a>
         </div>
         
         
@@ -335,9 +311,6 @@
                                          class="card-img-top"
                                          style="height: 100%; width: 100%; object-fit: cover;">
                                 @else
-                                    <div class="bg-light d-flex align-items-center justify-content-center" style="height: 100%;">
-                                        <i class="fas fa-swimmer text-muted" style="font-size: 2.5rem;"></i>
-                                    </div>
                                 @endif
                             </div>
                             <div class="card-body">
@@ -355,7 +328,6 @@
                             </div>
                             <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
                                 <small class="text-muted d-flex align-items-center">
-                                    <i class="fas fa-calendar me-1"></i>
                                     {{ $post->published_at->format('d/m/Y') }}
                                 </small>
                                 <a href="{{ route('public.show', $post) }}" class="btn btn-sm btn-outline-primary">
@@ -368,7 +340,7 @@
             </div>
         @else
             <div class="alert alert-info" role="alert">
-                <i class="fas fa-water me-2"></i>Aucun article n'est disponible actuellement.
+                Aucun article n'est disponible actuellement.
             </div>
         @endif
     </div>
@@ -376,7 +348,14 @@
 
 
 
+</div>
 @endsection
+
+@push('styles')
+{{-- Couleurs noir et jaune des pages Outils --}}
+<link rel="stylesheet" href="{{ asset('css/outils.css') . '?v=' . filemtime(public_path('css/outils.css')) }}">
+@endpush
+
 
 @push('styles')
 <style>

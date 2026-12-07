@@ -48,7 +48,34 @@ class ToolsPagesTest extends TestCase
         foreach (PublicMenu::TOOL_CATEGORIES as [$label, $routeName]) {
             $response->assertSee(route($routeName), false);
         }
-        $this->assertSame(count(PublicMenu::TOOL_CATEGORIES), substr_count($response->getContent(), 'class="tl-cat"'));
+        // Pastilles alternées noir / jaune
+        $html = $response->getContent();
+        $this->assertSame(4, substr_count($html, 'class="tl-cat tl-cat--dark"'));
+        $this->assertSame(4, substr_count($html, 'class="tl-cat tl-cat--yellow"'));
+    }
+
+    /** Contenu de la page (hors en-tête, pied de page et barre du bas) */
+    private function themeContent(string $html): string
+    {
+        $start = strpos($html, '<div class="tl-theme">');
+        $this->assertNotFalse($start, 'conteneur .tl-theme absent');
+
+        return substr($html, $start, strpos($html, '</main>') - $start);
+    }
+
+    public function test_les_pages_outils_sont_en_noir_et_jaune_sans_icones(): void
+    {
+        $routes = ['tools.index', 'tools.departs-bip', 'tools.category.health', 'tools.category.nutrition',
+            'tools.category.cardiac', 'tools.category.swimming', 'tools.category.running',
+            'tools.category.strength', 'tools.category.practical', 'tools.category.development'];
+
+        foreach ($routes as $name) {
+            $html = $this->get(route($name))->assertOk()
+                ->assertSee('css/outils.css', false)
+                ->getContent();
+
+            $this->assertStringNotContainsString('<i class="fa', $this->themeContent($html), $name);
+        }
     }
 
     public function test_les_pages_categories_gardent_le_menu_et_la_natation_propose_le_nouvel_outil(): void

@@ -4,7 +4,8 @@
 @section('meta_description', 'Programmez vos séries de natation : départ toutes les X secondes, nombre de répétitions et de séries, récupération. Bips 3-2-1 et bip de départ, chrono par nageur et export des temps.')
 
 @section('content')
-@include('public.tools.partials.header', ['title' => 'Départs avec bip', 'lead' => 'Séries à intervalle fixe : bips 3-2-1, bip de départ et temps de chaque répétition pour plusieurs nageurs.', 'icon' => 'fa-bell'])
+<div class="tl-theme">
+@include('public.tools.partials.header', ['title' => 'Départs avec bip', 'lead' => 'Séries à intervalle fixe : bips 3-2-1, bip de départ et temps de chaque répétition pour plusieurs nageurs.'])
 
 <section class="py-4">
     <div class="container">
@@ -12,7 +13,7 @@
         {{-- ===================== Réglages ===================== --}}
         <div class="card shadow-sm border-0 mb-4" id="setupCard">
             <div class="card-header bg-primary text-white">
-                <h2 class="h5 mb-0"><i class="fas fa-sliders-h me-2" aria-hidden="true"></i>Programmer la série</h2>
+                <h2 class="h5 mb-0">Programmer la série</h2>
             </div>
             <div class="card-body">
                 <div id="setupError" class="alert alert-danger d-none" role="alert"></div>
@@ -82,7 +83,7 @@
 
                 <div class="d-flex flex-wrap gap-2">
                     <button type="button" id="startBtn" class="btn btn-primary btn-lg fw-bold">
-                        <i class="fas fa-play me-2" aria-hidden="true"></i>Lancer la série
+                        Lancer la série
                     </button>
                     <button type="button" class="btn btn-outline-secondary preset" data-preset="1,40,6,1,0,0">6 × départ 1'40</button>
                     <button type="button" class="btn btn-outline-secondary preset" data-preset="0,50,10,1,0,0">10 × départ 50"</button>
@@ -106,20 +107,19 @@
                     <div class="visually-hidden" aria-live="assertive" id="srAnnounce"></div>
                     <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
                         <button type="button" id="pauseBtn" class="btn btn-warning btn-lg fw-bold">
-                            <i class="fas fa-pause me-2" aria-hidden="true"></i>Pause
+                            Pause
                         </button>
                         <button type="button" id="muteBtn" class="btn btn-light btn-lg" aria-pressed="false">
-                            <i class="fas fa-volume-up me-1" aria-hidden="true"></i><span>Son</span>
+                            <span>Son</span>
                         </button>
                         <button type="button" id="stopBtn" class="btn btn-outline-light btn-lg">
-                            <i class="fas fa-stop me-2" aria-hidden="true"></i>Terminer
+                            Terminer
                         </button>
                     </div>
                 </div>
             </div>
 
             <p class="small text-muted mb-2">
-                <i class="fas fa-keyboard me-1" aria-hidden="true"></i>
                 Cliquez sur « Arrivée » quand le nageur touche le mur (touches <kbd>1</kbd> à <kbd>8</kbd> au clavier, <kbd>Espace</kbd> pour la pause).
             </p>
             <div class="row g-3 mb-4" id="swimmerCards"></div>
@@ -128,9 +128,9 @@
         {{-- ===================== Résultats ===================== --}}
         <div class="card shadow-sm border-0 mb-4 d-none" id="resultsCard">
             <div class="card-header bg-success text-white d-flex flex-wrap align-items-center gap-2">
-                <h2 class="h5 mb-0 me-auto"><i class="fas fa-list-ol me-2" aria-hidden="true"></i>Temps par répétition</h2>
-                <button type="button" id="csvBtn" class="btn btn-light btn-sm"><i class="fas fa-file-csv me-1" aria-hidden="true"></i>Export CSV</button>
-                <button type="button" id="newBtn" class="btn btn-outline-light btn-sm"><i class="fas fa-redo me-1" aria-hidden="true"></i>Nouvelle série</button>
+                <h2 class="h5 mb-0 me-auto">Temps par répétition</h2>
+                <button type="button" id="csvBtn" class="btn btn-light btn-sm">Export CSV</button>
+                <button type="button" id="newBtn" class="btn btn-outline-light btn-sm">Nouvelle série</button>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -142,7 +142,7 @@
         {{-- ===================== Mode d'emploi ===================== --}}
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-info text-white">
-                <h2 class="h5 mb-0"><i class="fas fa-question-circle me-2" aria-hidden="true"></i>Comment ça marche ?</h2>
+                <h2 class="h5 mb-0">Comment ça marche ?</h2>
             </div>
             <div class="card-body">
                 <div class="row g-4">
@@ -176,15 +176,25 @@
     </div>
 </section>
 
+</div>
 @endsection
 
 @push('styles')
+{{-- Couleurs noir et jaune des pages Outils --}}
+<link rel="stylesheet" href="{{ asset('css/outils.css') . '?v=' . filemtime(public_path('css/outils.css')) }}">
+@endpush
+
+
+@push('styles')
 <style>
-    #bigPanel { background: linear-gradient(135deg, #006170 0%, #004d5a 100%); transition: background-color .15s; }
-    #bigPanel.flash { background: #f0a830 !important; }
+    /* Grand panneau : noir, flash jaune au départ */
+    #bigPanel { background: #000; border-bottom: 6px solid #FDE100 !important; transition: background-color .15s; }
+    #bigPanel.flash { background: #FDE100 !important; }
+    #bigPanel .badge:not(.bg-light) { background: #FDE100 !important; color: #000 !important; }
+    #bigPanel .btn-warning:is(:hover, :focus-visible) { background: #fff !important; border-color: #fff !important; color: #000 !important; }
     #bigPanel.flash .dep-countdown { color: #1d1d1b; }
     .dep-countdown { font-family: 'Courier New', monospace; font-size: clamp(3.5rem, 14vw, 7rem); line-height: 1.1; }
-    .dep-countdown.soon { color: #ffd166; }
+    .dep-countdown.soon { color: #FDE100; }
     .swimmer-card .card-header { color: #fff; }
     .swimmer-card .run-time { font-family: 'Courier New', monospace; font-size: 2rem; font-weight: 700; }
     .swimmer-card .arrive-btn { min-height: 4rem; font-size: 1.25rem; }
@@ -369,7 +379,7 @@
                         <div class="run-time">0:00.0</div>
                         <div class="small text-muted mb-2 info">&nbsp;</div>
                         <button type="button" class="btn btn-success w-100 fw-bold arrive-btn" data-k="${k}">
-                            <i class="fas fa-flag-checkered me-2" aria-hidden="true"></i>Arrivée <kbd class="ms-1">${k + 1}</kbd>
+                            Arrivée <kbd class="ms-1">${k + 1}</kbd>
                         </button>
                         <div class="small mt-2 last">&nbsp;</div>
                     </div>
@@ -468,8 +478,8 @@
 
     function setPauseLabel(paused) {
         $('pauseBtn').innerHTML = paused
-            ? '<i class="fas fa-play me-2" aria-hidden="true"></i>Reprendre'
-            : '<i class="fas fa-pause me-2" aria-hidden="true"></i>Pause';
+            ? 'Reprendre'
+            : 'Pause';
     }
 
     async function togglePause() {
@@ -564,8 +574,8 @@
             if (master) master.gain.value = muted ? 0 : 1;
             $('muteBtn').setAttribute('aria-pressed', String(muted));
             $('muteBtn').innerHTML = muted
-                ? '<i class="fas fa-volume-mute me-1" aria-hidden="true"></i><span>Muet</span>'
-                : '<i class="fas fa-volume-up me-1" aria-hidden="true"></i><span>Son</span>';
+                ? '<span>Muet</span>'
+                : '<span>Son</span>';
         });
         $('csvBtn').addEventListener('click', exportCsv);
         $('newBtn').addEventListener('click', () => { $('resultsCard').classList.add('d-none'); $('setupCard').scrollIntoView({ behavior: 'smooth' }); });

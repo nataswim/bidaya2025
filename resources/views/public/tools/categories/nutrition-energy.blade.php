@@ -4,6 +4,7 @@
 @section('meta_description', 'Outils scientifiques pour optimiser votre nutrition sportive : conversion calories-macros, besoins energetiques personnalises, hydratation. Approche equilibree et evidence-based.')
 
 @section('content')
+<div class="tl-theme">
 <!-- Section titre -->
 <section class="py-5 text-white text-center nataswim-titre3">
     <div class="container">
@@ -12,7 +13,7 @@
             <ol class="breadcrumb">
                 <li class="breadcrumb-item">
                     <a href="{{ route('tools.index') }}" class="text-white text-decoration-none">
-                        <i class="fas fa-home me-1"></i>Outils
+                        Outils
                     </a>
                 </li>
                 <li class="breadcrumb-item active text-white" aria-current="page">
@@ -24,7 +25,6 @@
         <div class="row align-items-center">
             <div class="col-lg-8">
                 <h1 class="display-5 fw-bold mb-3">
-                    <i class="fas fa-apple-alt me-3"></i>
                     Nutrition & energie Sportive
                 </h1>
                 <p class="lead mb-4">
@@ -33,16 +33,11 @@
                 </p>
                 <div class="alert alert-warning border-0 bg-white bg-opacity-25">
                     <small>
-                        <i class="fas fa-water me-2"></i>
                         <strong>3 outils disponibles</strong> - Approche equilibree et sante-centree
                     </small>
                 </div>
             </div>
             <div class="col-lg-4 text-center">
-                <div class="bg-white bg-opacity-10 rounded-circle p-4 d-inline-flex align-items-center justify-content-center" 
-                     style="width: 150px; height: 150px;">
-                    <i class="fas fa-apple-alt text-white" style="font-size: 4rem;"></i>
-                </div>
             </div>
         </div>
     </div>
@@ -59,9 +54,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift">
                         <div class="card-body p-4">
                             <div class="d-flex align-items-start">
-                                <div class="bg-primary bg-opacity-10 rounded-3 p-3 me-3">
-                                    <i class="fas fa-exchange-alt text-primary" style="font-size: 1.5rem;"></i>
-                                </div>
                                 <div class="flex-grow-1">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title mb-0 text-dark fw-bold">Convertisseur Calories ↔ Macros</h5>
@@ -74,7 +66,6 @@
                                     <div class="d-flex align-items-center justify-content-between">
                                         <small class="text-primary fw-semibold">Acceder A l'outil →</small>
                                         <div class="d-flex align-items-center text-muted">
-                                            <i class="fas fa-clock me-1"></i>
                                             <small>5-8 min</small>
                                         </div>
                                     </div>
@@ -91,9 +82,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift">
                         <div class="card-body p-4">
                             <div class="d-flex align-items-start">
-                                <div class="bg-success bg-opacity-10 rounded-3 p-3 me-3">
-                                    <i class="fas fa-running text-success" style="font-size: 1.5rem;"></i>
-                                </div>
                                 <div class="flex-grow-1">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title mb-0 text-dark fw-bold">Besoins Caloriques Sportifs</h5>
@@ -106,7 +94,6 @@
                                     <div class="d-flex align-items-center justify-content-between">
                                         <small class="text-primary fw-semibold">Acceder A l'outil →</small>
                                         <div class="d-flex align-items-center text-muted">
-                                            <i class="fas fa-clock me-1"></i>
                                             <small>6-10 min</small>
                                         </div>
                                     </div>
@@ -123,9 +110,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift">
                         <div class="card-body p-4">
                             <div class="d-flex align-items-start">
-                                <div class="bg-info bg-opacity-10 rounded-3 p-3 me-3">
-                                    <i class="fas fa-tint text-info" style="font-size: 1.5rem;"></i>
-                                </div>
                                 <div class="flex-grow-1">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title mb-0 text-dark fw-bold">Calculateur Hydratation</h5>
@@ -138,7 +122,6 @@
                                     <div class="d-flex align-items-center justify-content-between">
                                         <small class="text-primary fw-semibold">Acceder A l'outil →</small>
                                         <div class="d-flex align-items-center text-muted">
-                                            <i class="fas fa-clock me-1"></i>
                                             <small>3-5 min</small>
                                         </div>
                                     </div>
@@ -155,13 +138,12 @@
         <div class="row g-3 mt-5">
             <div class="col-md-6">
                 <a href="{{ route('tools.index') }}" class="btn btn-outline-success btn-lg w-100">
-                    <i class="fas fa-arrow-left me-2"></i>Retour aux Categories
+                    Retour aux Categories
                 </a>
             </div>
             <div class="col-md-6">
                 <a href="{{ route('tools.category.cardiac') }}" class="btn btn-success btn-lg w-100">
-                    Performance Cardiaque <i class="fas fa-arrow-right ms-2"></i>
-                </a>
+                    Performance Cardiaque </a>
             </div>
         </div>
     </div>
@@ -172,9 +154,6 @@
     <div class="container">
         <div class="alert alert-dark border-0 mb-0">
             <div class="row align-items-center">
-                <div class="col-md-1 text-center">
-                    <i class="fas fa-shield-alt fa-2x text-dark"></i>
-                </div>
                 <div class="col-md-11">
                     <h6 class="fw-bold mb-2">Approche Nutrition Responsable</h6>
                     <p class="mb-0 small">
@@ -197,7 +176,6 @@
         <div class="card mb-4">
             <div class="card-header bg-success text-white">
                 <h3 class="mb-2">
-                    <i class="fas fa-lightbulb me-2"></i>
                     Principes de la Nutrition Sportive Evidence-Based
                 </h3>
             </div>
@@ -241,7 +219,6 @@
         <div class="card mb-4">
             <div class="card-header bg-primary text-white">
                 <h3 class="mb-2">
-                    <i class="fas fa-chart-pie me-2"></i>
                     Macronutriments et Timing Nutritionnel
                 </h3>
             </div>
@@ -251,7 +228,7 @@
                         <div class="card border-warning">
                             <div class="card-header bg-warning text-dark">
                                 <h6 class="mb-0">
-                                    <i class="fas fa-bread-slice me-2"></i>Glucides
+                                    Glucides
                                 </h6>
                             </div>
                             <div class="card-body">
@@ -275,7 +252,7 @@
                         <div class="card border-danger">
                             <div class="card-header bg-danger text-white">
                                 <h6 class="mb-0">
-                                    <i class="fas fa-drumstick-bite me-2"></i>Proteines
+                                    Proteines
                                 </h6>
                             </div>
                             <div class="card-body">
@@ -299,7 +276,7 @@
                         <div class="card border-info">
                             <div class="card-header bg-info text-white">
                                 <h6 class="mb-0">
-                                    <i class="fas fa-seedling me-2"></i>Lipides
+                                    Lipides
                                 </h6>
                             </div>
                             <div class="card-body">
@@ -326,7 +303,6 @@
         <div class="card mb-4">
             <div class="card-header bg-info text-white">
                 <h3 class="mb-2">
-                    <i class="fas fa-tint me-2"></i>
                     Strategies d'Hydratation Sportive
                 </h3>
             </div>
@@ -396,13 +372,12 @@
         <div class="card">
             <div class="card-header bg-warning text-dark">
                 <h3 class="mb-2">
-                    <i class="fas fa-pills me-2"></i>
                     Supplementation Sportive Evidence-Based
                 </h3>
             </div>
             <div class="card-body">
                 <div class="alert alert-info">
-                    <h6><i class="fas fa-water me-2"></i>Principe Fondamental</h6>
+                    <h6>Principe Fondamental</h6>
                     <p class="mb-0 small">
                         La supplementation ne doit jamais remplacer une alimentation equilibree. 
                         Elle peut être utile dans des contextes specifiques mais necessite une evaluation individuelle. 
@@ -483,7 +458,6 @@
         <div class="card">
             <div class="card-header bg-success text-white">
                 <h3 class="mb-2">
-                    <i class="fas fa-heart me-2"></i>
                     Nutrition et Relation Saine A l'Alimentation
                 </h3>
             </div>
@@ -514,7 +488,7 @@
                 </div>
                 
                 <div class="alert alert-warning mt-4">
-                    <h6><i class="fas fa-hands-helping me-2"></i>Ressources et Soutien</h6>
+                    <h6>Ressources et Soutien</h6>
                     <p class="mb-0 small">
                         Si vous ressentez des difficultes avec votre relation A l'alimentation, 
                         n'hesitez pas A consulter un nutritionniste du sport, un dieteticien ou un psychologue specialise. 
@@ -531,7 +505,7 @@
 <!-- Section Credit et Contact -->
      <div class="card mb-4">
             <a href="{{ route('tools.index') }}" class="btn btn-success btn-lg">
-                <i class="fas fa-arrow-left me-2"></i>Essayer d'autres outils
+                Essayer d'autres outils
             </a>
         </div>
 <section class="py-5 bg-primary text-white">
@@ -550,8 +524,7 @@
                                rel="noopener noreferrer" 
                                class="text-warning fw-bold text-decoration-none">
                                 Med H El Haouat
-                                <i class="fas fa-external-link-alt ms-1 small"></i>
-                            </a>
+                                </a>
                         </p>
                         <p class="small text-light opacity-75">
                             Expert en sciences du sport, physiologie de l'exercice et developpement 
@@ -566,13 +539,13 @@
                         </p>
                         <div class="d-flex flex-wrap gap-2">
                             <a href="{{ route('contact') }}" class="btn btn-outline-light btn-sm">
-                                <i class="fas fa-envelope me-2"></i>Nous Contacter
+                                Nous Contacter
                             </a>
                             <a href="https://www.facebook.com/Sports.Ressources/" 
                                target="_blank" 
                                rel="noopener noreferrer" 
                                class="btn btn-outline-info btn-sm">
-                                <i class="fab fa-linkedin me-2"></i>LinkedIn
+                                LinkedIn
                             </a>
                         </div>
                     </div>
@@ -605,11 +578,10 @@
     <div class="container-lg">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="fw-bold mb-0">
-                <i class="fas fa-water text-primary me-2"></i>Dernieres Publications
+                Dernieres Publications
             </h2>
             <a href="{{ route('public.index') }}" class="btn btn-outline-primary">
-                Tous les articles <i class="fas fa-angle-right ms-1"></i>
-            </a>
+                Tous les articles </a>
         </div>
         
         
@@ -625,9 +597,6 @@
                                          class="card-img-top"
                                          style="height: 100%; width: 100%; object-fit: cover;">
                                 @else
-                                    <div class="bg-light d-flex align-items-center justify-content-center" style="height: 100%;">
-                                        <i class="fas fa-swimmer text-muted" style="font-size: 2.5rem;"></i>
-                                    </div>
                                 @endif
                             </div>
                             <div class="card-body">
@@ -645,7 +614,6 @@
                             </div>
                             <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
                                 <small class="text-muted d-flex align-items-center">
-                                    <i class="fas fa-calendar me-1"></i>
                                     {{ $post->published_at->format('d/m/Y') }}
                                 </small>
                                 <a href="{{ route('public.show', $post) }}" class="btn btn-sm btn-outline-primary">
@@ -658,7 +626,7 @@
             </div>
         @else
             <div class="alert alert-info" role="alert">
-                <i class="fas fa-water me-2"></i>Aucun article n'est disponible actuellement.
+                Aucun article n'est disponible actuellement.
             </div>
         @endif
     </div>
@@ -667,7 +635,14 @@
 
 
 
+</div>
 @endsection
+
+@push('styles')
+{{-- Couleurs noir et jaune des pages Outils --}}
+<link rel="stylesheet" href="{{ asset('css/outils.css') . '?v=' . filemtime(public_path('css/outils.css')) }}">
+@endpush
+
 
 @push('styles')
 <style>

@@ -1,4 +1,4 @@
-{{-- Barre fine des pages d'outils : logo (accueil) + retour à la liste des outils --}}
+{{-- Barre fine des pages d'outils (noir et jaune) : logo (accueil) + retour à la liste des outils --}}
 <header class="tl-bar">
     <div class="container-lg d-flex align-items-center justify-content-between gap-2">
         <a href="{{ route('home') }}" class="tl-bar__logo" aria-label="Nataswim, retour à l'accueil">
@@ -12,12 +12,13 @@
 
 {{-- Styles écrits ici : un @push('styles') depuis le <body> ne serait jamais affiché --}}
 <style>
-    .tl-bar { background: #fff; border-bottom: 4px solid #00acc0; padding: 6px 0; }
-    .tl-bar__logo img { height: 44px; width: auto; display: block; }
+    .tl-bar { background: #000; border-bottom: 4px solid #FDE100; padding: 6px 0; }
+    .tl-bar__logo { background: #fff; border-radius: 8px; padding: 2px 8px; display: inline-block; }
+    .tl-bar__logo img { height: 40px; width: auto; display: block; }
     .tl-bar__back {
         display: inline-flex; align-items: center; gap: .45rem;
-        background: #e0f7fa; color: #006170; font-weight: 600;
+        background: #FDE100; color: #000; font-weight: 700;
         padding: .45rem .9rem; border-radius: 999px; text-decoration: none; white-space: nowrap;
     }
-    .tl-bar__back:hover, .tl-bar__back:focus { background: #00acc0; color: #fff; }
+    .tl-bar__back:hover, .tl-bar__back:focus { background: #fff; color: #000; }
 </style>

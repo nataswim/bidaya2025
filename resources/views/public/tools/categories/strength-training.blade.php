@@ -4,6 +4,7 @@
 @section('meta_description', 'Outils scientifiques pour musculation securisee : calcul charges, progression graduelle, prevention blessures. Approche equilibree privilegiant sante et developpement harmonieux.')
 
 @section('content')
+<div class="tl-theme">
 <!-- Section titre -->
 <section class="py-5 text-white text-center nataswim-titre3">
     <div class="container">
@@ -12,7 +13,7 @@
             <ol class="breadcrumb">
                 <li class="breadcrumb-item">
                     <a href="{{ route('tools.index') }}" class="text-white text-decoration-none">
-                        <i class="fas fa-home me-1"></i>Outils
+                        Outils
                     </a>
                 </li>
                 <li class="breadcrumb-item active text-white" aria-current="page">
@@ -24,7 +25,6 @@
         <div class="row align-items-center">
             <div class="col-lg-8">
                 <h1 class="display-5 fw-bold mb-3">
-                    <i class="fas fa-dumbbell me-3"></i>
                     Force & Musculation
                 </h1>
                 <p class="lead mb-4">
@@ -33,16 +33,11 @@
                 </p>
                 <div class="alert alert-warning border-0 bg-white bg-opacity-25">
                     <small>
-                        <i class="fas fa-shield-alt me-2"></i>
                         <strong>1 outil disponible</strong> - Securite et progression graduelle prioritaires
                     </small>
                 </div>
             </div>
             <div class="col-lg-4 text-center">
-                <div class="bg-white bg-opacity-10 rounded-circle p-4 d-inline-flex align-items-center justify-content-center" 
-                     style="width: 150px; height: 150px;">
-                    <i class="fas fa-dumbbell text-white" style="font-size: 4rem;"></i>
-                </div>
             </div>
         </div>
     </div>
@@ -53,9 +48,6 @@
     <div class="container">
         <div class="alert alert-light border-0 mb-0">
             <div class="row align-items-center">
-                <div class="col-md-1 text-center">
-                    <i class="fas fa-exclamation-triangle fa-2x text-danger"></i>
-                </div>
                 <div class="col-md-11">
                     <h6 class="fw-bold mb-2 text-danger">Securite en Musculation - Priorite Absolue</h6>
                     <p class="mb-0 small text-dark">
@@ -81,9 +73,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift">
                         <div class="card-body p-4">
                             <div class="d-flex align-items-start">
-                                <div class="bg-danger bg-opacity-10 rounded-3 p-3 me-3">
-                                    <i class="fas fa-weight-hanging text-danger" style="font-size: 2rem;"></i>
-                                </div>
                                 <div class="flex-grow-1">
                                     <div class="d-flex justify-content-between align-items-start mb-3">
                                         <h4 class="card-title mb-0 text-dark fw-bold">Calculateur 1RM & Charges d'Entraînement</h4>
@@ -97,19 +86,16 @@
                                     <div class="row g-3 mb-4">
                                         <div class="col-md-4">
                                             <div class="d-flex align-items-center">
-                                                <i class="fas fa-user-graduate text-warning me-2"></i>
                                                 <small class="text-warning fw-semibold">Supervision requise</small>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="d-flex align-items-center">
-                                                <i class="fas fa-chart-line text-success me-2"></i>
                                                 <small class="text-success fw-semibold">Progression graduelle</small>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="d-flex align-items-center">
-                                                <i class="fas fa-heart text-danger me-2"></i>
                                                 <small class="text-danger fw-semibold">Sante prioritaire</small>
                                             </div>
                                         </div>
@@ -117,7 +103,6 @@
                                     <div class="d-flex align-items-center justify-content-between">
                                         <span class="text-primary fw-bold fs-5">Acceder A l'outil →</span>
                                         <div class="d-flex align-items-center text-muted">
-                                            <i class="fas fa-clock me-1"></i>
                                             <small>5-8 min</small>
                                         </div>
                                     </div>
@@ -135,7 +120,7 @@
             <div class="card border-danger">
                 <div class="card-body py-3">
                     <h6 class="text-danger mb-2">
-                        <i class="fas fa-user-tie me-2"></i>Supervision Professionnelle Recommandee
+                        Supervision Professionnelle Recommandee
                     </h6>
                     <p class="small text-muted mb-3">
                         La musculation necessite un apprentissage technique rigoureux. 
@@ -155,13 +140,12 @@
         <div class="row g-3 mt-5">
             <div class="col-md-6">
                 <a href="{{ route('tools.category.running') }}" class="btn btn-outline-dark btn-lg w-100">
-                    <i class="fas fa-arrow-left me-2"></i>Course & Endurance
+                    Course & Endurance
                 </a>
             </div>
             <div class="col-md-6">
                 <a href="{{ route('tools.category.practical') }}" class="btn btn-dark btn-lg w-100">
-                    Outils Pratiques <i class="fas fa-arrow-right ms-2"></i>
-                </a>
+                    Outils Pratiques </a>
             </div>
         </div>
     </div>
@@ -175,7 +159,6 @@
         <div class="card mb-4">
             <div class="card-header bg-danger text-white">
                 <h3 class="mb-2">
-                    <i class="fas fa-shield-alt me-2"></i>
                     Securite en Musculation - Priorite Absolue
                 </h3>
             </div>
@@ -221,7 +204,7 @@
                 </div>
                 
                 <div class="alert alert-warning mt-4">
-                    <h6><i class="fas fa-stop me-2"></i>Arrêt Immediat Obligatoire</h6>
+                    <h6>Arrêt Immediat Obligatoire</h6>
                     <div class="row g-2">
                         <div class="col-md-6">
                             <ul class="small mb-0">
@@ -246,7 +229,6 @@
         <div class="card mb-4">
             <div class="card-header bg-primary text-white">
                 <h3 class="mb-2">
-                    <i class="fas fa-chart-line me-2"></i>
                     Physiologie de la Force et Progression Saine
                 </h3>
             </div>
@@ -329,7 +311,6 @@
         <div class="card mb-4">
             <div class="card-header bg-warning text-dark">
                 <h3 class="mb-2">
-                    <i class="fas fa-balance-scale me-2"></i>
                     Approche equilibree et Prevention des Derives
                 </h3>
             </div>
@@ -375,7 +356,7 @@
                 </div>
                 
                 <div class="alert alert-warning mt-4">
-                    <h6><i class="fas fa-hands-helping me-2"></i>Recherche d'Aide Professionnelle</h6>
+                    <h6>Recherche d'Aide Professionnelle</h6>
                     <p class="mb-0 small">
                         Si la musculation devient source d'anxiete, d'obsession ou nuit A votre bien-être global, 
                         <strong>consultez un psychologue specialise en sport ou troubles alimentaires.</strong> 
@@ -390,7 +371,6 @@
         <div class="card">
             <div class="card-header bg-secondary text-white">
                 <h3 class="mb-2">
-                    <i class="fas fa-tools me-2"></i>
                     Materiel et Environnement Securises
                 </h3>
             </div>
@@ -443,7 +423,7 @@
 <!-- Section Credit et Contact -->
      <div class="card mb-4">
             <a href="{{ route('tools.index') }}" class="btn btn-success btn-lg">
-                <i class="fas fa-arrow-left me-2"></i>Essayer d'autres outils
+                Essayer d'autres outils
             </a>
         </div>
 <section class="py-5 bg-primary text-white">
@@ -464,8 +444,7 @@
                                rel="noopener noreferrer" 
                                class="text-warning fw-bold text-decoration-none">
                                 Med H El Haouat
-                                <i class="fas fa-external-link-alt ms-1 small"></i>
-                            </a>
+                                </a>
                         </p>
                         <p class="small text-light opacity-75">
                             Expert en sciences du sport, physiologie de l'exercice et developpement 
@@ -480,13 +459,13 @@
                         </p>
                         <div class="d-flex flex-wrap gap-2">
                             <a href="{{ route('contact') }}" class="btn btn-outline-light btn-sm">
-                                <i class="fas fa-envelope me-2"></i>Nous Contacter
+                                Nous Contacter
                             </a>
                             <a href="https://www.facebook.com/Sports.Ressources/" 
                                target="_blank" 
                                rel="noopener noreferrer" 
                                class="btn btn-outline-info btn-sm">
-                                <i class="fab fa-linkedin me-2"></i>LinkedIn
+                                LinkedIn
                             </a>
                         </div>
                     </div>
@@ -519,11 +498,10 @@
     <div class="container-lg">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="fw-bold mb-0">
-                <i class="fas fa-water text-primary me-2"></i>Dernieres Publications
+                Dernieres Publications
             </h2>
             <a href="{{ route('public.index') }}" class="btn btn-outline-primary">
-                Tous les articles <i class="fas fa-angle-right ms-1"></i>
-            </a>
+                Tous les articles </a>
         </div>
         
         
@@ -539,9 +517,6 @@
                                          class="card-img-top"
                                          style="height: 100%; width: 100%; object-fit: cover;">
                                 @else
-                                    <div class="bg-light d-flex align-items-center justify-content-center" style="height: 100%;">
-                                        <i class="fas fa-swimmer text-muted" style="font-size: 2.5rem;"></i>
-                                    </div>
                                 @endif
                             </div>
                             <div class="card-body">
@@ -559,7 +534,6 @@
                             </div>
                             <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
                                 <small class="text-muted d-flex align-items-center">
-                                    <i class="fas fa-calendar me-1"></i>
                                     {{ $post->published_at->format('d/m/Y') }}
                                 </small>
                                 <a href="{{ route('public.show', $post) }}" class="btn btn-sm btn-outline-primary">
@@ -572,14 +546,21 @@
             </div>
         @else
             <div class="alert alert-info" role="alert">
-                <i class="fas fa-water me-2"></i>Aucun article n'est disponible actuellement.
+                Aucun article n'est disponible actuellement.
             </div>
         @endif
     </div>
 </section>
 
 
+</div>
 @endsection
+
+@push('styles')
+{{-- Couleurs noir et jaune des pages Outils --}}
+<link rel="stylesheet" href="{{ asset('css/outils.css') . '?v=' . filemtime(public_path('css/outils.css')) }}">
+@endpush
+
 
 @push('styles')
 <style>

@@ -1,0 +1,72 @@
+/*
+ * Pages Outils (/outils, catégories, Départs avec bip) : noir et jaune, comme bvb.de.
+ * Tout est limité au conteneur .tl-theme ; les classes Bootstrap utilisant !important, les règles aussi.
+ */
+:root { --tl-black: #000; --tl-yellow: #FDE100; --tl-yellow-soft: #fffbe0; }
+
+/* ---------- Bandeaux sombres (titres, sections colorées) ---------- */
+.tl-theme :is(.nataswim-titre1, .nataswim-titre3, .nataswim-titre4) {
+    background: var(--tl-black) !important; border: 0 !important;
+    border-bottom: 6px solid var(--tl-yellow) !important; color: #fff;
+}
+.tl-theme :is(.bg-primary, .bg-info, .bg-success, .bg-danger, .bg-secondary):not(.badge):not([class*="bg-opacity"]) {
+    background: var(--tl-black) !important; color: #fff;
+}
+.tl-theme .bg-warning:not(.badge):not([class*="bg-opacity"]) { background: var(--tl-yellow) !important; color: var(--tl-black) !important; }
+.tl-theme [class*="bg-opacity"]:is(.bg-primary, .bg-info, .bg-success, .bg-danger, .bg-warning, .bg-secondary) { background-color: var(--tl-yellow-soft) !important; }
+
+/* Titres et textes colorés : noir sur fond clair, jaune sur fond sombre */
+.tl-theme :is(.text-primary, .text-info, .text-success, .text-danger, .text-warning, .text-secondary) { color: var(--tl-black) !important; }
+.tl-theme :is(.nataswim-titre1, .nataswim-titre3, .nataswim-titre4, .bg-primary, .bg-info, .bg-success, .bg-danger, .bg-dark, .alert-dark, .card-header)
+    :is(h1, h2, h3, h4, h5, h6, .text-primary, .text-info, .text-success, .text-danger, .text-warning) { color: var(--tl-yellow) !important; }
+.tl-theme :is(.nataswim-titre1, .nataswim-titre3, .nataswim-titre4) .breadcrumb-item::before { color: #fff; }
+
+/* Bordures colorées -> jaune */
+.tl-theme :is(.border-primary, .border-info, .border-success, .border-danger, .border-warning, .border-secondary) { border-color: var(--tl-yellow) !important; }
+.tl-theme .border-bottom:is(.border-primary, .border-info, .border-success, .border-danger, .border-warning) { border-bottom-width: 3px !important; }
+
+/* ---------- Badges ---------- */
+.tl-theme .badge:not(.bg-light) { background: var(--tl-black) !important; color: var(--tl-yellow) !important; }
+.tl-theme :is(.bg-primary, .bg-info, .bg-success, .bg-danger, .nataswim-titre3) .badge:not(.bg-light) { background: var(--tl-yellow) !important; color: var(--tl-black) !important; }
+
+/* ---------- Boutons ---------- */
+.tl-theme :is(.btn-primary, .btn-info, .btn-success, .btn-warning, .btn-danger, .btn-secondary) {
+    background: var(--tl-yellow) !important; border-color: var(--tl-yellow) !important; color: var(--tl-black) !important;
+}
+.tl-theme :is(.btn-primary, .btn-info, .btn-success, .btn-warning, .btn-danger, .btn-secondary):is(:hover, :focus-visible) {
+    background: var(--tl-black) !important; border-color: var(--tl-black) !important; color: var(--tl-yellow) !important;
+}
+.tl-theme :is(.btn-outline-primary, .btn-outline-info, .btn-outline-success, .btn-outline-warning, .btn-outline-danger, .btn-outline-secondary, .btn-outline-dark) {
+    background: transparent !important; border-color: var(--tl-black) !important; color: var(--tl-black) !important;
+}
+.tl-theme :is(.btn-outline-primary, .btn-outline-info, .btn-outline-success, .btn-outline-warning, .btn-outline-danger, .btn-outline-secondary, .btn-outline-dark):is(:hover, :focus-visible) {
+    background: var(--tl-black) !important; color: var(--tl-yellow) !important;
+}
+.tl-theme :is(.bg-primary, .bg-info, .bg-success, .bg-danger, .nataswim-titre1, .nataswim-titre3)
+    :is(.btn-outline-primary, .btn-outline-info, .btn-outline-success, .btn-outline-warning, .btn-outline-light) {
+    border-color: var(--tl-yellow) !important; color: var(--tl-yellow) !important;
+}
+
+/* ---------- Encadrés ---------- */
+.tl-theme :is(.alert-info, .alert-warning, .alert-success, .alert-danger, .alert-light) {
+    background: var(--tl-yellow-soft) !important; color: var(--tl-black) !important;
+    border: 0 !important; border-left: 4px solid var(--tl-yellow) !important;
+}
+.tl-theme .alert-dark { background: var(--tl-black) !important; color: #fff !important; border: 0 !important; }
+
+/* ---------- Cartes d'outils ---------- */
+.tl-theme .hover-lift { transition: transform .15s, box-shadow .15s; }
+.tl-theme .hover-lift:hover { box-shadow: 0 0 0 3px var(--tl-yellow), 0 .5rem 1rem rgba(0, 0, 0, .12) !important; }
+.tl-theme a .card-title { color: var(--tl-black) !important; }
+
+/* ---------- Catégories en haut de /outils : alternance noir / jaune ---------- */
+.tl-cats { background: #fff; border-bottom: 1px solid #e5e7eb; }
+.tl-cat {
+    display: inline-block; font-weight: 600; font-size: .95rem;
+    padding: .55rem 1.1rem; border-radius: 999px; text-decoration: none;
+    border: 2px solid var(--tl-black); transition: background .15s, color .15s;
+}
+.tl-cat--dark { background: var(--tl-black); color: var(--tl-yellow); }
+.tl-cat--yellow { background: var(--tl-yellow); color: var(--tl-black); }
+.tl-cat--dark:is(:hover, :focus-visible) { background: var(--tl-yellow); color: var(--tl-black); }
+.tl-cat--yellow:is(:hover, :focus-visible) { background: var(--tl-black); color: var(--tl-yellow); }

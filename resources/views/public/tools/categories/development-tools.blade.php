@@ -4,6 +4,7 @@
 @section('meta_description', 'Aperçu des futurs outils sportifs en developpement : biomecanique, recuperation, nutrition specialisee, psychologie sportive. Roadmap basee sur les besoins utilisateurs et recherches scientifiques.')
 
 @section('content')
+<div class="tl-theme">
 <!-- Section titre -->
 <section class="py-5 text-white text-center nataswim-titre3">
     <div class="container">
@@ -12,7 +13,7 @@
             <ol class="breadcrumb">
                 <li class="breadcrumb-item">
                     <a href="{{ route('tools.index') }}" class="text-dark text-decoration-none">
-                        <i class="fas fa-home me-1"></i>Outils
+                        Outils
                     </a>
                 </li>
                 <li class="breadcrumb-item active text-dark" aria-current="page">
@@ -24,7 +25,6 @@
         <div class="row align-items-center">
             <div class="col-lg-8">
                 <h1 class="display-5 fw-bold mb-3">
-                    <i class="fas fa-wrench me-3"></i>
                     Outils en Developpement
                 </h1>
                 <p class="lead mb-4">
@@ -33,16 +33,11 @@
                 </p>
                 <div class="alert alert-info border-0 bg-white bg-opacity-75">
                     <small>
-                        <i class="fas fa-lightbulb me-2"></i>
                         <strong>40+ outils prevus</strong> - Developpement selon priorites et retours utilisateurs
                     </small>
                 </div>
             </div>
             <div class="col-lg-4 text-center">
-                <div class="bg-white bg-opacity-25 rounded-circle p-4 d-inline-flex align-items-center justify-content-center" 
-                     style="width: 150px; height: 150px;">
-                    <i class="fas fa-wrench text-dark" style="font-size: 4rem;"></i>
-                </div>
             </div>
         </div>
     </div>
@@ -53,9 +48,6 @@
     <div class="container">
         <div class="alert alert-light border-0 mb-0">
             <div class="row align-items-center">
-                <div class="col-md-1 text-center">
-                    <i class="fas fa-clock fa-2x text-info"></i>
-                </div>
                 <div class="col-md-11">
                     <h6 class="fw-bold mb-2 text-info">Projets en Cours de Developpement</h6>
                     <p class="mb-0 small text-dark">
@@ -94,7 +86,7 @@
                             <div class="card border-danger bg-light h-100">
                                 <div class="card-body">
                                     <h6 class="card-title text-danger">
-                                        <i class="fas fa-biking me-2"></i>Calculateur Puissance Cyclisme
+                                        Calculateur Puissance Cyclisme
                                     </h6>
                                     <p class="card-text small">
                                         FTP, zones de puissance, analyse performance cyclisme. 
@@ -113,7 +105,7 @@
                             <div class="card border-primary bg-light h-100">
                                 <div class="card-body">
                                     <h6 class="card-title text-primary">
-                                        <i class="fas fa-bolt me-2"></i>Generateur HIIT Personnalise
+                                        Generateur HIIT Personnalise
                                     </h6>
                                     <p class="card-text small">
                                         Protocoles HIIT scientifiques adaptes selon objectifs, niveau et discipline. 
@@ -132,7 +124,7 @@
                             <div class="card border-success bg-light h-100">
                                 <div class="card-body">
                                     <h6 class="card-title text-success">
-                                        <i class="fas fa-first-aid me-2"></i>evaluateur Risque Blessure
+                                        evaluateur Risque Blessure
                                     </h6>
                                     <p class="card-text small">
                                         Screening preventif multi-factoriel pour identifier les risques de blessure. 
@@ -171,7 +163,7 @@
                             <div class="card border-danger bg-light h-100">
                                 <div class="card-body">
                                     <h6 class="card-title text-danger">
-                                        <i class="fas fa-heartbeat me-2"></i>Tracker Variabilite Cardiaque (HRV)
+                                        Tracker Variabilite Cardiaque (HRV)
                                     </h6>
                                     <p class="card-text small">
                                         evaluation quotidienne etat de forme via analyse HRV. 
@@ -187,7 +179,7 @@
                             <div class="card border-danger bg-light h-100">
                                 <div class="card-body">
                                     <h6 class="card-title text-danger">
-                                        <i class="fas fa-weight me-2"></i>Calculateur Charge d'Entraînement
+                                        Calculateur Charge d'Entraînement
                                     </h6>
                                     <p class="card-text small">
                                         TSS, TRIMP, gestion fatigue et planification charge optimale. 
@@ -203,7 +195,7 @@
                             <div class="card border-success bg-light h-100">
                                 <div class="card-body">
                                     <h6 class="card-title text-success">
-                                        <i class="fas fa-route me-2"></i>Strategie Nutritionnelle Course
+                                        Strategie Nutritionnelle Course
                                     </h6>
                                     <p class="card-text small">
                                         Plan detaille nutrition/hydratation selon distance course. 
@@ -219,7 +211,7 @@
                             <div class="card border-success bg-light h-100">
                                 <div class="card-body">
                                     <h6 class="card-title text-success">
-                                        <i class="fas fa-moon me-2"></i>Calculateur Qualite Sommeil Athlete
+                                        Calculateur Qualite Sommeil Athlete
                                     </h6>
                                     <p class="card-text small">
                                         Analyse phases sommeil et recommandations recuperation. 
@@ -235,7 +227,7 @@
                             <div class="card border-warning bg-light h-100">
                                 <div class="card-body">
                                     <h6 class="card-title text-warning">
-                                        <i class="fas fa-clock me-2"></i>Calculateur Timing Nutritionnel
+                                        Calculateur Timing Nutritionnel
                                     </h6>
                                     <p class="card-text small">
                                         Fenêtres metaboliques pre/pendant/post effort. 
@@ -251,7 +243,7 @@
                             <div class="card border-warning bg-light h-100">
                                 <div class="card-body">
                                     <h6 class="card-title text-warning">
-                                        <i class="fas fa-running me-2"></i>Calculateur Vitesse Critique Course
+                                        Calculateur Vitesse Critique Course
                                     </h6>
                                     <p class="card-text small">
                                         Seuils physiologiques course A pied. 
@@ -285,7 +277,7 @@
                         <!-- Biomecanique -->
                         <div class="col-md-6">
                             <h6 class="text-secondary border-bottom pb-2">
-                                <i class="fas fa-running me-2"></i>Analyse Biomecanique
+                                Analyse Biomecanique
                             </h6>
                             <div class="row g-2">
                                 <div class="col-12">
@@ -312,7 +304,7 @@
                         <!-- Psychologie Sportive -->
                         <div class="col-md-6">
                             <h6 class="text-info border-bottom pb-2">
-                                <i class="fas fa-brain me-2"></i>Psychologie Sportive
+                                Psychologie Sportive
                             </h6>
                             <div class="row g-2">
                                 <div class="col-12">
@@ -339,7 +331,7 @@
                         <!-- Facteurs Environnementaux -->
                         <div class="col-md-6">
                             <h6 class="text-warning border-bottom pb-2">
-                                <i class="fas fa-cloud me-2"></i>Facteurs Environnementaux
+                                Facteurs Environnementaux
                             </h6>
                             <div class="row g-2">
                                 <div class="col-12">
@@ -366,7 +358,7 @@
                         <!-- Benchmarking -->
                         <div class="col-md-6">
                             <h6 class="text-primary border-bottom pb-2">
-                                <i class="fas fa-chart-bar me-2"></i>Comparaison & Benchmarking
+                                Comparaison & Benchmarking
                             </h6>
                             <div class="row g-2">
                                 <div class="col-12">
@@ -399,7 +391,6 @@
         <div class="card mb-5">
             <div class="card-header bg-success text-white">
                 <h3 class="mb-2">
-                    <i class="fas fa-users me-2"></i>
                     Contribuez au Developpement
                 </h3>
             </div>
@@ -459,7 +450,7 @@
                         
                         <div class="text-center mt-3">
                             <a href="{{ route('contact') }}" class="btn btn-success">
-                                <i class="fas fa-envelope me-2"></i>Nous Contacter
+                                Nous Contacter
                             </a>
                         </div>
                     </div>
@@ -471,13 +462,12 @@
         <div class="row g-3 mt-5">
             <div class="col-md-6">
                 <a href="{{ route('tools.category.practical') }}" class="btn btn-outline-warning btn-lg w-100">
-                    <i class="fas fa-arrow-left me-2"></i>Outils Pratiques
+                    Outils Pratiques
                 </a>
             </div>
             <div class="col-md-6">
                 <a href="{{ route('tools.index') }}" class="btn btn-warning btn-lg w-100">
-                    Retour Index General <i class="fas fa-home ms-2"></i>
-                </a>
+                    Retour Index General </a>
             </div>
         </div>
     </div>
@@ -491,7 +481,6 @@
         <div class="card mb-4">
             <div class="card-header bg-primary text-white">
                 <h3 class="mb-2">
-                    <i class="fas fa-flask me-2"></i>
                     Methodologie de Developpement Evidence-Based
                 </h3>
             </div>
@@ -540,7 +529,6 @@
         <div class="card">
             <div class="card-header bg-secondary text-white">
                 <h3 class="mb-2">
-                    <i class="fas fa-balance-scale me-2"></i>
                     Transparence et Limitations
                 </h3>
             </div>
@@ -591,7 +579,7 @@
 <!-- Section Credit et Contact -->
      <div class="card mb-4">
             <a href="{{ route('tools.index') }}" class="btn btn-success btn-lg">
-                <i class="fas fa-arrow-left me-2"></i>Essayer d'autres outils
+                Essayer d'autres outils
             </a>
         </div>
 <section class="py-5 bg-primary text-white">
@@ -610,8 +598,7 @@
                                rel="noopener noreferrer" 
                                class="text-warning fw-bold text-decoration-none">
                                 Med H El Haouat
-                                <i class="fas fa-external-link-alt ms-1 small"></i>
-                            </a>
+                                </a>
                         </p>
                         <p class="small text-light opacity-75">
                             Expert en sciences du sport, physiologie de l'exercice et developpement 
@@ -626,13 +613,13 @@
                         </p>
                         <div class="d-flex flex-wrap gap-2">
                             <a href="{{ route('contact') }}" class="btn btn-outline-light btn-sm">
-                                <i class="fas fa-envelope me-2"></i>Nous Contacter
+                                Nous Contacter
                             </a>
                             <a href="https://www.facebook.com/Sports.Ressources/" 
                                target="_blank" 
                                rel="noopener noreferrer" 
                                class="btn btn-outline-info btn-sm">
-                                <i class="fab fa-linkedin me-2"></i>LinkedIn
+                                LinkedIn
                             </a>
                         </div>
                     </div>
@@ -665,11 +652,10 @@
     <div class="container-lg">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="fw-bold mb-0">
-                <i class="fas fa-water text-primary me-2"></i>Dernieres Publications
+                Dernieres Publications
             </h2>
             <a href="{{ route('public.index') }}" class="btn btn-outline-primary">
-                Tous les articles <i class="fas fa-angle-right ms-1"></i>
-            </a>
+                Tous les articles </a>
         </div>
         
         
@@ -685,9 +671,6 @@
                                          class="card-img-top"
                                          style="height: 100%; width: 100%; object-fit: cover;">
                                 @else
-                                    <div class="bg-light d-flex align-items-center justify-content-center" style="height: 100%;">
-                                        <i class="fas fa-swimmer text-muted" style="font-size: 2.5rem;"></i>
-                                    </div>
                                 @endif
                             </div>
                             <div class="card-body">
@@ -705,7 +688,6 @@
                             </div>
                             <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
                                 <small class="text-muted d-flex align-items-center">
-                                    <i class="fas fa-calendar me-1"></i>
                                     {{ $post->published_at->format('d/m/Y') }}
                                 </small>
                                 <a href="{{ route('public.show', $post) }}" class="btn btn-sm btn-outline-primary">
@@ -718,7 +700,7 @@
             </div>
         @else
             <div class="alert alert-info" role="alert">
-                <i class="fas fa-water me-2"></i>Aucun article n'est disponible actuellement.
+                Aucun article n'est disponible actuellement.
             </div>
         @endif
     </div>
@@ -727,7 +709,14 @@
 
 
 
+</div>
 @endsection
+
+@push('styles')
+{{-- Couleurs noir et jaune des pages Outils --}}
+<link rel="stylesheet" href="{{ asset('css/outils.css') . '?v=' . filemtime(public_path('css/outils.css')) }}">
+@endpush
+
 
 @push('styles')
 <style>

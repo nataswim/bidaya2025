@@ -4,38 +4,24 @@
 @section('meta_description', 'Suite complete d\'outils et calculateurs pour optimiser votre sante, performance et entraînement sportif. Organises par categories specialisees, bases sur les recherches scientifiques 2024.')
 
 @section('content')
+<div class="tl-theme">
 
 
 
-{{-- Section titre compacte (sans vidéo) + catégories en couleurs --}}
+{{-- Section titre compacte (sans vidéo) + catégories en noir et jaune --}}
 <section class="text-white nataswim-titre3 py-4">
     <div class="container-lg">
-        <h1 class="h2 fw-bold mb-1" style="color: #fff;"><i class="fas fa-calculator me-2" aria-hidden="true"></i>Outils & Calculateurs</h1>
-        <p class="mb-0" style="color: #fff; opacity: .9;">Collection d'outils pour le sport et la santé basés sur les dernières recherches.</p>
+        <h1 class="h2 fw-bold mb-1">Outils & Calculateurs</h1>
+        <p class="mb-0" style="opacity: .9;">Collection d'outils pour le sport et la santé basés sur les dernières recherches.</p>
     </div>
 </section>
 
-@php
-    // Icône et couleurs [fond clair, texte] de chaque catégorie, dans l'ordre de PublicMenu::TOOL_CATEGORIES
-    $toolCategoryStyles = [
-        ['fa-heartbeat',     '#fde8e8', '#a61b1b'],
-        ['fa-apple-alt',     '#e7f6e7', '#1e6b2a'],
-        ['fa-heart',         '#fdebf3', '#9c2259'],
-        ['fa-swimmer',       '#e0f7fa', '#006170'],
-        ['fa-running',       '#fff3e0', '#9a4a00'],
-        ['fa-dumbbell',      '#ede7f6', '#4a2a8a'],
-        ['fa-toolbox',       '#fff8d6', '#7a5c00'],
-        ['fa-flask',         '#eceff1', '#37474f'],
-    ];
-@endphp
 <nav class="tl-cats py-3" aria-label="Catégories d'outils">
     <div class="container-lg">
         <div class="d-flex flex-wrap gap-2">
-            @foreach (\App\Support\PublicMenu::TOOL_CATEGORIES as $i => [$label, $routeName])
-                @php [$icon, $bg, $fg] = $toolCategoryStyles[$i] ?? ['fa-folder', '#eef2f5', '#334155']; @endphp
-                <a href="{{ route($routeName) }}" class="tl-cat" style="--c-bg: {{ $bg }}; --c-fg: {{ $fg }};">
-                    <i class="fas {{ $icon }}" aria-hidden="true"></i>{{ $label }}
-                </a>
+            {{-- Pastilles alternées noir / jaune --}}
+            @foreach (\App\Support\PublicMenu::TOOL_CATEGORIES as [$label, $routeName])
+                <a href="{{ route($routeName) }}" class="tl-cat {{ $loop->odd ? 'tl-cat--dark' : 'tl-cat--yellow' }}">{{ $label }}</a>
             @endforeach
         </div>
     </div>
@@ -47,7 +33,6 @@
         <!-- Santé Hydratation & Nutrition -->
         <div class="mb-5">
             <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-danger">
-                <i class="fas fa-water text-danger me-3" style="font-size: 2rem;"></i>
                 <h3 class="mb-0 text-danger">Santé Hydratation & Nutrition</h3>
             </div>
             <div class="row g-4">
@@ -57,9 +42,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-primary bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-weight text-primary" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Mon IMC</h5>
                                         <span class="badge bg-success small">Essentiel</span>
@@ -79,9 +61,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-warning bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-percentage text-warning" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Masse grasse</h5>
                                         <span class="badge bg-primary small">Avancé</span>
@@ -101,9 +80,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-danger bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-fire text-danger" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Conso Calories</h5>
                                         <span class="badge bg-primary small">Avancé</span>
@@ -123,9 +99,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-success bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-chart-line text-success" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Ma TDEE</h5>
                                         <span class="badge bg-warning small">Pro</span>
@@ -145,9 +118,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-info bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-calculator text-info" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Kcal/Macros</h5>
                                         <span class="badge bg-warning small">Pro</span>
@@ -167,9 +137,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-primary bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-tint text-primary" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Hydratation</h5>
                                         <span class="badge bg-success small">Essentiel</span>
@@ -188,7 +155,6 @@
         <!-- Natation Sportive -->
         <div class="mb-5">
             <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-info">
-                <i class="fas fa-swimmer text-info me-3" style="font-size: 2rem;"></i>
                 <h3 class="mb-0 text-info">Natation Sportive</h3>
             </div>
             <div class="row g-4">
@@ -198,9 +164,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-warning bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-stopwatch text-warning" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Chrono Sport</h5>
                                         <span class="badge bg-success small">Essentiel</span>
@@ -220,9 +183,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-success bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-tachometer-alt text-success" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Vitesse Nage</h5>
                                         <span class="badge bg-warning small">Pro</span>
@@ -242,9 +202,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-primary bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-swimmer text-primary" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Prédicteur performance</h5>
                                         <span class="badge bg-warning small">Pro</span>
@@ -264,9 +221,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-info bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-calendar-alt text-info" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Planification natation</h5>
                                         <span class="badge bg-primary small">Avancé</span>
@@ -286,9 +240,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-warning bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-chart-area text-warning" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Efficacité Technique</h5>
                                         <span class="badge bg-success small">Essentiel</span>
@@ -308,9 +259,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-danger bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-bell text-danger" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Départs avec bip</h5>
                                         <span class="badge bg-success small">Nouveau</span>
@@ -329,7 +277,6 @@
         <!-- Performance -->
         <div class="mb-5">
             <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-success">
-                <i class="fas fa-heart text-success me-3" style="font-size: 2rem;"></i>
                 <h3 class="mb-0 text-success">Performance</h3>
             </div>
             <div class="row g-4">
@@ -339,9 +286,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-danger bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-heart text-danger" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Zones Cardio</h5>
                                         <span class="badge bg-warning small">Pro</span>
@@ -361,9 +305,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-info bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-lungs text-info" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Cohérence Cardiaque</h5>
                                         <span class="badge bg-info small">Bien-être</span>
@@ -383,9 +324,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-success bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-route text-success" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Planification Course</h5>
                                         <span class="badge bg-primary small">Avancé</span>
@@ -405,9 +343,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-warning bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-dumbbell text-warning" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Charge Maximale</h5>
                                         <span class="badge bg-primary small">Avancé</span>
@@ -427,9 +362,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-primary bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-chart-pie text-primary" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Ma Forme</h5>
                                         <span class="badge bg-success small">Essentiel</span>
@@ -448,7 +380,6 @@
         <!-- Outils Pratiques -->
         <div class="mb-5">
             <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-warning">
-                <i class="fas fa-tools text-warning me-3" style="font-size: 2rem;"></i>
                 <h3 class="mb-0 text-warning">Outils pratiques</h3>
             </div>
             <div class="row g-4">
@@ -458,9 +389,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-danger bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-stopwatch-20 text-danger" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Chrono Multi Pro</h5>
                                         <span class="badge bg-warning small">Pro</span>
@@ -480,9 +408,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-info bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-map-marked-alt text-info" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Où Suis-Je Carte</h5>
                                         <span class="badge bg-secondary small">Pratique</span>
@@ -502,9 +427,6 @@
                         <div class="card h-100 shadow-sm border-0 hover-lift">
                             <div class="card-body">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="bg-success bg-opacity-10 rounded-3 p-2 me-3">
-                                        <i class="fas fa-biking text-success" style="font-size: 1.3rem;"></i>
-                                    </div>
                                     <div class="flex-grow-1">
                                         <h5 class="card-title text-dark mb-1">Planification Triathlon</h5>
                                         <span class="badge bg-warning small">Pro</span>
@@ -541,7 +463,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
                         <div class="card-header bg-primary text-white">
                             <div class="d-flex align-items-center">
-                                <i class="fas fa-heartbeat me-3" style="font-size: 2rem;"></i>
                                 <div>
                                     <h4 class="mb-1">Sante & Composition Corporelle</h4>
                                     <p class="mb-0 opacity-75">4 outils disponibles</p>
@@ -572,7 +493,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
                         <div class="card-header bg-primary text-white">
                             <div class="d-flex align-items-center">
-                                <i class="fas fa-apple-alt me-3" style="font-size: 2rem;"></i>
                                 <div>
                                     <h4 class="mb-1">Nutrition & energie</h4>
                                     <p class="mb-0 opacity-75">3 outils disponibles</p>
@@ -603,7 +523,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
                         <div class="card-header bg-primary text-white">
                             <div class="d-flex align-items-center">
-                                <i class="fas fa-heart me-3" style="font-size: 2rem;"></i>
                                 <div>
                                     <h4 class="mb-1">Performance Cardiaque</h4>
                                     <p class="mb-0 opacity-75">2 outils disponibles</p>
@@ -633,7 +552,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
                         <div class="card-header bg-primary text-white">
                             <div class="d-flex align-items-center">
-                                <i class="fas fa-swimmer me-3" style="font-size: 2rem;"></i>
                                 <div>
                                     <h4 class="mb-1">Sports Aquatiques & Natation</h4>
                                     <p class="mb-0 opacity-75">6 outils disponibles</p>
@@ -664,7 +582,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
                         <div class="card-header bg-primary text-white">
                             <div class="d-flex align-items-center">
-                                <i class="fas fa-running me-3" style="font-size: 2rem;"></i>
                                 <div>
                                     <h4 class="mb-1">Course A Pied & Endurance</h4>
                                     <p class="mb-0 opacity-75">1 outil disponible</p>
@@ -693,7 +610,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
                         <div class="card-header bg-primary text-white">
                             <div class="d-flex align-items-center">
-                                <i class="fas fa-dumbbell me-3" style="font-size: 2rem;"></i>
                                 <div>
                                     <h4 class="mb-1">Force & Musculation</h4>
                                     <p class="mb-0 opacity-75">1 outil disponible</p>
@@ -722,7 +638,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
                         <div class="card-header bg-primary text-white">
                             <div class="d-flex align-items-center">
-                                <i class="fas fa-tools me-3" style="font-size: 2rem;"></i>
                                 <div>
                                     <h4 class="mb-1">Outils Pratiques</h4>
                                     <p class="mb-0 opacity-75">2 outils disponibles</p>
@@ -752,7 +667,6 @@
                     <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
                         <div class="card-header bg-primary text-white">
                             <div class="d-flex align-items-center">
-                                <i class="fas fa-wrench me-3" style="font-size: 2rem;"></i>
                                 <div>
                                     <h4 class="mb-1">Outils en Developpement</h4>
                                     <p class="mb-0 opacity-75">40+ outils prevus</p>
@@ -793,7 +707,6 @@
             <div class="col-lg-8">
                 <div class="alert alert-info border-0 bg-white mt-4 d-inline-block">
                     <small>
-                        <i class="fas fa-shield-alt me-2"></i>
                         <strong>Avis medical :</strong> Ces outils ne remplacent pas l'avis d'un professionnel de sante. 
                         Consultez un medecin avant tout programme sportif intense.
                     </small>
@@ -823,8 +736,7 @@
                                rel="noopener noreferrer" 
                                class="text-warning fw-bold text-decoration-none">
                                 M H El Haouat
-                                <i class="fas fa-external-link-alt ms-1 small"></i>
-                            </a>
+                                </a>
                         </p>
                         <p class="small text-light opacity-75">
                             Sciences du sport, physiologie de l'exercice et developpement 
@@ -839,13 +751,13 @@
                         </p>
                         <div class="d-flex flex-wrap gap-2">
                             <a href="{{ route('contact') }}" class="btn btn-outline-light btn-sm">
-                                <i class="fas fa-envelope me-2"></i>Nous Contacter
+                                Nous Contacter
                             </a>
                             <a href="https://www.facebook.com/Elhaouat.Hassan" 
                                target="_blank" 
                                rel="noopener noreferrer" 
                                class="btn btn-outline-info btn-sm">
-                                <i class="fab fa-linkedin me-2"></i>LinkedIn
+                                LinkedIn
                             </a>
                         </div>
                     </div>
@@ -870,21 +782,15 @@
 </section>
 
 
+</div>
 @endsection
 
 @push('styles')
-<style>
-    /* Catégories d'outils : une couleur claire par catégorie */
-    .tl-cats { background: #fff; border-bottom: 1px solid #e5e7eb; }
-    .tl-cat {
-        display: inline-flex; align-items: center; gap: .5rem;
-        background: var(--c-bg); color: var(--c-fg); font-weight: 600; font-size: .95rem;
-        padding: .55rem 1rem; border-radius: 999px; text-decoration: none;
-        border: 1px solid transparent; transition: transform .15s, border-color .15s;
-    }
-    .tl-cat:hover, .tl-cat:focus { color: var(--c-fg); border-color: var(--c-fg); transform: translateY(-1px); }
-</style>
+{{-- Couleurs noir et jaune des pages Outils --}}
+<link rel="stylesheet" href="{{ asset('css/outils.css') . '?v=' . filemtime(public_path('css/outils.css')) }}">
 @endpush
+
+
 
 @push('styles')
 <style>
