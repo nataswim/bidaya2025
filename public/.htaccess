@@ -5,6 +5,22 @@
 
     RewriteEngine On
 
+    # Blocage par pays : Chine (CN) et Singapour (SG) -> erreur 403
+    # Le pays est fourni par le serveur (variable GEOIP_COUNTRY_CODE).
+    # Le webhook Stripe reste toujours accessible.
+    <IfModule mod_geoip.c>
+        GeoIPEnable On
+    </IfModule>
+    RewriteCond %{THE_REQUEST} !\s/stripe/webhook[\s?]
+    RewriteCond %{ENV:GEOIP_COUNTRY_CODE} ^(CN|SG)$
+    RewriteRule ^ - [F,L]
+
+    # Vérification du blocage par pays : https://nataswim.fr/?geotest=1
+    # renvoie 403 si le serveur connaît le pays du visiteur (sinon page normale)
+    RewriteCond %{QUERY_STRING} (^|&)geotest=1(&|$)
+    RewriteCond %{ENV:GEOIP_COUNTRY_CODE} ^[A-Z]{2}$
+    RewriteRule ^ - [F,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
