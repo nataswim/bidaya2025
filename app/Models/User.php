@@ -75,6 +75,12 @@ class User extends Authenticatable
     return $this->hasMany(Payment::class);
 }
 
+    /** « Prénom Nom » (ou le nom saisi à l'inscription si prénom et nom sont vides) */
+    public function getFullNameAttribute(): string
+    {
+        return trim(($this->first_name ?? '') . ' ' . ($this->last_name ?? '')) ?: (string) $this->name;
+    }
+
     /** « Ville, Pays » pour l'affichage (ou null) */
     public function getLocationAttribute(): ?string
     {

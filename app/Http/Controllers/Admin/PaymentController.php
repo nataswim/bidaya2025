@@ -39,6 +39,11 @@ class PaymentController extends Controller
     {
         $this->checkAdminAccess();
         
+        // Compte supprimé entre-temps : rien à activer
+        if (!$payment->user) {
+            return redirect()->back()->with('error', 'Le compte lié à ce paiement a été supprimé.');
+        }
+
         $userRole = Role::where('name', 'user')->first();
         
         if ($userRole) {

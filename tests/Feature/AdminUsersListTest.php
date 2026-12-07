@@ -70,10 +70,10 @@ class AdminUsersListTest extends TestCase
             ->assertRedirect(route('admin.users.index'))
             ->assertSessionHas('success', fn ($msg) => str_starts_with($msg, '2 utilisateur(s)'));
 
-        $this->assertSame('deleted', $a->fresh()->status);
-        $this->assertSame('deleted', $b->fresh()->status);
-        $this->assertNotSame('deleted', $admin->fresh()->status);
-        $this->assertNotSame('deleted', $garde->fresh()->status);
+        $this->assertNull(User::withTrashed()->find($a->id));
+        $this->assertNull(User::withTrashed()->find($b->id));
+        $this->assertNotNull($admin->fresh());
+        $this->assertNotNull($garde->fresh());
     }
 
     public function test_un_non_admin_ne_peut_pas_supprimer_en_masse(): void
@@ -85,7 +85,7 @@ class AdminUsersListTest extends TestCase
             ->post(route('admin.users.bulk-destroy'), ['user_ids' => [$cible->id]])
             ->assertForbidden();
 
-        $this->assertNotSame('deleted', $cible->fresh()->status);
+        $this->assertNotNull($cible->fresh());
     }
 
     public function test_le_filtre_par_role_fonctionne(): void

@@ -164,7 +164,7 @@ class UserController extends Controller
     }
 
     /**
-     * Suppression de plusieurs comptes en une fois (même règle que destroy : anonymisation)
+     * Suppression de plusieurs comptes en une fois (même règle que destroy : effacement, paiements et médias conservés)
      */
     public function bulkDestroy(Request $request, AccountDeletionService $deletionService)
     {
@@ -201,12 +201,11 @@ class UserController extends Controller
                 ->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
         }
 
-        // Anonymisation plutôt que suppression : une suppression réelle effacerait en cascade
-        // les paiements (comptabilité), les médias et les ebooks envoyés par cet utilisateur
+        // Compte effacé ; paiements, médias et ebooks conservés sans lien avec le compte
         $deletionService->delete($user);
 
         return redirect()->route('admin.users.index')
-            ->with('success', 'Utilisateur supprime avec succes (données personnelles effacées, paiements et médias conservés).');
+            ->with('success', 'Utilisateur supprimé (compte et données personnelles effacés, paiements et médias conservés).');
     }
 
     /**

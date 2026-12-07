@@ -43,14 +43,9 @@ class AccountDeletionTest extends TestCase
         $this->assertSame(0, DB::table('notebooks')->where('user_id', $user->id)->count());
         $this->assertSame(0, DB::table('events')->where('user_id', $user->id)->count());
 
-        // Paiement conservé, compte anonymisé
-        $this->assertSame(1, Payment::where('user_id', $user->id)->count());
-
-        $user->refresh();
-        $this->assertSame('Compte supprimé', $user->name);
-        $this->assertNotSame($ancienEmail, $user->email);
-        $this->assertNull($user->phone);
-        $this->assertSame('deleted', $user->status);
+        // Compte réellement effacé, paiement conservé sans lien avec le compte
+        $this->assertNull(User::withTrashed()->find($user->id));
+        $this->assertNull(Payment::where('stripe_payment_intent_id', 'pi_test_rgpd')->firstOrFail()->user_id);
 
         // Connexion impossible avec les anciens identifiants
         $this->post('/login', ['email' => $ancienEmail, 'password' => 'password']);

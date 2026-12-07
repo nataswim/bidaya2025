@@ -80,7 +80,8 @@ class AdminMenu
             ]],
 
             ['heading' => 'Membres et ventes', 'items' => [
-                ['label' => 'Utilisateurs', 'icon' => 'fa-users', 'route' => 'admin.users.index', 'active' => ['admin.users.*']],
+                ['label' => 'Utilisateurs', 'icon' => 'fa-users', 'route' => 'admin.users.index', 'active' => ['admin.users.index', 'admin.users.show', 'admin.users.create', 'admin.users.edit']],
+                ['label' => 'Statistiques membres', 'icon' => 'fa-chart-pie', 'route' => 'admin.users.statistics', 'active' => ['admin.users.statistics']],
                 ['label' => 'Paiements', 'icon' => 'fa-credit-card', 'route' => 'admin.payments.index', 'active' => ['admin.payments.*']],
                 ['label' => 'Premiums qui expirent', 'icon' => 'fa-hourglass-half', 'route' => 'admin.premiums.expiring', 'active' => ['admin.premiums.*']],
                 ['label' => 'Notifications', 'icon' => 'fa-bell', 'route' => 'admin.app-notifications.index', 'active' => ['admin.app-notifications.*']],

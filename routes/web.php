@@ -379,6 +379,8 @@ Route::prefix('admin')->middleware(['auth'])->name('admin.')->group(function () 
     Route::resource('posts', PostController::class);
     Route::resource('roles', RoleController::class);
     Route::resource('tags', TagController::class);
+    // Statistiques des utilisateurs (avant la ressource pour ne pas être pris pour users/{user})
+    Route::get('users/statistiques', [\App\Http\Controllers\Admin\UserStatisticsController::class, 'index'])->name('users.statistics');
     Route::resource('users', UserController::class);
     // Route pour la mise à jour rapide du rôle via AJAX
 Route::patch('users/{user}/update-role', [UserController::class, 'updateRole'])->name('users.update-role');

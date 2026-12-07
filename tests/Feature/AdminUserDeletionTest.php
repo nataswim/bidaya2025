@@ -10,7 +10,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * Suppression d'un utilisateur par l'admin (lot 20) : anonymisation sans perte des données liées.
+ * Suppression d'un utilisateur par l'admin (lot 38) : le compte est réellement effacé,
+ * paiements et médias sont conservés, détachés du compte.
  */
 class AdminUserDeletionTest extends TestCase
 {
@@ -23,22 +24,20 @@ class AdminUserDeletionTest extends TestCase
         return User::factory()->create(['role_id' => $role->id]);
     }
 
-    public function test_supprimer_un_membre_conserve_ses_paiements(): void
+    public function test_supprimer_un_membre_efface_le_compte_et_conserve_ses_paiements(): void
     {
         $admin = $this->userWithRole('admin');
         $membre = $this->userWithRole('user');
-        Payment::create(['user_id' => $membre->id, 'plan_type' => '6_months', 'amount_paid' => 6600, 'stripe_payment_intent_id' => 'pi_test_admin', 'status' => 'completed']);
+        $paiement = Payment::create(['user_id' => $membre->id, 'plan_type' => '6_months', 'amount_paid' => 6600, 'stripe_payment_intent_id' => 'pi_test_admin', 'status' => 'completed']);
 
         $this->actingAs($admin)
             ->delete(route('admin.users.destroy', $membre))
             ->assertRedirect(route('admin.users.index'))
             ->assertSessionHas('success');
 
-        $membre->refresh();
-        $this->assertSame('Compte supprimé', $membre->name);
-        $this->assertSame('deleted', $membre->status);
-        $this->assertNull($membre->role_id);
-        $this->assertSame(1, Payment::where('user_id', $membre->id)->count());
+        $this->assertNull(User::withTrashed()->find($membre->id));
+        $this->assertNotNull($paiement->fresh());
+        $this->assertNull($paiement->fresh()->user_id);
     }
 
     public function test_supprimer_un_editeur_conserve_ses_medias(): void
@@ -57,7 +56,8 @@ class AdminUserDeletionTest extends TestCase
         $this->actingAs($admin)->delete(route('admin.users.destroy', $editeur));
 
         $this->assertNotNull(Media::find($media->id));
-        $this->assertNull($editeur->fresh()->role_id);
+        $this->assertNull(Media::find($media->id)->uploaded_by);
+        $this->assertNull(User::withTrashed()->find($editeur->id));
     }
 
     public function test_un_admin_ne_peut_pas_supprimer_son_propre_compte(): void
@@ -68,7 +68,7 @@ class AdminUserDeletionTest extends TestCase
             ->delete(route('admin.users.destroy', $admin))
             ->assertSessionHas('error');
 
-        $this->assertNotSame('deleted', $admin->fresh()->status);
+        $this->assertNotNull($admin->fresh());
     }
 
     public function test_un_non_admin_ne_peut_pas_supprimer_un_utilisateur(): void
@@ -79,18 +79,18 @@ class AdminUserDeletionTest extends TestCase
             ->delete(route('admin.users.destroy', $cible))
             ->assertForbidden();
 
-        $this->assertNotSame('deleted', $cible->fresh()->status);
+        $this->assertNotNull($cible->fresh());
     }
 
-    public function test_un_compte_supprime_reste_affichable_dans_l_admin(): void
+    public function test_un_paiement_sans_compte_s_affiche_dans_l_admin(): void
     {
         $admin = $this->userWithRole('admin');
         $membre = $this->userWithRole('user');
+        Payment::create(['user_id' => $membre->id, 'plan_type' => '3_months', 'amount_paid' => 4500, 'stripe_payment_intent_id' => 'pi_test_orphelin', 'status' => 'completed']);
 
         $this->actingAs($admin)->delete(route('admin.users.destroy', $membre));
 
-        // Le compte anonymisé n'a plus de rôle : les pages de l'admin doivent s'afficher quand même
         $this->actingAs($admin)->get(route('admin.users.index'))->assertOk();
-        $this->actingAs($admin)->get(route('admin.users.show', $membre))->assertOk();
+        $this->actingAs($admin)->get(route('admin.payments.index'))->assertOk()->assertSee('Compte supprimé');
     }
 }

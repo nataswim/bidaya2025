@@ -46,6 +46,9 @@
             <div class="d-flex align-items-center justify-content-between">
                 <h5 class="mb-0">Liste des utilisateurs</h5>
                 <div class="d-flex gap-2">
+                    <a href="{{ route('admin.users.statistics') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-chart-pie me-2"></i>Statistiques
+                    </a>
                     {{-- Envoyer une notification aux membres cochés --}}
                     <button type="submit" form="bulk-delete-form" formaction="{{ route('admin.app-notifications.index') }}" formmethod="get" formnovalidate
                             class="btn btn-outline-primary bulk-action" disabled onclick="this.form.dataset.skipConfirm = '1'">
@@ -110,6 +113,7 @@
                             <input type="checkbox" class="form-check-input" id="select-all-users" aria-label="Tout sélectionner">
                         </th>
                         <th class="border-0 px-4 py-3">Utilisateur</th>
+                        <th class="border-0 py-3">Pays</th>
                         <th class="border-0 py-3">Rôle</th>
                         <th class="border-0 py-3">Statut</th>
                         <th class="border-0 py-3">Dernière connexion</th>
@@ -140,18 +144,33 @@
                                         @endif
                                     </div>
                                     <div>
-                                        <h6 class="mb-1">{{ $user->name }}</h6>
+                                        {{-- Prénom Nom + recherche Google (comme digisos) --}}
+                                        <h6 class="mb-1 d-flex align-items-center gap-2 flex-wrap">
+                                            {{ $user->full_name }}
+                                            <a href="https://www.google.com/search?q={{ urlencode($user->full_name) }}"
+                                               class="btn btn-sm btn-outline-secondary py-0 px-2 lh-sm"
+                                               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
+                                               title="Rechercher « {{ $user->full_name }} » sur Google">
+                                                <i class="fab fa-google" aria-hidden="true"></i>
+                                                <span class="visually-hidden">Rechercher {{ $user->full_name }} sur Google (nouvel onglet)</span>
+                                            </a>
+                                        </h6>
                                         <small class="text-muted">{{ $user->email }}</small>
                                         {{-- Profil choisi à l'inscription (Nageur, Entraîneur…) --}}
                                         @if($user->bio)
                                             <br><small class="text-info">{{ str_replace(' | ', ', ', $user->bio) }}</small>
                                         @endif
-                                        {{-- Ville et pays --}}
-                                        @if($user->location)
-                                            <br><small class="text-muted"><i class="fas fa-map-marker-alt me-1"></i>{{ $user->location }}</small>
-                                        @endif
                                     </div>
                                 </div>
+                            </td>
+                            {{-- Pays (et ville) --}}
+                            <td class="py-3">
+                                @if($user->country)
+                                    {{ \App\Support\Countries::name($user->country) }}
+                                    @if($user->city)<small class="text-muted d-block">{{ $user->city }}</small>@endif
+                                @else
+                                    <span class="text-muted">–</span>
+                                @endif
                             </td>
 
 
@@ -257,7 +276,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center py-5">
+                            <td colspan="8" class="text-center py-5">
                                 <div class="text-muted">
                                     <i class="fas fa-users fa-2x mb-3"></i>
                                     <div>Aucun utilisateur trouvé</div>

@@ -89,15 +89,20 @@
                                 <div class="d-flex align-items-center">
                                     <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3" 
                                          style="width: 45px; height: 45px; font-size: 16px;">
-                                        {{ substr($payment->user->name, 0, 1) }}
+                                        {{ $payment->user ? substr($payment->user->name, 0, 1) : '?' }}
                                     </div>
                                     <div>
-                                        <h6 class="mb-1">{{ $payment->user->name }}</h6>
-                                        <small class="text-muted">{{ $payment->user->email }}</small>
-                                        <br>
-                                        <span class="badge bg-secondary-subtle text-secondary">
-                                            {{ $payment->user->role->display_name }}
-                                        </span>
+                                        @if($payment->user)
+                                            <h6 class="mb-1">{{ $payment->user->name }}</h6>
+                                            <small class="text-muted">{{ $payment->user->email }}</small>
+                                            <br>
+                                            <span class="badge bg-secondary-subtle text-secondary">
+                                                {{ $payment->user->role->display_name ?? 'Aucun rôle' }}
+                                            </span>
+                                        @else
+                                            {{-- Compte supprimé : le paiement est conservé pour la comptabilité --}}
+                                            <h6 class="mb-1 text-muted fst-italic">Compte supprimé</h6>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
@@ -229,7 +234,7 @@
                                             </div>
                                             
                                             <div class="mb-3">
-                                                <strong>Utilisateur :</strong> {{ $payment->user->name }}<br>
+                                                <strong>Utilisateur :</strong> {{ $payment->user->name ?? 'Compte supprimé' }}<br>
                                                 <strong>Plan :</strong> {{ $payment->plan_name }}<br>
                                                 <strong>Montant :</strong> {{ $payment->formatted_price }}
                                             </div>

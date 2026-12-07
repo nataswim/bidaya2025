@@ -41,7 +41,8 @@ class MemberLocationTest extends TestCase
         $admin = $this->userWithRole('admin');
         $membre = $this->userWithRole('user', ['country' => 'CH', 'city' => 'Genève']);
 
-        $this->actingAs($admin)->get(route('admin.users.index'))->assertSee('Genève, Suisse');
+        // Colonne Pays (avec la ville en dessous)
+        $this->actingAs($admin)->get(route('admin.users.index'))->assertSee('Suisse')->assertSee('Genève');
         $this->actingAs($admin)->get(route('admin.users.show', $membre))->assertSee('Genève, Suisse');
     }
 
@@ -51,7 +52,7 @@ class MemberLocationTest extends TestCase
 
         app(AccountDeletionService::class)->delete($membre);
 
-        $this->assertNull($membre->fresh()->city);
-        $this->assertNull($membre->fresh()->country);
+        // Le compte (et donc pays et ville) n'existe plus
+        $this->assertNull(User::withTrashed()->find($membre->id));
     }
 }
