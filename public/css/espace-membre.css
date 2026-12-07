@@ -1,0 +1,75 @@
+/*
+ * ==========================================================================
+ *  Espace membre Nataswim : composants (tableau de bord, tuiles, progrès)
+ * ==========================================================================
+ *  Le cadre (menu, barre du haut) vient de public/css/admin-shell.css.
+ * ==========================================================================
+ */
+
+/* Carte de statut */
+.mbr-status { border-top: 4px solid var(--n-secondary) !important; overflow: hidden; }
+.mbr-role { background: var(--n-soft); color: var(--n-primary); font-weight: 600; }
+.mbr-status-note { padding: .85rem 1.5rem; background: var(--n-soft); color: var(--n-dark); font-size: .95rem; }
+.mbr-status-note--wait { background: #fff7e0; }
+.mbr-status-note--warn { background: #fdecea; }
+
+/* Chiffres de la semaine */
+.mbr-kpi { display: flex; flex-direction: column; align-items: center; text-align: center; padding: .9rem .5rem; border-radius: 12px; background: var(--n-soft); color: var(--n-dark); height: 100%; }
+.mbr-kpi strong { font-size: 1.6rem; line-height: 1.1; color: var(--n-primary); }
+.mbr-kpi span { font-size: .8rem; color: var(--n-muted); }
+.mbr-kpi--ok strong { color: #198754; }
+.mbr-kpi--warn { background: #fff4e5; }
+.mbr-kpi--warn strong { color: #d9480f; }
+.mbr-line { padding: .9rem 1rem; border: 1px solid var(--n-line); border-radius: 12px; height: 100%; }
+.mbr-line-label { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--n-muted); margin-bottom: .25rem; }
+
+/* Tuiles d'accès rapide */
+.mbr-tile { border-radius: 14px; color: var(--n-dark); transition: transform .2s ease, box-shadow .2s ease; }
+.mbr-tile:hover, .mbr-tile:focus { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(1, 115, 180, .18) !important; color: var(--n-dark); }
+.mbr-tile-icon { width: 56px; height: 56px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #fff; background: linear-gradient(135deg, var(--n-primary), var(--n-secondary)); }
+.mbr-premium-badge { background: #fff4d6; color: #8a6100; font-weight: 600; }
+
+/* Nouveautés */
+.mbr-news li + li { border-top: 1px solid var(--n-line); }
+.mbr-news a { padding: .75rem 0; color: var(--n-dark); }
+.mbr-news a:hover .fw-semibold { color: var(--n-primary); }
+.mbr-news-icon { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--n-soft); color: var(--n-primary); }
+
+/* Mes progrès : histogrammes en CSS (sans bibliothèque) */
+.pg-bars { display: flex; align-items: flex-end; gap: .4rem; height: 220px; padding-top: 1.2rem; }
+.pg-bars--small { height: 170px; }
+.pg-bar-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.pg-bar { display: block; width: 100%; max-width: 34px; min-height: 2px; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--n-secondary), var(--n-primary)); }
+.pg-bar--effort { background: linear-gradient(180deg, #ffc078, #f08c00); }
+.pg-bar--effort.is-hard { background: linear-gradient(180deg, #ff8787, #e03131); }
+.pg-bar-value { font-size: .7rem; color: var(--n-muted); min-height: 1rem; white-space: nowrap; }
+.pg-bar-count { font-size: .75rem; font-weight: 700; color: var(--n-dark); margin-top: .25rem; }
+.pg-bar-label { font-size: .65rem; color: var(--n-muted); white-space: nowrap; }
+@media (max-width: 575.98px) { .pg-bar-label { writing-mode: vertical-rl; transform: rotate(180deg); } }
+
+/* Profil et « Bien démarrer » */
+.mbr-profile { background: #e3f8fa; color: var(--n-aqua); font-weight: 600; }
+.mbr-onboarding { border-left: 4px solid var(--n-primary) !important; }
+.mbr-steps li { padding: .35rem 0; }
+.mbr-steps li i { color: var(--n-line); }
+.mbr-steps li.is-done { color: var(--n-muted); text-decoration: line-through; }
+.mbr-steps li.is-done i { color: #198754; }
+
+/* Barre de navigation du bas (téléphone) */
+.mbn {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030;
+    display: flex; justify-content: space-around; align-items: stretch;
+    background: #fff; border-top: 1px solid var(--n-line);
+    box-shadow: 0 -4px 16px rgba(9, 59, 77, .08);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.mbn-spacer { height: calc(64px + env(safe-area-inset-bottom, 0px)); }
+.mbn-link {
+    flex: 1 1 0; min-height: 58px; padding: 6px 2px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    color: var(--n-muted); text-decoration: none; font-size: .72rem; font-weight: 600; line-height: 1.1;
+}
+.mbn-link i { font-size: 1.25rem; }
+.mbn-link:hover, .mbn-link:focus-visible { color: var(--n-primary); }
+.mbn-link.is-active { color: var(--n-primary); box-shadow: inset 0 3px 0 var(--n-primary); }
+@media print { .mbn, .mbn-spacer { display: none !important; } }

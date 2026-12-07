@@ -35,6 +35,7 @@
 
     {{-- Cadre commun avec l'administration --}}
     <link href="{{ asset('css/admin-shell.css') . '?v=' . filemtime(public_path('css/admin-shell.css')) }}" rel="stylesheet">
+    <link href="{{ asset('css/espace-membre.css') . '?v=' . filemtime(public_path('css/espace-membre.css')) }}" rel="stylesheet">
 
     @stack('styles')
 </head>
@@ -157,6 +158,9 @@
             </footer>
         </div>
     </div>
+
+    {{-- Barre de navigation du bas sur téléphone --}}
+    @include('layouts.partials.member-bottom-nav')
 
     {{-- Scripts : Bootstrap et Alpine chargés par @vite dans <head> --}}
     @stack('scripts')

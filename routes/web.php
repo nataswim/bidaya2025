@@ -254,7 +254,10 @@ Route::middleware(['auth'])->get('/dashboard', function () {
 
 // Espace Utilisateur
 Route::middleware(['auth'])->prefix('user')->name('user.')->group(function () {
-    Route::view('/dashboard', 'user.dashboard')->name('dashboard');
+    // Tableau de bord de l'espace membre
+    Route::get('/dashboard', \App\Http\Controllers\User\DashboardController::class)->name('dashboard');
+    // Mes progrès (statistiques du calendrier)
+    Route::get('/progres', [\App\Http\Controllers\User\ProgressController::class, 'index'])->name('progress');
     Route::view('/', 'user.index')->name('index');
     Route::view('/show', 'user.show')->name('show');
     Route::view('profile/edit', 'user.profile.edit')->name('profile.edit');

@@ -24,10 +24,14 @@ class MemberMenu
             ]],
 
             ['heading' => 'Mon suivi', 'items' => [
-                ['label' => 'Carnets', 'icon' => 'fa-book', 'route' => 'user.notebooks.index', 'active' => ['user.notebooks.*']],
-                // Planification : réservée aux premiums, éditeurs et administrateurs (comme avant)
+                // Planification, progrès et plans : réservés aux premiums, éditeurs et administrateurs (comme avant)
                 ['label' => 'Planification', 'icon' => 'fa-calendar-alt', 'route' => 'user.calendar.index', 'active' => ['user.calendar.*'],
                     'roles' => ['user', 'editor', 'admin'], 'badge' => 'calendar'],
+                ['label' => 'Mes progrès', 'icon' => 'fa-chart-line', 'route' => 'user.progress', 'active' => ['user.progress'],
+                    'roles' => ['user', 'editor', 'admin']],
+                ['label' => 'Mes plans d\'entraînement', 'icon' => 'fa-route', 'route' => 'user.training.index', 'active' => ['user.training.*'],
+                    'roles' => ['user', 'editor', 'admin']],
+                ['label' => 'Carnets', 'icon' => 'fa-book', 'route' => 'user.notebooks.index', 'active' => ['user.notebooks.*']],
             ]],
 
             ['heading' => 'Mon compte', 'items' => [
@@ -49,6 +53,7 @@ class MemberMenu
                     ['label' => 'Documents & eBooks', 'route' => 'ebook.index'],
                     ['label' => 'Outils & calculateurs', 'route' => 'tools.index'],
                 ]],
+                ['label' => 'Catalogue de formation', 'icon' => 'fa-graduation-cap', 'route' => 'public.catalogue.index'],
                 ['label' => 'Guide d\'utilisation', 'icon' => 'fa-circle-question', 'route' => 'guide'],
             ]],
         ];
