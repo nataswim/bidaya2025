@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
 use Illuminate\Http\JsonResponse;
+use App\Services\AccountDeletionService;
 
 
 class UserController extends Controller
@@ -150,14 +151,22 @@ class UserController extends Controller
             ->with('success', 'Utilisateur mis A jour avec succes.');
     }
 
-    public function destroy(User $user)
+    public function destroy(User $user, AccountDeletionService $deletionService)
     {
         $this->checkAdminAccess();
 
-        $user->delete();
+        // Empêcher l'admin de supprimer son propre compte
+        if ($user->id === auth()->id()) {
+            return redirect()->route('admin.users.index')
+                ->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
+        }
+
+        // Anonymisation plutôt que suppression : une suppression réelle effacerait en cascade
+        // les paiements (comptabilité), les médias et les ebooks envoyés par cet utilisateur
+        $deletionService->delete($user);
 
         return redirect()->route('admin.users.index')
-            ->with('success', 'Utilisateur supprime avec succes.');
+            ->with('success', 'Utilisateur supprime avec succes (données personnelles effacées, paiements et médias conservés).');
     }
 
     /**

@@ -11,8 +11,9 @@ use Illuminate\Support\Str;
  * Suppression d'un compte membre (RGPD).
  *
  * - Les contenus personnels sont supprimés : carnets, calendrier, plans suivis, sessions.
- * - Le compte est anonymisé plutôt que supprimé : les paiements doivent être conservés
- *   pour la comptabilité et restent rattachés à un compte sans aucune donnée personnelle.
+ * - Le compte est anonymisé plutôt que supprimé : les paiements (comptabilité), les médias et les ebooks
+ *   qu'il a envoyés restent rattachés à un compte sans aucune donnée personnelle ni rôle.
+ * - Utilisé par le membre (profil) et par l'admin (gestion des utilisateurs).
  */
 class AccountDeletionService
 {
@@ -49,6 +50,7 @@ class AccountDeletionService
                 'remember_token' => null,
                 'password' => Hash::make(Str::random(64)),
                 'status' => 'deleted',
+                'role_id' => null,
             ])->save();
         });
     }
