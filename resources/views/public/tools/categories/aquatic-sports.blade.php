@@ -267,6 +267,38 @@
                 </a>
             </div>
 
+            <!-- 7. Départs avec bip -->
+            <div class="col-lg-6">
+                <a href="{{ route('tools.departs-bip') }}" class="text-decoration-none">
+                    <div class="card h-100 shadow-lg border-0 bg-white hover-lift">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-danger bg-opacity-10 rounded-3 p-3 me-3">
+                                    <i class="fas fa-bell text-danger" style="font-size: 1.5rem;"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0 text-dark fw-bold">Départs avec bip</h5>
+                                        <span class="badge bg-success ms-2">Nouveau</span>
+                                    </div>
+                                    <p class="card-text text-muted mb-3">
+                                        Séries à intervalle fixe : bips 3-2-1 et bip de départ,
+                                        chrono de chaque nageur, temps par répétition et export CSV.
+                                    </p>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <small class="text-primary fw-semibold">Acceder A l'outil →</small>
+                                        <div class="d-flex align-items-center text-muted">
+                                            <i class="fas fa-users me-1"></i>
+                                            <small>Jusqu'à 8 nageurs</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
         </div>
 
         <!-- Navigation -->

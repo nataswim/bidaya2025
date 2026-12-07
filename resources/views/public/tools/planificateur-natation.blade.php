@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Planificateur d\'Entraînement Natation - Programme Scientifique Aquatique')
 @section('meta_description', 'Planificateur natation scientifique avec repartition optimisee. Estimez le nombre de seances hebdomadaires selon votre objectif et niveau. Base sur les dernieres recherches en sciences aquatiques.')

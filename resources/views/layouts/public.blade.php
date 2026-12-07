@@ -122,7 +122,12 @@
 
 </head>
 <body class="bg-light">
-    @include('layouts.partials.public-header')
+    {{-- Pages d'outils (layouts.tools) : fine barre à la place du menu du haut --}}
+    @hasSection('tool_page')
+        @include('layouts.partials.tools-bar')
+    @else
+        @include('layouts.partials.public-header')
+    @endif
     
     {{-- Messages Flash --}}
     @if(session('success') || session('error') || session('warning'))

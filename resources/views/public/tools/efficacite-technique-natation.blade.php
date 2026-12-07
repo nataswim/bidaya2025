@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Calculateur Efficacite Technique Natation - DPS & SWOLF Scientifique')
 @section('meta_description', 'Analysez votre efficacite technique en natation avec DPS (Distance Par Stroke) et SWOLF. Comparaisons normatives, recommandations d\'amelioration et progression technique evidence-based.')

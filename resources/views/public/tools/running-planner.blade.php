@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Planificateur Entraînement Course A Pied - Programme Scientifique 2024')
 @section('meta_description', 'Planificateur course scientifique avec zones d\'entraînement optimisees. Distribution polarisee 80/20, biomecanique, economie de course et nutrition specialisee. Evidence-based 2024.')

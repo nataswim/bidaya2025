@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Predicteur Performance Natation - Calcul Temps Intermediaires & Allures')
 @section('meta_description', 'Predicteur performance natation scientifique. Calcul temps intermediaires, allures, strategies course. Crawl, papillon, brasse, dos, 4 nages. Formules validees par l\'analyse biomecanique.')

@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Simulateur Coherence Cardiaque - Respiration Guidee Scientifique')
 @section('meta_description', 'Simulateur de coherence cardiaque avec respiration guidee 3-6-5. Outil scientifique valide pour reduire le stress, ameliorer la variabilite cardiaque et favoriser le bien-être. Gratuit et sans inscription.')

@@ -205,6 +205,7 @@ Route::get('/outils/zones-cardiaques', [ToolController::class, 'heartRateZones']
 Route::get('/outils/calculateur-tdee', [ToolController::class, 'tdeeCalculator'])->name('tools.tdee-calculator');
 Route::get('/outils/planificateur-triathlon', [ToolController::class, 'triathlonPlanner'])->name('tools.triathlon-planner');
 Route::get('/outils/efficacite-technique-natation', [ToolController::class, 'swimmingEfficiency'])->name('tools.swimming-efficiency');
+Route::get('/outils/departs-bip', [ToolController::class, 'swimStartBeeps'])->name('tools.departs-bip');
 
 // Routes outils par categories
 Route::get('/outils', [ToolController::class, 'index'])->name('tools.index');

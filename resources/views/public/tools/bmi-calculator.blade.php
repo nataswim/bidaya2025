@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 {{-- SEO Meta --}}
 @section('title', 'Comment Calculer IMC & Composition Corporelle - Hassan EL HAOUAT')

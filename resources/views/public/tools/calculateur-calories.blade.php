@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Calculateur Calories & Macronutriments Avance - Nutrition Sportive')
 @section('meta_description', 'Calculez vos besoins caloriques TDEE, BMR et macronutriments personnalises avec les dernieres recherches en nutrition sportive. Repartition proteines/glucides/lipides optimisee.')

@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Calculateur Fitness & Frequence Cardiaque - Zones d\'Entraînement ')
 @section('meta_description', 'Optimisez votre entraînement avec notre calculateur fitness scientifique : FC max, zones cardiaques, VO2 max estime. Formules validees Tanaka, Gellish, Karvonen pour un entraînement sain et efficace.')

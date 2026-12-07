@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Calculateur Besoins Hydriques - Hydratation Personnalisee Scientifique')
 @section('meta_description', 'Calculez vos besoins en eau quotidiens selon votre activite, climat et sante. Methodes IOM et scientifiques validees. Recommandations personnalisees pour sportifs et populations speciales.')

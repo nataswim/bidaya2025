@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Planificateur d\'Entraînement Triathlon - Periodisation Scientifique Multi-Sports')
 @section('meta_description', 'Planificateur triathlon base sur la science du sport. Calcul seances hebdomadaires optimales selon objectif et niveau. Periodisation, nutrition, prevention blessures. Evidence-based 2024.')

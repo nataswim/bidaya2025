@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Convertisseur Kcal ↔ Macronutriments Avance - Calculs Metaboliques 2024')
 @section('meta_description', 'Convertisseur calories-macronutriments scientifique 2024. Calculs BMR, TDEE, TEF avec algorithmes personnalises. Repartitions equilibree, low-carb, high-protein. Recherches metaboliques actualisees.')

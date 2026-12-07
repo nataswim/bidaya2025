@@ -7,33 +7,39 @@
 
 
 
-<section class="position-relative text-white py-5 nataswim-titre3 overflow-hidden" style="min-height: 600px;">
-    <!-- Video Background -->
-    <video autoplay muted loop playsinline class="position-absolute top-0 start-0 w-100 h-100" style="object-fit: cover; z-index: 1;">
-        <source src="{{ asset('assets/images/team/fitness-nataswim-courir.mp4') }}" type="video/mp4">
-    </video>
-
-    <!-- Overlay sombre pour meilleure lisibilité -->
-    <div class="position-absolute top-0 start-0 w-100 h-100" style="z-index: 2;"></div>
-
-    <!-- Contenu -->
-    <div class="container-lg py-4 position-relative" style="z-index: 3;">
-        <div class="row align-items-center">
-            <div class="col-lg mb-2 mb-lg-0">
-                <div class="d-flex align-items-center mb-3">
-                    <a href="{{ route('public.categories.index') }}" style=" color: #fff; text-decoration: none; ">
-                    
-                    <h1 class="display-4 fw-bold mb-0 shadow-lg border-0" style="text-shadow: 2px 2px 4px rgb(3 64 71);background-color: #00acc0;padding: 10px;border-radius: 10px;"> <i class="fas fa-calculator me-3"></i>Outils & Calculateurs</h1>
-                    </a>
-                </div>
-
-                <p class="lead mb-4">
-                    <strong>Collection</strong> d'outils pour le sport et la santé basés sur les dernières recherches.
-                </p>
-            </div>
-        </div>
+{{-- Section titre compacte (sans vidéo) + catégories en couleurs --}}
+<section class="text-white nataswim-titre3 py-4">
+    <div class="container-lg">
+        <h1 class="h2 fw-bold mb-1" style="color: #fff;"><i class="fas fa-calculator me-2" aria-hidden="true"></i>Outils & Calculateurs</h1>
+        <p class="mb-0" style="color: #fff; opacity: .9;">Collection d'outils pour le sport et la santé basés sur les dernières recherches.</p>
     </div>
 </section>
+
+@php
+    // Icône et couleurs [fond clair, texte] de chaque catégorie, dans l'ordre de PublicMenu::TOOL_CATEGORIES
+    $toolCategoryStyles = [
+        ['fa-heartbeat',     '#fde8e8', '#a61b1b'],
+        ['fa-apple-alt',     '#e7f6e7', '#1e6b2a'],
+        ['fa-heart',         '#fdebf3', '#9c2259'],
+        ['fa-swimmer',       '#e0f7fa', '#006170'],
+        ['fa-running',       '#fff3e0', '#9a4a00'],
+        ['fa-dumbbell',      '#ede7f6', '#4a2a8a'],
+        ['fa-toolbox',       '#fff8d6', '#7a5c00'],
+        ['fa-flask',         '#eceff1', '#37474f'],
+    ];
+@endphp
+<nav class="tl-cats py-3" aria-label="Catégories d'outils">
+    <div class="container-lg">
+        <div class="d-flex flex-wrap gap-2">
+            @foreach (\App\Support\PublicMenu::TOOL_CATEGORIES as $i => [$label, $routeName])
+                @php [$icon, $bg, $fg] = $toolCategoryStyles[$i] ?? ['fa-folder', '#eef2f5', '#334155']; @endphp
+                <a href="{{ route($routeName) }}" class="tl-cat" style="--c-bg: {{ $bg }}; --c-fg: {{ $fg }};">
+                    <i class="fas {{ $icon }}" aria-hidden="true"></i>{{ $label }}
+                </a>
+            @endforeach
+        </div>
+    </div>
+</nav>
 
 <!-- Section Outils Individuels -->
 <section class="py-5">
@@ -290,6 +296,28 @@
                                 </div>
                                 <p class="card-text text-muted small mb-0">
                                     Analyse DPS et SWOLF pour technique optimale
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Départs avec bip -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{{ route('tools.departs-bip') }}" class="text-decoration-none">
+                        <div class="card h-100 shadow-sm border-0 hover-lift">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start mb-3">
+                                    <div class="bg-danger bg-opacity-10 rounded-3 p-2 me-3">
+                                        <i class="fas fa-bell text-danger" style="font-size: 1.3rem;"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h5 class="card-title text-dark mb-1">Départs avec bip</h5>
+                                        <span class="badge bg-success small">Nouveau</span>
+                                    </div>
+                                </div>
+                                <p class="card-text text-muted small mb-0">
+                                    Séries à intervalle fixe : bips 3-2-1, départ et temps de chaque nageur
                                 </p>
                             </div>
                         </div>
@@ -843,6 +871,20 @@
 
 
 @endsection
+
+@push('styles')
+<style>
+    /* Catégories d'outils : une couleur claire par catégorie */
+    .tl-cats { background: #fff; border-bottom: 1px solid #e5e7eb; }
+    .tl-cat {
+        display: inline-flex; align-items: center; gap: .5rem;
+        background: var(--c-bg); color: var(--c-fg); font-weight: 600; font-size: .95rem;
+        padding: .55rem 1rem; border-radius: 999px; text-decoration: none;
+        border: 1px solid transparent; transition: transform .15s, border-color .15s;
+    }
+    .tl-cat:hover, .tl-cat:focus { color: var(--c-fg); border-color: var(--c-fg); transform: translateY(-1px); }
+</style>
+@endpush
 
 @push('styles')
 <style>

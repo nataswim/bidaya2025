@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Calculateur TDEE Avance & Metabolisme - Hassan EL HAOUAT')
 @section('meta_description', 'Calculateur TDEE scientifique avec personnalisation avancee. Multiples formules BMR, ajustements genetiques, hormonaux, environnementaux. Objectifs nutritionnels optimises. Evidence-based 2024.')

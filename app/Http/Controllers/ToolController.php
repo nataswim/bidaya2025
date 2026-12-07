@@ -86,6 +86,15 @@ public function swimmingEfficiency()
 {
     return view('public.tools.efficacite-technique-natation');
 }
+
+    /**
+     * Départs avec bip : séries à intervalle fixe (bips 3-2-1, temps par nageur)
+     */
+    public function swimStartBeeps()
+    {
+        return view('public.tools.departs-bip');
+    }
+
 public function healthBodyComposition()
 {
     return view('public.tools.categories.health-body-composition');

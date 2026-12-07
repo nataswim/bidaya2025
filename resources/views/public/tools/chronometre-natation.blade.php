@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Chronometre Professionnel Natation & Analyse Performance - Outil Pro')
 @section('meta_description', 'Chronometre haute precision pour natation avec analyse en temps reel, metriques avancees et graphiques de performance. Outil professionnel pour entraîneurs et nageurs.')

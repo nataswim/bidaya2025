@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Carte Interactive Lieux Entraînement - Piscines & Salles Sport')
 @section('meta_description', 'Trouvez facilement les piscines, salles de sport et lieux d\'entraînement pres de chez vous avec notre carte interactive. Geolocalisation, recherche et itineraires inclus.')

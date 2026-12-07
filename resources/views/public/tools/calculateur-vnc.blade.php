@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Vitesse de Nage Critique (VNC) & Zones d\'Entraînement - Hassan EL HAOUAT')
 @section('meta_description', 'Calculez votre VNC et vos zones d\'entraînement natation avec la methode scientifique validee. Formule : (Temps 400m - Temps 200m) / 2. Simple, rapide, efficace.')

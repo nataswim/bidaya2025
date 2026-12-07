@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Chronometre Pro Entraîneurs & Configuration Avancee - Hassan EL HAOUAT')
 @section('meta_description', 'Chronometre professionnel multi-nageurs avec configuration avancee, export CSV, sauvegarde automatique, raccourcis clavier et sons. Outil indispensable pour entraîneurs professionnels.')

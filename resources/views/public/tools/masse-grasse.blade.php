@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Calculateur Masse Grasse Avance & Composition Corporelle - Analyse Scientifique')
 @section('meta_description', 'Calculez votre pourcentage de masse grasse avec 4 methodes validees : US Navy, Deurenberg, Jackson-Pollock, Covert Bailey. Normes par âge/sexe et conseils sante.')

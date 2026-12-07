@@ -137,6 +137,7 @@ class SitemapService
             '/outils/calculateur-tdee',
             '/outils/planificateur-triathlon',
             '/outils/efficacite-technique-natation',
+            '/outils/departs-bip',
         ];
 
         foreach ($tools as $tool) {

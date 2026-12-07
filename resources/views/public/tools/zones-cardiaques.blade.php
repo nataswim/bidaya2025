@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Calculateur Zones Cardiaques Avance - FC Max & Zones Entraînement Scientifiques')
 @section('meta_description', 'Calculateur zones cardiaques scientifique avec FC max personnalisee. Methodes Karvonen, Tanaka, zones d\'entraînement optimisees. Personnalisation sport, niveau, objectifs. Evidence-based 2024.')

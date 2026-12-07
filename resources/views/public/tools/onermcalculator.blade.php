@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends('layouts.tools')
 
 @section('title', 'Calculateur 1RM Avance & Preparation Physique - Recherches 2024')
 @section('meta_description', 'Calculateur 1RM scientifique avec zones d\'entraînement optimisees. Periodisation moderne, techniques avancees, nutrition peri-entraînement et prevention blessures. Evidence-based 2024.')
