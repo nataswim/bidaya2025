@@ -57,10 +57,12 @@ class PublicMenuTest extends TestCase
         $this->assertStringContainsString(route('login'), $mobile[1]);
         $this->assertStringContainsString(route('register'), $mobile[1]);
 
-        // Ordinateur : « Créer un compte » et « Connexion » sous le menu
-        preg_match('#pm-account">(.*?)</div>#s', $html, $desktop);
-        $this->assertStringContainsString('Créer un compte', $desktop[1]);
-        $this->assertStringContainsString('Connexion', $desktop[1]);
+        // Ordinateur : barre sous <nav> avec recherche, Connexion (vert) et Créer un compte (jaune)
+        $bar = substr($html, strpos($html, '</nav>'), 4000);
+        $this->assertStringContainsString('pm-account-bar', $bar);
+        $this->assertStringContainsString('action="' . route('search') . '"', $bar);
+        $this->assertMatchesRegularExpression('#pm-btn--green.*Connexion#s', $bar);
+        $this->assertMatchesRegularExpression('#pm-btn--yellow.*Créer un compte#s', $bar);
     }
 
     public function test_chaque_rubrique_a_sa_couleur(): void
