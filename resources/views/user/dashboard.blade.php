@@ -52,6 +52,20 @@
         @endif
     </section>
 
+    {{-- Ordre des blocs selon le profil : l'entraîneur voit d'abord les ressources --}}
+    @if ($profile === \App\Support\MemberProfile::COACH)
+        @include('user.partials.dashboard-tiles')
+        @include('user.partials.dashboard-news')
+        @include('user.partials.dashboard-week')
+    @else
+        @include('user.partials.dashboard-week')
+        @include('user.partials.dashboard-tiles')
+        @include('user.partials.dashboard-news')
+    @endif
+
+    {{-- Contenus du site : une carte de couleur claire par rubrique --}}
+    @include('user.partials.dashboard-site')
+
     {{-- Bien démarrer : disparaît quand toutes les étapes sont faites --}}
     @if ($onboarding)
         <section class="card border-0 shadow-sm mb-4 mbr-onboarding" aria-labelledby="mbr-start">
@@ -78,17 +92,6 @@
                 </ul>
             </div>
         </section>
-    @endif
-
-    {{-- Ordre des blocs selon le profil : l'entraîneur voit d'abord les ressources --}}
-    @if ($profile === \App\Support\MemberProfile::COACH)
-        @include('user.partials.dashboard-tiles')
-        @include('user.partials.dashboard-news')
-        @include('user.partials.dashboard-week')
-    @else
-        @include('user.partials.dashboard-week')
-        @include('user.partials.dashboard-tiles')
-        @include('user.partials.dashboard-news')
     @endif
 
     <div class="text-center my-4">

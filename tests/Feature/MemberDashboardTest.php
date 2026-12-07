@@ -75,4 +75,21 @@ class MemberDashboardTest extends TestCase
             ->assertDontSee('Mes plans d&#039;entraînement', false)
             ->assertSee('Catalogue de formation');
     }
+
+    public function test_contenus_du_site_et_bien_demarrer_en_bas(): void
+    {
+        $html = $this->actingAs($this->userWithRole('visitor', ['first_name' => null]))
+            ->get(route('user.dashboard'))
+            ->assertOk()
+            ->assertSee('Contenus du site')
+            ->assertSee('Articles dossiers')
+            ->assertSee('Exercices musculation')
+            ->assertSee('Outils &amp; calculateurs', false)
+            ->assertSee(route('ebook.index'))
+            ->getContent();
+
+        // « Bien démarrer » est maintenant placé après les contenus du site
+        $this->assertGreaterThan(strpos($html, 'id="mbr-site"'), strpos($html, 'id="mbr-start"'));
+        $this->assertGreaterThan(strpos($html, 'id="mbr-tiles"'), strpos($html, 'id="mbr-start"'));
+    }
 }

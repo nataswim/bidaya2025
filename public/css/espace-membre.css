@@ -62,3 +62,10 @@
 .mbr-bell-count { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #e03131; color: #fff; font-size: .68rem; font-weight: 700; line-height: 18px; text-align: center; }
 .mbr-message-new { background: var(--n-soft); }
 .mbr-bell + .adm-topbar-right { margin-left: 0; }
+
+/* Contenus du site (tableau de bord) : cartes de couleurs claires */
+.mbr-site-card { display: flex; flex-direction: column; gap: .25rem; height: 100%; padding: 1rem 1.1rem; border-radius: 14px; background: var(--c-bg); color: var(--c-fg); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.mbr-site-card:hover, .mbr-site-card:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(0 0 0 / 10%); color: var(--c-fg); }
+.mbr-site-card i { font-size: 1.35rem; margin-bottom: .2rem; }
+.mbr-site-title { font-weight: 700; color: var(--n-dark); }
+.mbr-site-text { font-size: .82rem; color: var(--n-muted); }
