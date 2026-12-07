@@ -1,0 +1,28 @@
+/*
+ * ==========================================================================
+ *  Barre de navigation du bas sur téléphone (< 768 px)
+ *  Utilisée par le site public (layouts/public) et l'espace membre (layouts/user).
+ * ==========================================================================
+ */
+.mbn {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030;
+    display: flex; justify-content: space-around; align-items: stretch;
+    background: #fff; border-top: 1px solid var(--n-line, #dbe6ee);
+    box-shadow: 0 -4px 16px rgba(9, 59, 77, .08);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.mbn-spacer { height: calc(64px + env(safe-area-inset-bottom, 0px)); }
+.mbn-link {
+    flex: 1 1 0; min-height: 58px; padding: 6px 2px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    color: var(--n-muted, #5f7482); text-decoration: none; font-size: .72rem; font-weight: 600; line-height: 1.1;
+}
+.mbn-link i { font-size: 1.25rem; }
+.mbn-link:hover, .mbn-link:focus-visible { color: var(--n-primary, #0173b4); }
+.mbn-link.is-active { color: var(--n-primary, #0173b4); box-shadow: inset 0 3px 0 var(--n-primary, #0173b4); }
+
+/* Sur téléphone, le bouton de partage remonte au-dessus de la barre */
+@media (max-width: 767.98px) {
+    .social-share-sticky { bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media print { .mbn, .mbn-spacer { display: none !important; } }

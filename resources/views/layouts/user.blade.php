@@ -37,6 +37,7 @@
     {{-- Cadre commun avec l'administration --}}
     <link href="{{ asset('css/admin-shell.css') . '?v=' . filemtime(public_path('css/admin-shell.css')) }}" rel="stylesheet">
     <link href="{{ asset('css/espace-membre.css') . '?v=' . filemtime(public_path('css/espace-membre.css')) }}" rel="stylesheet">
+    <link href="{{ asset('css/bottom-nav.css') . '?v=' . filemtime(public_path('css/bottom-nav.css')) }}" rel="stylesheet">
 
     @stack('styles')
 </head>

@@ -54,22 +54,3 @@
 .mbr-steps li i { color: var(--n-line); }
 .mbr-steps li.is-done { color: var(--n-muted); text-decoration: line-through; }
 .mbr-steps li.is-done i { color: #198754; }
-
-/* Barre de navigation du bas (téléphone) */
-.mbn {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030;
-    display: flex; justify-content: space-around; align-items: stretch;
-    background: #fff; border-top: 1px solid var(--n-line);
-    box-shadow: 0 -4px 16px rgba(9, 59, 77, .08);
-    padding-bottom: env(safe-area-inset-bottom, 0);
-}
-.mbn-spacer { height: calc(64px + env(safe-area-inset-bottom, 0px)); }
-.mbn-link {
-    flex: 1 1 0; min-height: 58px; padding: 6px 2px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    color: var(--n-muted); text-decoration: none; font-size: .72rem; font-weight: 600; line-height: 1.1;
-}
-.mbn-link i { font-size: 1.25rem; }
-.mbn-link:hover, .mbn-link:focus-visible { color: var(--n-primary); }
-.mbn-link.is-active { color: var(--n-primary); box-shadow: inset 0 3px 0 var(--n-primary); }
-@media print { .mbn, .mbn-spacer { display: none !important; } }

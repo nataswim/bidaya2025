@@ -1,7 +1,7 @@
 {{--
     Espace membre : barre de navigation fixe en bas de l'écran, seulement sur téléphone (< 768 px), comme dans digisos.
     Premium / éditeur / admin : Accueil, Planifier, Progrès, Compte.
-    Visiteur : Accueil, Carnets, Premium, Compte.
+    Visiteur : Accueil, Carnets, Premium, Compte. Styles : public/css/bottom-nav.css
 --}}
 @php
     $mbnUser = auth()->user();

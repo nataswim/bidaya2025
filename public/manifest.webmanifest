@@ -5,7 +5,7 @@
   "description": "Planifiez vos séances, suivez vos progrès et retrouvez fiches, séances et outils d'entraînement.",
   "lang": "fr",
   "dir": "ltr",
-  "start_url": "/user/dashboard?source=application",
+  "start_url": "/?source=application",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

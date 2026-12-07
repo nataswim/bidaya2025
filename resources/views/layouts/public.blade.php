@@ -103,6 +103,8 @@
     
         {{-- CSS Social Share --}}
     <link rel="stylesheet" href="{{ asset('css/social-share.css') }}">
+    {{-- Barre de navigation du bas (téléphone) --}}
+    <link rel="stylesheet" href="{{ asset('css/bottom-nav.css') . '?v=' . filemtime(public_path('css/bottom-nav.css')) }}">
 
     @stack('styles')
     <!-- Google tag (gtag.js) -->
@@ -151,6 +153,9 @@
     </main>
     
     @include('layouts.partials.public-footer')
+
+    {{-- Barre de navigation du bas sur téléphone --}}
+    @include('layouts.partials.public-bottom-nav')
     
     {{-- Scripts --}}
     {{-- Scripts : chargés par @vite dans <head> --}}
