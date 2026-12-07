@@ -39,7 +39,7 @@ class MemberAreaLayoutTest extends TestCase
             ->getContent();
 
         $menu = $this->sidebar($html);
-        $this->assertStringContainsString('Carnets', $menu);
+        $this->assertStringNotContainsString('Carnets', $menu); // réservés au Premium
         $this->assertStringContainsString('Mon profil', $menu);
         $this->assertStringContainsString('Passer Premium', $menu);
         $this->assertStringContainsString('Contenus du site', $menu);

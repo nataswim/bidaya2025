@@ -93,11 +93,14 @@ class DashboardController extends Controller
         $steps = [
             ['label' => 'Compléter mon profil (prénom et nom)', 'route' => 'user.profile.edit',
                 'done' => filled($user->first_name) && filled($user->last_name)],
-            ['label' => 'Créer mon premier carnet', 'route' => 'user.notebooks.index',
-                'done' => Notebook::where('user_id', $user->id)->exists()],
         ];
 
-        if ($canPlan) {
+        if (!$canPlan) {
+            // Visiteur : les carnets et la planification demandent le Premium
+            $steps[] = ['label' => 'Activer mon accès Premium (carnets, planification, progrès)', 'route' => 'payments.index', 'done' => false];
+        } else {
+            $steps[] = ['label' => 'Créer mon premier carnet', 'route' => 'user.notebooks.index',
+                'done' => Notebook::where('user_id', $user->id)->exists()];
             $steps[] = ['label' => 'Planifier ma première séance', 'route' => 'user.calendar.create',
                 'done' => Event::forUser($user->id)->exists()];
             $steps[] = ['label' => 'Compléter une séance réalisée (durée, distance, ressenti)', 'route' => 'user.calendar.index',
@@ -135,7 +138,7 @@ class DashboardController extends Controller
             ['icon' => 'fa-calendar-plus', 'title' => 'Planifier', 'text' => 'Programmer ou enregistrer une séance'] + $premium('user.calendar.create'),
             ['icon' => 'fa-chart-line', 'title' => 'Mes progrès', 'text' => 'Volumes, régularité, ressenti'] + $premium('user.progress'),
             ['icon' => 'fa-route', 'title' => 'Mes plans', 'text' => 'Suivre un plan d\'entraînement'] + $premium('user.training.index'),
-            ['icon' => 'fa-book', 'title' => 'Mes carnets', 'text' => 'Mes contenus sauvegardés', 'route' => 'user.notebooks.index', 'premium' => false],
+            ['icon' => 'fa-book', 'title' => 'Mes carnets', 'text' => 'Mes contenus sauvegardés'] + $premium('user.notebooks.index'),
         ];
     }
 

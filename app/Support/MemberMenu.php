@@ -31,7 +31,9 @@ class MemberMenu
                     'roles' => ['user', 'editor', 'admin']],
                 ['label' => 'Mes plans d\'entraînement', 'icon' => 'fa-route', 'route' => 'user.training.index', 'active' => ['user.training.*'],
                     'roles' => ['user', 'editor', 'admin']],
-                ['label' => 'Carnets', 'icon' => 'fa-book', 'route' => 'user.notebooks.index', 'active' => ['user.notebooks.*']],
+                // Carnets : réservés aux premiums, éditeurs et administrateurs (NotebookController)
+                ['label' => 'Carnets', 'icon' => 'fa-book', 'route' => 'user.notebooks.index', 'active' => ['user.notebooks.*'],
+                    'roles' => ['user', 'editor', 'admin']],
             ]],
 
             ['heading' => 'Mon compte', 'items' => [

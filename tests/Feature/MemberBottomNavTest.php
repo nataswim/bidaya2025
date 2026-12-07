@@ -45,7 +45,8 @@ class MemberBottomNavTest extends TestCase
         $nav = $this->bottomNav($this->actingAs($this->userWithRole('visitor'))
             ->get(route('user.dashboard'))->assertOk()->getContent());
 
-        $this->assertStringContainsString('Carnets', $nav);
+        $this->assertStringNotContainsString('Carnets', $nav);
+        $this->assertStringContainsString('Messages', $nav);
         $this->assertStringContainsString(route('payments.index'), $nav);
         $this->assertStringNotContainsString('Progrès', $nav);
     }

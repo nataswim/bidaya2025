@@ -81,6 +81,11 @@ Nous partageons nos connaissances avec la communauté du sport.
                             </a>
                         </li>
                         <li class="mb-2">
+                            <a href="{{ route('application') }}" class="text-light text-decoration-none">
+                                <i class="fas fa-mobile-screen-button me-2"></i>L'application
+                            </a>
+                        </li>
+                        <li class="mb-2">
                             <a href="{{ route('contact') }}" class="text-light text-decoration-none">
                                 <i class="fas fa-envelope me-2"></i>Contact
                             </a>

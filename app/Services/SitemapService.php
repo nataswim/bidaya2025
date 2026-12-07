@@ -37,6 +37,7 @@ class SitemapService
             '/politique-confidentialite' => ['priority' => 0.3, 'changefreq' => 'yearly'],
             '/plans-inscription' => ['priority' => 0.7, 'changefreq' => 'weekly'],
             '/guide-utilisation' => ['priority' => 0.6, 'changefreq' => 'monthly'],
+            '/application' => ['priority' => 0.5, 'changefreq' => 'monthly'],
             
             // Index des sections
             '/articles' => ['priority' => 0.9, 'changefreq' => 'daily'],

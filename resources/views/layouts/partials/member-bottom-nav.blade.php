@@ -1,7 +1,7 @@
 {{--
     Espace membre : barre de navigation fixe en bas de l'écran, seulement sur téléphone (< 768 px), comme dans digisos.
     Premium / éditeur / admin : Accueil, Planifier, Progrès, Compte.
-    Visiteur : Accueil, Carnets, Premium, Compte. Styles : public/css/bottom-nav.css
+    Visiteur : Accueil, Premium, Messages, Compte (les carnets sont réservés au Premium). Styles : public/css/bottom-nav.css
 --}}
 @php
     $mbnUser = auth()->user();
@@ -11,8 +11,8 @@
         $mbnItems[] = ['label' => 'Planifier', 'icon' => 'fa-calendar-plus', 'route' => 'user.calendar.index', 'active' => ['user.calendar.*']];
         $mbnItems[] = ['label' => 'Progrès', 'icon' => 'fa-chart-line', 'route' => 'user.progress', 'active' => ['user.progress']];
     } else {
-        $mbnItems[] = ['label' => 'Carnets', 'icon' => 'fa-book', 'route' => 'user.notebooks.index', 'active' => ['user.notebooks.*']];
         $mbnItems[] = ['label' => 'Premium', 'icon' => 'fa-crown', 'route' => 'payments.index', 'active' => ['payments.*']];
+        $mbnItems[] = ['label' => 'Messages', 'icon' => 'fa-bell', 'route' => 'user.messages', 'active' => ['user.messages']];
     }
     $mbnItems[] = ['label' => 'Compte', 'icon' => 'fa-circle-user', 'route' => 'user.profile.edit', 'active' => ['user.profile.*']];
 @endphp

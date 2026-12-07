@@ -76,10 +76,30 @@ class MemberProfileSpaceTest extends TestCase
             ->assertSee('0 / 2 étapes');
 
         $user->update(['first_name' => 'Léa', 'last_name' => 'Martin']);
-        $this->actingAs($user->fresh())->get(route('user.dashboard'))->assertSee('1 / 2 étapes');
+        // Visiteur : l'étape suivante mène aux formules (les carnets sont réservés au Premium)
+        $this->actingAs($user->fresh())->get(route('user.dashboard'))
+            ->assertSee('1 / 2 étapes')
+            ->assertSee('Activer mon accès Premium');
+    }
 
+    public function test_bien_demarrer_disparait_quand_un_premium_a_tout_fait(): void
+    {
+        $user = $this->userWithRole('user', ['first_name' => 'Léa', 'last_name' => 'Martin']);
         Notebook::create(['user_id' => $user->id, 'title' => 'Mon carnet', 'content_type' => 'posts']);
-        $this->actingAs($user->fresh())->get(route('user.dashboard'))->assertDontSee('Bien démarrer');
+        Event::create(['user_id' => $user->id, 'title' => 'Footing', 'type' => 'entrainement', 'color' => '#0173b4',
+            'event_date' => now()->toDateString(), 'event_time' => '07:00', 'status' => 'completed']);
+        \App\Models\UserPlan::forceCreate(['user_id' => $user->id, 'plan_id' => \App\Models\Plan::forceCreate(['titre' => 'Plan test'])->id]);
+
+        $this->actingAs($user)->get(route('user.dashboard'))->assertDontSee('Bien démarrer');
+    }
+
+    public function test_un_visiteur_ne_voit_pas_les_carnets_reserves_au_premium(): void
+    {
+        $html = $this->actingAs($this->userWithRole('visitor'))->get(route('user.dashboard'))->assertOk()->getContent();
+
+        preg_match('#<aside.*?</aside>#s', $html, $menu);
+        $this->assertStringNotContainsString(route('user.notebooks.index'), $menu[0]);
+        $this->assertStringNotContainsString('href="' . route('user.notebooks.index') . '"', $html);
     }
 
     public function test_un_premium_a_les_etapes_de_planification(): void

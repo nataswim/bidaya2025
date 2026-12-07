@@ -1,0 +1,95 @@
+/*
+ * ==========================================================================
+ *  Pages « Guide d'utilisation » et « L'application » (couleurs Nataswim)
+ * ==========================================================================
+ */
+.gd { --gd-primary: #0173b4; --gd-aqua: #00acc0; --gd-deep: #0f5c78; --gd-dark: #093b4d; --gd-soft: #eaf5fb; --gd-line: #dbe6ee; color: var(--gd-dark); }
+.gd h2 { font-weight: 800; color: var(--gd-dark); }
+.gd .text-gd { color: var(--gd-primary); }
+
+/* En-tête sans image */
+.gd-hero { background: linear-gradient(135deg, var(--gd-primary) 0%, var(--gd-deep) 60%, var(--gd-dark) 100%); color: #fff; padding: 3.5rem 0 3rem; }
+.gd-hero h1 { font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); }
+.gd-hero .lead { opacity: .92; max-width: 640px; }
+.gd-hero .btn-light { color: var(--gd-primary); font-weight: 700; }
+.gd-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .8rem; border-radius: 999px; background: rgba(255,255,255,.15); font-size: .85rem; }
+
+/* Onglets qui relient les deux pages */
+.gd-tabs { background: #fff; border-bottom: 1px solid var(--gd-line); position: sticky; top: 0; z-index: 100; }
+.gd-tabs .nav-link { color: var(--gd-dark); font-weight: 600; border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: 1rem 1.2rem; }
+.gd-tabs .nav-link.active { color: var(--gd-primary); border-bottom-color: var(--gd-primary); background: transparent; }
+.gd-toc { display: flex; gap: .5rem; overflow-x: auto; padding: .6rem 0; scrollbar-width: none; }
+.gd-toc::-webkit-scrollbar { display: none; }
+.gd-toc a { flex: 0 0 auto; padding: .35rem .85rem; border-radius: 999px; background: var(--gd-soft); color: var(--gd-primary); font-size: .85rem; font-weight: 600; text-decoration: none; }
+.gd-toc a:hover, .gd-toc a:focus-visible { background: var(--gd-primary); color: #fff; }
+
+/* Sections */
+.gd-section { padding: 3.5rem 0; scroll-margin-top: 110px; }
+.gd-section--alt { background: #f4f8fb; }
+.gd-kicker { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gd-aqua); margin-bottom: .4rem; }
+
+/* Étapes numérotées */
+.gd-step { position: relative; background: #fff; border: 1px solid var(--gd-line); border-radius: 16px; padding: 1.5rem 1.25rem 1.25rem; height: 100%; }
+.gd-step-num { position: absolute; top: -16px; left: 1.25rem; width: 34px; height: 34px; border-radius: 50%; background: var(--gd-primary); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.gd-step h3 { font-size: 1.05rem; font-weight: 700; margin-top: .4rem; }
+
+/* Cartes de fonctionnalités */
+.gd-card { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--gd-line); border-radius: 16px; padding: 1.25rem; color: var(--gd-dark); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+a.gd-card:hover, a.gd-card:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(1, 115, 180, .15); color: var(--gd-dark); }
+.gd-icon { width: 48px; height: 48px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #fff; background: linear-gradient(135deg, var(--gd-primary), var(--gd-aqua)); margin-bottom: .8rem; flex: 0 0 auto; }
+.gd-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .35rem; }
+.gd-card p { font-size: .92rem; color: #4d6472; margin-bottom: .6rem; }
+.gd-card .gd-more { margin-top: auto; font-weight: 600; color: var(--gd-primary); font-size: .9rem; }
+.gd-badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: .15rem .55rem; border-radius: 999px; margin-left: .35rem; vertical-align: middle; }
+.gd-badge--free { background: #e6f6ec; color: #1e7b44; }
+.gd-badge--premium { background: #fff4d6; color: #8a6100; }
+.gd-how { list-style: none; padding: 0; margin: 0 0 .75rem; font-size: .9rem; }
+.gd-how li { padding-left: 1.4rem; position: relative; margin-bottom: .3rem; }
+.gd-how li::before { content: "\f00c"; font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; position: absolute; left: 0; color: var(--gd-aqua); font-size: .8rem; top: .15rem; }
+
+/* Parcours selon le profil */
+.gd-path { border-radius: 18px; padding: 1.5rem; height: 100%; color: #fff; }
+.gd-path--sport { background: linear-gradient(135deg, var(--gd-primary), var(--gd-aqua)); }
+.gd-path--coach { background: linear-gradient(135deg, var(--gd-deep), var(--gd-dark)); }
+.gd-path ol { padding-left: 1.2rem; margin-bottom: 0; }
+.gd-path li { margin-bottom: .35rem; }
+.gd-path a { color: #fff; font-weight: 600; }
+
+/* Boucle de séance */
+.gd-loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.gd-loop-item { text-align: center; background: #fff; border-radius: 16px; padding: 1.2rem .8rem; border: 1px solid var(--gd-line); position: relative; }
+.gd-loop-item i { font-size: 1.6rem; color: var(--gd-primary); margin-bottom: .5rem; }
+.gd-loop-item:not(:last-child)::after { content: "\f054"; font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; position: absolute; right: -.85rem; top: 50%; transform: translateY(-50%); color: var(--gd-aqua); }
+@media (max-width: 767.98px) {
+    .gd-loop { grid-template-columns: 1fr 1fr; }
+    .gd-loop-item::after { display: none; }
+}
+
+/* Tableau Visiteur / Premium */
+.gd-compare th, .gd-compare td { vertical-align: middle; }
+.gd-compare thead th { background: var(--gd-soft); }
+.gd-compare .fa-check { color: #1e7b44; }
+.gd-compare .fa-xmark { color: #c92a2a; }
+.gd-price { border: 2px solid var(--gd-line); border-radius: 16px; padding: 1.2rem; text-align: center; background: #fff; height: 100%; }
+.gd-price--best { border-color: var(--gd-primary); box-shadow: 0 8px 20px rgba(1, 115, 180, .15); }
+.gd-price strong { display: block; font-size: 1.8rem; color: var(--gd-primary); }
+
+/* Bandeau application */
+.gd-app-band { background: linear-gradient(135deg, var(--gd-dark), var(--gd-primary)); color: #fff; border-radius: 20px; padding: 2rem; }
+.gd-app-band .btn-light { color: var(--gd-primary); font-weight: 700; }
+
+/* FAQ */
+.gd-faq .accordion-button { font-weight: 600; color: var(--gd-dark); }
+.gd-faq .accordion-button:not(.collapsed) { background: var(--gd-soft); color: var(--gd-primary); box-shadow: none; }
+
+/* Page application : appareils */
+.gd-device .nav-link { font-weight: 600; color: var(--gd-dark); border-radius: 999px; }
+.gd .gd-device .nav-link.active { background: var(--gd-primary); color: #fff !important; }
+.gd-phone-steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+.gd-phone-steps li { counter-increment: s; position: relative; padding: .9rem 1rem .9rem 3.4rem; background: #fff; border: 1px solid var(--gd-line); border-radius: 14px; margin-bottom: .7rem; }
+.gd-phone-steps li::before { content: counter(s); position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; background: var(--gd-primary); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.gd-key { display: inline-flex; align-items: center; gap: .3rem; padding: .05rem .5rem; border-radius: 6px; background: var(--gd-soft); border: 1px solid var(--gd-line); font-weight: 600; font-size: .9em; white-space: nowrap; }
+.gd-mock-bar { display: flex; justify-content: space-around; background: #fff; border: 1px solid var(--gd-line); border-radius: 14px; padding: .6rem .3rem; }
+.gd-mock-bar span { display: flex; flex-direction: column; align-items: center; font-size: .72rem; font-weight: 600; color: #5f7482; gap: .2rem; }
+.gd-mock-bar span i { font-size: 1.15rem; }
+.gd-mock-bar span.is-on { color: var(--gd-primary); }

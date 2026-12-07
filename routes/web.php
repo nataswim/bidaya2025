@@ -105,6 +105,8 @@ Route::get('/plans-inscription', [PublicController::class, 'pricing'])->name('pr
 Route::get('/guide-utilisation', [PublicController::class, 'guide'])->name('guide');
 Route::get('/guide-planification', [PublicController::class, 'guideplanif'])->name('guideplanif');
 Route::get('/guide-carnet', [PublicController::class, 'guidecarnet'])->name('guidecarnet');
+// Installer et utiliser l'application (page reliée au guide d'utilisation)
+Route::view('/application', 'public.application')->name('application');
 
 
 Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
