@@ -207,6 +207,7 @@ Route::get('/outils/planificateur-triathlon', [ToolController::class, 'triathlon
 Route::get('/outils/efficacite-technique-natation', [ToolController::class, 'swimmingEfficiency'])->name('tools.swimming-efficiency');
 Route::get('/outils/departs-bip', [ToolController::class, 'swimStartBeeps'])->name('tools.departs-bip');
 Route::get('/outils/departs-bip-avance', [ToolController::class, 'swimStartBeepsAdvanced'])->name('tools.departs-bip-avance');
+Route::get('/outils/calculateur-intervalles', [ToolController::class, 'intervalCalculator'])->name('tools.intervalles');
 
 // Routes outils par categories
 Route::get('/outils', [ToolController::class, 'index'])->name('tools.index');

@@ -291,6 +291,34 @@
                 </a>
             </div>
 
+            <!-- 9. Calculateur d'intervalles de départ -->
+            <div class="col-lg-6">
+                <a href="{{ route('tools.intervalles') }}" class="text-decoration-none">
+                    <div class="card h-100 shadow-lg border-0 bg-white hover-lift">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0 text-dark fw-bold">Intervalles de départ</h5>
+                                        <span class="badge bg-success ms-2">Nouveau</span>
+                                    </div>
+                                    <p class="card-text text-muted mb-3">
+                                        Votre allure VNC, la distance et la récupération voulue donnent le départ
+                                        arrondi aux 5 secondes, pour chaque zone d'entraînement.
+                                    </p>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <small class="text-primary fw-semibold">Acceder A l'outil →</small>
+                                        <div class="d-flex align-items-center text-muted">
+                                            <small>4 zones</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
         </div>
 
         <!-- Navigation -->

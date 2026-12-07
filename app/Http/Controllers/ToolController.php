@@ -103,6 +103,14 @@ public function swimmingEfficiency()
         return view('public.tools.departs-bip-avance');
     }
 
+    /**
+     * Calculateur d'intervalles de départ : allure VNC + distance + récupération -> départ arrondi aux 5 s
+     */
+    public function intervalCalculator()
+    {
+        return view('public.tools.calculateur-intervalles');
+    }
+
 public function healthBodyComposition()
 {
     return view('public.tools.categories.health-body-composition');

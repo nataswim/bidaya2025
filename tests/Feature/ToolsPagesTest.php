@@ -65,7 +65,7 @@ class ToolsPagesTest extends TestCase
 
     public function test_les_pages_outils_sont_en_noir_et_jaune_sans_icones(): void
     {
-        $routes = ['tools.index', 'tools.departs-bip', 'tools.departs-bip-avance', 'tools.category.health', 'tools.category.nutrition',
+        $routes = ['tools.index', 'tools.departs-bip', 'tools.departs-bip-avance', 'tools.intervalles', 'tools.category.health', 'tools.category.nutrition',
             'tools.category.cardiac', 'tools.category.swimming', 'tools.category.running',
             'tools.category.strength', 'tools.category.practical', 'tools.category.development'];
 
@@ -147,5 +147,22 @@ class ToolsPagesTest extends TestCase
         foreach (['tools.index', 'tools.category.swimming', 'tools.bmi', 'tools.chronometre'] as $name) {
             $this->get(route($name))->assertOk()->assertSee('Hassan EL HAOUAT 2013');
         }
+    }
+
+    public function test_le_calculateur_d_intervalles_s_affiche_et_est_reference(): void
+    {
+        $this->get('/outils/calculateur-intervalles')
+            ->assertOk()
+            ->assertSee('Calculateur d&#039;intervalles de départ', false)
+            ->assertSee('Allure VNC au 100 m')
+            ->assertSee('Repères de récupération')
+            ->assertSee('Exemples de séries avec votre allure')
+            ->assertSee('Questions fréquentes')
+            ->assertSee(route('tools.vnc'), false)
+            ->assertSee('class="tl-bar"', false)
+            ->assertSee('class="tl-footer"', false);
+
+        $this->get(route('tools.index'))->assertSee(route('tools.intervalles'), false);
+        $this->get(route('tools.category.swimming'))->assertSee(route('tools.intervalles'), false);
     }
 }

@@ -139,6 +139,7 @@ class SitemapService
             '/outils/efficacite-technique-natation',
             '/outils/departs-bip',
             '/outils/departs-bip-avance',
+            '/outils/calculateur-intervalles',
         ];
 
         foreach ($tools as $tool) {

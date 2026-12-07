@@ -290,6 +290,25 @@
                         </div>
                     </a>
                 </div>
+
+                <!-- Calculateur d'intervalles -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{{ route('tools.intervalles') }}" class="text-decoration-none">
+                        <div class="card h-100 shadow-sm border-0 hover-lift">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start mb-3">
+                                    <div class="flex-grow-1">
+                                        <h5 class="card-title text-dark mb-1">Intervalles de départ</h5>
+                                        <span class="badge bg-success small">Nouveau</span>
+                                    </div>
+                                </div>
+                                <p class="card-text text-muted small mb-0">
+                                    Allure VNC, distance et récupération : le départ à lire sur la pendule, par zone
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
             </div>
         </div>
 
