@@ -124,10 +124,18 @@ class CalendarController extends Controller
      */
     public function store(SaveEventRequest $request)
     {
-        $validated = $request->validated();
+        $validated = $this->withoutMeasureInputs($request->validated());
         $validated['color'] = Event::colorForType($validated['type']);
         $validated['user_id'] = auth()->id();
-        $validated['status'] = 'planned';
+
+        // Séance déjà réalisée : enregistrée directement comme terminée, avec son résultat
+        if ($request->boolean('already_done')) {
+            $validated['status'] = 'completed';
+        } else {
+            $validated['status'] = 'planned';
+            $validated = \Illuminate\Support\Arr::except($validated, SaveEventRequest::RESULT_FIELDS);
+        }
+        unset($validated['already_done']);
 
         try {
             $event = DB::transaction(function () use ($validated) {
@@ -335,7 +343,11 @@ class CalendarController extends Controller
      */
     public function update(SaveEventRequest $request, Event $event)
     {
-        $validated = $request->validated();
+        // La modification ne touche pas au résultat (il se saisit avec « Compléter »)
+        $validated = \Illuminate\Support\Arr::except(
+            $this->withoutMeasureInputs($request->validated()),
+            array_merge(SaveEventRequest::RESULT_FIELDS, ['already_done'])
+        );
         $validated['color'] = Event::colorForType($validated['type']);
 
         try {
@@ -376,7 +388,7 @@ class CalendarController extends Controller
      */
     public function complete(CompleteEventRequest $request, Event $event)
     {
-        $validated = $request->validated();
+        $validated = $this->withoutMeasureInputs($request->validated());
         $validated['status'] = 'completed';
 
         $event->update($validated);
@@ -548,5 +560,17 @@ class CalendarController extends Controller
                 'message' => config('app.debug') ? $e->getMessage() : 'Erreur serveur'
             ], 500);
         }
+    }
+
+    /**
+     * Retire les champs guidés (heures, minutes, valeur, unité) : seules les colonnes texte sont enregistrées
+     */
+    private function withoutMeasureInputs(array $validated): array
+    {
+        return array_filter(
+            $validated,
+            fn ($key) => !preg_match('/_(duration_h|duration_min|distance_value|distance_unit)$/', $key),
+            ARRAY_FILTER_USE_KEY
+        );
     }
 }

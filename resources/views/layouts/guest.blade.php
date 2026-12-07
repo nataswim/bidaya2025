@@ -19,6 +19,7 @@
     
     {{-- Favicon --}}
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    @include('layouts.partials.pwa-head')
     
     {{-- Preconnect fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">

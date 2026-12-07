@@ -26,6 +26,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>@yield('title') - Espace membre · {{ config('app.name') }}</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    @include('layouts.partials.pwa-head')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,6 +98,10 @@
             </nav>
 
             <div class="adm-sidebar-foot">
+                {{-- Affiché seulement quand le navigateur permet l'installation --}}
+                <button type="button" class="adm-nav-link" id="pwaInstall" hidden>
+                    <i class="fas fa-mobile-screen-button fa-fw" aria-hidden="true"></i><span>Installer l'application</span>
+                </button>
                 <a href="{{ route('home') }}" class="adm-nav-link" target="_blank" rel="noopener">
                     <i class="fas fa-globe fa-fw" aria-hidden="true"></i><span>Voir le site</span>
                 </a>
@@ -158,6 +163,25 @@
             </footer>
         </div>
     </div>
+
+    {{-- Bouton d'installation de l'application --}}
+    <script>
+        (function () {
+            const btn = document.getElementById('pwaInstall');
+            if (!btn) return;
+            const show = () => { if (window.nataswimInstallPrompt) btn.hidden = false; };
+            document.addEventListener('nataswim:installable', show);
+            show();
+            btn.addEventListener('click', async () => {
+                const prompt = window.nataswimInstallPrompt;
+                if (!prompt) return;
+                prompt.prompt();
+                await prompt.userChoice;
+                window.nataswimInstallPrompt = null;
+                btn.hidden = true;
+            });
+        })();
+    </script>
 
     {{-- Barre de navigation du bas sur téléphone --}}
     @include('layouts.partials.member-bottom-nav')

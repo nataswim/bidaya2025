@@ -16,3 +16,6 @@ Schedule::command('premium:expire')->dailyAt('03:10');
 
 // Mise à jour automatique du sitemap, chaque nuit
 Schedule::command('sitemap:auto')->dailyAt('04:20')->withoutOverlapping();
+
+// Rappel par e-mail avant la fin du Premium (15 jours puis 3 jours avant), chaque matin
+Schedule::command('premium:remind')->dailyAt('07:40');

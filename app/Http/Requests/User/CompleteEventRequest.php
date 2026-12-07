@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\User;
 
+use App\Http\Requests\User\Concerns\MergesTrainingMeasures;
 use App\Models\Event;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -10,6 +11,13 @@ use Illuminate\Foundation\Http\FormRequest;
  */
 class CompleteEventRequest extends FormRequest
 {
+    use MergesTrainingMeasures;
+
+    protected function prepareForValidation(): void
+    {
+        $this->mergeTrainingMeasures('actual');
+    }
+
     public function authorize(): bool
     {
         $user = $this->user();
@@ -36,6 +44,6 @@ class CompleteEventRequest extends FormRequest
             'actual_distance' => 'nullable|string|max:50',
             'weather_conditions' => 'nullable|in:sunny,cloudy,rainy,windy,cold,hot',
             'pain_discomfort' => 'nullable|string',
-        ];
+        ] + $this->trainingMeasureRules('actual');
     }
 }

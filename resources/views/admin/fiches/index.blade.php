@@ -455,12 +455,15 @@
                         <a href="{{ route('admin.fiches.create') }}" class="btn btn-primary">
                             <i class="fas fa-plus me-2"></i>Nouvelle fiche
                         </a>
+                        {{-- Catégories et sous-catégories : réservées aux administrateurs --}}
+                        @if(auth()->user()->hasRole('admin'))
                         <a href="{{ route('admin.fiches-categories.index') }}" class="btn btn-outline-primary">
                             <i class="fas fa-folder me-2"></i>Gérer les catégories
                         </a>
                         <a href="{{ route('admin.fiches-sous-categories.index') }}" class="btn btn-outline-info">
                             <i class="fas fa-layer-group me-2"></i>Gérer les sous-catégories
                         </a>
+                        @endif
                         @if($stats['featured'] > 0)
                             <a href="{{ route('admin.fiches.index', ['featured' => '1']) }}" class="btn btn-outline-warning">
                                 <i class="fas fa-star me-2"></i>Fiches vedettes ({{ $stats['featured'] }})

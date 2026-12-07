@@ -47,19 +47,10 @@
                         </div>
                     </div>
                     
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label class="form-label">Durée réelle</label>
-                            <input type="text" name="actual_duration" class="form-control" placeholder="Ex: 1h25">
-                            <small class="text-muted">Durée effective de l'activité</small>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Distance réelle</label>
-                            <input type="text" name="actual_distance" class="form-control" placeholder="Ex: 10.5 km">
-                            <small class="text-muted">Distance effective parcourue</small>
-                        </div>
+                    <div class="mb-3">
+                        @include('user.calendar.partials.measure-fields', ['prefix' => 'actual', 'label' => 'réelle'])
                     </div>
-                    
+
                     <!-- Conditions -->
                     <h6 class="mb-3 mt-4 text-info">━━━ CONDITIONS ━━━</h6>
                     

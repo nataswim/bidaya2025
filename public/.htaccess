@@ -79,3 +79,8 @@ deny from 1.186.0.0/16
 deny from 36.72.0.0/14
 deny from 103.20.200.0/22
 deny from 182.253.0.0/16
+
+# Application installable (PWA) : type du manifeste
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+</IfModule>

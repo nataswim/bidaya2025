@@ -144,24 +144,8 @@
                             @enderror
                         </div>
                         
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label class="form-label">Durée prévue</label>
-                                <input type="text" name="planned_duration" class="form-control @error('planned_duration') is-invalid @enderror" 
-                                       value="{{ old('planned_duration', $event->planned_duration) }}">
-                                @error('planned_duration')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Distance prévue</label>
-                                <input type="text" name="planned_distance" class="form-control @error('planned_distance') is-invalid @enderror" 
-                                       value="{{ old('planned_distance', $event->planned_distance) }}">
-                                @error('planned_distance')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                        </div>
+                        {{-- Durée et distance prévues (champs guidés) --}}
+                        @include('user.calendar.partials.measure-fields', ['prefix' => 'planned', 'label' => 'prévue', 'duration' => $event->planned_duration, 'distance' => $event->planned_distance])
                     </div>
                 </div>
 

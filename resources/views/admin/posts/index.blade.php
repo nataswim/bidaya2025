@@ -405,9 +405,12 @@
                         <a href="{{ route('admin.posts.create') }}" class="btn btn-primary">
                             <i class="fas fa-plus me-2"></i>Nouvel article
                         </a>
+                        {{-- Catégories : réservées aux administrateurs --}}
+                        @if(auth()->user()->hasRole('admin'))
                         <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-warning">
                             <i class="fas fa-folder me-2"></i>Gerer les categories
                         </a>
+                        @endif
                         <a href="{{ route('admin.posts.index', ['status' => 'draft']) }}" class="btn btn-outline-info">
                             <i class="fas fa-edit me-2"></i>Voir les brouillons ({{ $draftPosts }})
                         </a>

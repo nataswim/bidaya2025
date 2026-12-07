@@ -17,7 +17,7 @@
         <h1 class="h3 mb-1">Mes progrès</h1>
         <p class="text-muted mb-0">Calculés à partir des séances complétées dans votre calendrier ({{ \App\Services\TrainingProgressService::WEEKS }} dernières semaines).</p>
     </div>
-    <a href="{{ route('user.calendar.create') }}" class="btn btn-primary"><i class="fas fa-plus me-2" aria-hidden="true"></i>Enregistrer une séance</a>
+    <a href="{{ route('user.calendar.create', ['mode' => 'done']) }}" class="btn btn-primary"><i class="fas fa-plus me-2" aria-hidden="true"></i>Enregistrer une séance</a>
 </div>
 
 @if (! $stats['hasData'])

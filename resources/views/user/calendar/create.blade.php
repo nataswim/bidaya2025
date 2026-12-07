@@ -14,14 +14,27 @@
                 </ol>
             </nav>
             <h1 class="fw-bold mb-2">📅 Planifier une activité</h1>
-            <p class="text-muted">Organisez votre entraînement ou événement</p>
+            <p class="text-muted">Organisez votre entraînement, ou enregistrez une séance déjà faite</p>
         </div>
     </div>
 
     <div class="row">
         <div class="col-lg-8 mx-auto">
-            <form action="{{ route('user.calendar.store') }}" method="POST">
+            @php $alreadyDone = (bool) old('already_done', request('mode') === 'done'); @endphp
+            <form action="{{ route('user.calendar.store') }}" method="POST" id="eventCreateForm">
                 @csrf
+
+                {{-- Choix : planifier une séance à venir ou enregistrer une séance déjà réalisée --}}
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-3">
+                        <div class="btn-group w-100" role="group" aria-label="Type d'enregistrement">
+                            <input type="radio" class="btn-check" name="already_done" id="mode-plan" value="0" autocomplete="off" @checked(! $alreadyDone)>
+                            <label class="btn btn-outline-primary" for="mode-plan"><i class="fas fa-calendar-plus me-2" aria-hidden="true"></i>Planifier une séance</label>
+                            <input type="radio" class="btn-check" name="already_done" id="mode-done" value="1" autocomplete="off" @checked($alreadyDone)>
+                            <label class="btn btn-outline-primary" for="mode-done"><i class="fas fa-check-circle me-2" aria-hidden="true"></i>J'ai déjà fait cette séance</label>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- Pré-remplissage si lié à un contenu -->
                 @if(request('linkable_type') && request('linkable_id'))
@@ -172,30 +185,64 @@
                             @enderror
                         </div>
 
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label class="form-label">Durée prévue</label>
-                                <input type="text" name="planned_duration" class="form-control @error('planned_duration') is-invalid @enderror"
-                                    value="{{ old('planned_duration') }}"
-                                    placeholder="Ex: 1h30, 45min...">
-                                @error('planned_duration')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Distance prévue</label>
-                                <input type="text" name="planned_distance" class="form-control @error('planned_distance') is-invalid @enderror"
-                                    value="{{ old('planned_distance') }}"
-                                    placeholder="Ex: 10 km, 5000m...">
-                                @error('planned_distance')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                        </div>
+                        {{-- Durée et distance prévues (champs guidés) --}}
+                        @include('user.calendar.partials.measure-fields', ['prefix' => 'planned', 'label' => 'prévue'])
                     </div>
                 </div>
 
 
+
+                {{-- Résultat (seulement pour une séance déjà réalisée) --}}
+                <div class="card border-0 shadow-sm mb-4" id="done-fields" @if (! $alreadyDone) hidden @endif>
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-chart-line me-2" aria-hidden="true"></i>Résultat de la séance</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="effort_feeling">Ressenti de l'effort (1 à 10) <span class="text-danger">*</span></label>
+                                <select name="effort_feeling" id="effort_feeling" class="form-select @error('effort_feeling') is-invalid @enderror">
+                                    <option value="">Sélectionner</option>
+                                    @foreach ([1 => 'Très facile', 2 => 'Facile', 3 => 'Assez facile', 4 => 'Léger', 5 => 'Modéré', 6 => 'Un peu dur', 7 => 'Dur', 8 => 'Très dur', 9 => 'Extrêmement dur', 10 => 'Effort maximal'] as $note => $texte)
+                                        <option value="{{ $note }}" @selected((string) old('effort_feeling') === (string) $note)>{{ $note }} - {{ $texte }}</option>
+                                    @endforeach
+                                </select>
+                                @error('effort_feeling')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="objective_achieved">Objectif <span class="text-danger">*</span></label>
+                                <select name="objective_achieved" id="objective_achieved" class="form-select @error('objective_achieved') is-invalid @enderror">
+                                    <option value="">Sélectionner</option>
+                                    <option value="not_achieved" @selected(old('objective_achieved') === 'not_achieved')>❌ Non atteint</option>
+                                    <option value="achieved" @selected(old('objective_achieved') === 'achieved')>✅ Atteint</option>
+                                    <option value="exceeded" @selected(old('objective_achieved') === 'exceeded')>🎯 Dépassé</option>
+                                </select>
+                                @error('objective_achieved')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            @include('user.calendar.partials.measure-fields', ['prefix' => 'actual', 'label' => 'réelle'])
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="weather_conditions">Conditions météo</label>
+                                <select name="weather_conditions" id="weather_conditions" class="form-select">
+                                    <option value="">Sélectionner</option>
+                                    @foreach (['sunny' => '☀️ Ensoleillé', 'cloudy' => '☁️ Nuageux', 'rainy' => '🌧️ Pluie', 'windy' => '💨 Vent', 'cold' => '❄️ Froid', 'hot' => '🔥 Chaud'] as $value => $texte)
+                                        <option value="{{ $value }}" @selected(old('weather_conditions') === $value)>{{ $texte }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="pain_discomfort">Douleurs / gênes</label>
+                                <input type="text" name="pain_discomfort" id="pain_discomfort" class="form-control" value="{{ old('pain_discomfort') }}"
+                                       placeholder="Ex : légère gêne au genou droit">
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- Lier à un contenu (si pas déjà pré-rempli) -->
                 @if(!request('linkable_type'))
@@ -282,8 +329,8 @@
                             <a href="{{ route('user.calendar.index') }}" class="btn btn-outline-secondary">
                                 <i class="fas fa-arrow-left me-1"></i>Annuler
                             </a>
-                            <button type="submit" class="btn btn-primary btn-lg">
-                                <i class="fas fa-calendar-check me-2"></i>Planifier l'activité
+                            <button type="submit" class="btn btn-primary btn-lg" id="eventSubmit">
+                                <i class="fas fa-calendar-check me-2"></i><span>{{ $alreadyDone ? 'Enregistrer la séance' : 'Planifier l\'activité' }}</span>
                             </button>
                         </div>
                     </div>
@@ -318,4 +365,17 @@
 
 @push('scripts')
 <script src="{{ asset('js/calendar-create.js') }}"></script>
+<script>
+// Afficher le bloc « Résultat » quand la séance est déjà réalisée
+document.addEventListener('DOMContentLoaded', function () {
+    const done = document.getElementById('mode-done');
+    const block = document.getElementById('done-fields');
+    const label = document.querySelector('#eventSubmit span');
+    const refresh = () => {
+        block.hidden = !done.checked;
+        label.textContent = done.checked ? 'Enregistrer la séance' : "Planifier l'activité";
+    };
+    document.querySelectorAll('input[name="already_done"]').forEach(r => r.addEventListener('change', refresh));
+});
+</script>
 @endpush

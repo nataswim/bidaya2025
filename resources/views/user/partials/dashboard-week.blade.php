@@ -6,7 +6,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <h2 id="mbr-week" class="h5 mb-0"><i class="fas fa-calendar-week text-primary me-2" aria-hidden="true"></i>Ma semaine</h2>
                 <div class="d-flex flex-wrap gap-2">
-                    <a href="{{ route('user.calendar.create') }}" class="btn btn-primary btn-sm">
+                    <a href="{{ route('user.calendar.create', ['mode' => 'done']) }}" class="btn btn-primary btn-sm">
                         <i class="fas fa-plus me-1" aria-hidden="true"></i>Enregistrer une séance
                     </a>
                     <a href="{{ route('user.calendar.index') }}" class="btn btn-outline-primary btn-sm">Mon calendrier</a>

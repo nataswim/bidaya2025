@@ -258,8 +258,8 @@ Route::middleware(['auth'])->prefix('user')->name('user.')->group(function () {
     Route::get('/dashboard', \App\Http\Controllers\User\DashboardController::class)->name('dashboard');
     // Mes progrès (statistiques du calendrier)
     Route::get('/progres', [\App\Http\Controllers\User\ProgressController::class, 'index'])->name('progress');
-    Route::view('/', 'user.index')->name('index');
-    Route::view('/show', 'user.show')->name('show');
+    // Ancienne page de liste (vide) : redirige vers le tableau de bord
+    Route::redirect('/', '/user/dashboard')->name('index');
     Route::view('profile/edit', 'user.profile.edit')->name('profile.edit');
     
     // NOUVELLE ROUTE pour traiter la mise A jour du profil
@@ -382,6 +382,9 @@ Route::prefix('admin')->middleware(['auth'])->name('admin.')->group(function () 
 Route::patch('users/{user}/update-role', [UserController::class, 'updateRole'])->name('users.update-role');
     // Suppression de plusieurs comptes en une fois
     Route::post('users/bulk-destroy', [UserController::class, 'bulkDestroy'])->name('users.bulk-destroy');
+    // Premiums qui expirent (relances)
+    Route::get('premiums-expiring', [\App\Http\Controllers\Admin\ExpiringPremiumController::class, 'index'])->name('premiums.expiring');
+    Route::post('premiums-expiring/{user}/remind', [\App\Http\Controllers\Admin\ExpiringPremiumController::class, 'remind'])->name('premiums.remind');
 
     Route::get('profile', [AdminProfileController::class, 'show'])->name('profile.show');
     Route::get('profile/edit', [AdminProfileController::class, 'edit'])->name('profile.edit');
