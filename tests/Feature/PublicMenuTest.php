@@ -84,4 +84,22 @@ class PublicMenuTest extends TestCase
             ->assertSee('Se déconnecter')
             ->assertDontSee('Créer un compte</a>', false);
     }
+
+    public function test_icone_water_pour_les_rubriques_et_dossier_dans_les_sous_menus(): void
+    {
+        $html = $this->get(route('home'))->assertOk()->getContent();
+
+        // Les 8 rubriques ont l'icône « water », et plus aucune des anciennes icônes
+        $this->assertSame(8, substr_count($html, '<i class="fas fa-water me-1"'));
+        foreach (['fa-newspaper', 'fa-file-lines', 'fa-circle-play', 'fa-person-swimming', 'fa-calculator', 'fa-graduation-cap'] as $old) {
+            $this->assertStringNotContainsString('fas '.$old.' me-1', $html);
+        }
+
+        // Chaque élément de sous-menu commence par un dossier vide gris clair (8 catégories d'outils au moins)
+        $this->assertGreaterThanOrEqual(8, substr_count($html, '<i class="far fa-folder pm-folder"'));
+        $this->assertStringContainsString('<i class="far fa-folder pm-folder" aria-hidden="true"></i>Santé &amp; composition corporelle', $html);
+
+        // Texte noir au repos, couleur de la rubrique au survol / page active
+        $this->assertStringContainsString('color: #000 !important', $html);
+    }
 }

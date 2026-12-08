@@ -41,7 +41,7 @@
                     <li class="nav-item pm-item {{ $section['items'] ? 'dropdown' : '' }}" style="--pm-bg: {{ $section['colors'][0] }}; --pm-fg: {{ $section['colors'][1] }};">
                             <a class="nav-link pm-link {{ $isActive ? 'active' : '' }}" href="{{ route($section['route']) }}"
                                @if ($isActive) aria-current="page" @endif>
-                                <i class="fas {{ $section['icon'] }} me-1" aria-hidden="true"></i>{{ $section['label'] }}
+                                <i class="fas fa-water me-1" aria-hidden="true"></i>{{ $section['label'] }}
                             </a>
                             @if ($section['items'])
                                 <button type="button" class="btn pm-caret" data-bs-toggle="dropdown" data-bs-display="static"
@@ -52,7 +52,7 @@
                         @if ($section['items'])
                             <ul class="dropdown-menu pm-menu {{ count($section['items']) > 8 ? 'pm-menu--wide' : '' }}">
                                 @foreach ($section['items'] as [$name, $url])
-                                    <li><a class="dropdown-item" href="{{ $url }}">{{ $name }}</a></li>
+                                    <li><a class="dropdown-item" href="{{ $url }}"><i class="far fa-folder pm-folder" aria-hidden="true"></i>{{ $name }}</a></li>
                                 @endforeach
                             </ul>
                         @endif
@@ -131,16 +131,21 @@
     /* ========== MENU PRINCIPAL (rubriques + catégories) ========== */
     .pm-nav { gap: .15rem; align-items: center; }
     .pm-item { display: flex; align-items: center; flex-wrap: wrap; position: relative; }
-    /* Chaque rubrique a sa couleur claire (--pm-bg) et sa couleur de texte (--pm-fg), définies dans App\Support\PublicMenu */
+    /* Chaque rubrique a sa couleur claire (--pm-bg) et sa couleur de texte (--pm-fg), définies dans App\Support\PublicMenu.
+       Texte noir au repos ; couleur de la rubrique au survol, à l'ouverture du sous-menu et sur la page active. */
     .pm-item { background: var(--pm-bg); border-radius: 10px; padding-right: .1rem; }
-    .pm-link { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: .3rem; font-weight: 600; color: var(--pm-fg) !important; min-height: 50px; padding: .75rem .65rem !important; border-radius: 10px; white-space: nowrap; }
-    .pm-link:hover, .pm-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-    .pm-link.active { background: var(--pm-fg); color: #fff !important; }
-    .pm-caret { padding: .25rem .35rem; color: var(--pm-fg); border: 0; font-size: .7rem; line-height: 1; border-radius: 6px; }
+    .pm-link { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: .3rem; font-weight: 600; color: #000 !important; min-height: 50px; padding: .75rem .65rem !important; border-radius: 10px; white-space: nowrap; transition: color .15s; }
+    .pm-link:hover, .pm-link:focus-visible, .pm-item:hover > .pm-link, .pm-item:has(.pm-caret.show) > .pm-link { color: var(--pm-fg) !important; text-decoration: underline; text-underline-offset: 3px; }
+    .pm-link.active { color: var(--pm-fg) !important; box-shadow: inset 0 -3px 0 var(--pm-fg); }
+    .pm-caret { padding: .25rem .35rem; color: #000; border: 0; font-size: .7rem; line-height: 1; border-radius: 6px; }
+    .pm-item:hover > .pm-caret, .pm-link.active ~ .pm-caret { color: var(--pm-fg); }
     .pm-caret:hover, .pm-caret:focus-visible, .pm-caret.show { background: rgba(255, 255, 255, .7); color: var(--pm-fg); }
     /* Sous-menu dans la couleur de sa rubrique */
     .pm-menu { background: var(--pm-bg); border: 0; border-top: 4px solid var(--pm-fg); border-radius: 12px; box-shadow: 0 12px 28px rgba(9, 59, 77, .18); padding: .4rem; max-height: 70vh; overflow-y: auto; min-width: 230px; }
     .pm-menu .dropdown-item { border-radius: 8px; padding: .45rem .7rem; color: #1f2d3d; white-space: normal; }
+    .pm-menu .dropdown-item { display: flex; align-items: baseline; }  /* le texte long reste aligné après le dossier */
+    .pm-folder { color: #adb5bd; margin-right: .5rem; flex: none; }     /* dossier vide gris clair devant chaque catégorie */
+    .pm-menu .dropdown-item:hover .pm-folder, .pm-menu .dropdown-item:focus .pm-folder { color: var(--pm-fg); }
     .pm-menu .dropdown-item:hover, .pm-menu .dropdown-item:focus { background: #fff; color: var(--pm-fg); }
     /* Compte : sous le menu (ordinateur) et à côté du ☰ (téléphone) */
 /* Barre sous le menu : recherche + Connexion (vert) + Créer un compte (jaune) */
