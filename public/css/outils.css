@@ -59,22 +59,10 @@
 .tl-theme .hover-lift:hover { box-shadow: 0 0 0 3px var(--tl-yellow), 0 .5rem 1rem rgba(0, 0, 0, .12) !important; }
 .tl-theme a .card-title { color: var(--tl-black) !important; }
 
-/* ---------- Catégories en haut de /outils : alternance noir / jaune ---------- */
-.tl-cats { background: #fff; border-bottom: 1px solid #e5e7eb; }
-.tl-cat {
-    display: inline-block; font-weight: 600; font-size: .95rem;
-    padding: .55rem 1.1rem; border-radius: 999px; text-decoration: none;
-    border: 2px solid var(--tl-black); transition: background .15s, color .15s;
-}
-.tl-cat--dark { background: var(--tl-black); color: var(--tl-yellow); }
-.tl-cat--yellow { background: var(--tl-yellow); color: var(--tl-black); }
-.tl-cat--dark:is(:hover, :focus-visible) { background: var(--tl-yellow); color: var(--tl-black); }
-.tl-cat--yellow:is(:hover, :focus-visible) { background: var(--tl-black); color: var(--tl-yellow); }
 
 /* ---------- Fond foncé #194148 : /outils, catégories et toutes les pages d'outils (body.tl-dark-page) ---------- */
 body.tl-dark-page { background-color: #194148 !important; }
 body.tl-dark-page main section.bg-light { background-color: #194148 !important; }
-body.tl-dark-page .tl-cats { background: transparent; border-bottom: 0; }
 
 /* Textes posés directement sur le fond foncé : titres en jaune, textes clairs.
    Rien ne change dans les cartes, encadrés, tableaux, boîtes blanches et bandeaux de titre. */

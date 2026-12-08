@@ -36,22 +36,23 @@ class ToolsPagesTest extends TestCase
         }
     }
 
-    public function test_la_page_outils_a_la_fine_barre_et_liste_les_categories_en_couleurs(): void
+    public function test_la_page_outils_ne_liste_que_les_categories(): void
     {
         $response = $this->get(route('tools.index'))
             ->assertOk()
             ->assertDontSee('id="navbarNav"', false)
             ->assertSee('class="tl-bar"', false)
             ->assertDontSee('<video', false)
-            ->assertSee(route('tools.departs-bip'), false);
+            ->assertDontSee('tl-cats', false)                       // plus de pastilles en haut
+            ->assertDontSee('Section Outils Individuels', false);    // plus de liste d'outils un par un
 
+        // Les 8 catégories, et aucun lien direct vers un outil
         foreach (PublicMenu::TOOL_CATEGORIES as [$label, $routeName]) {
             $response->assertSee(route($routeName), false);
         }
-        // Pastilles alternées noir / jaune
-        $html = $response->getContent();
-        $this->assertSame(4, substr_count($html, 'class="tl-cat tl-cat--dark"'));
-        $this->assertSame(4, substr_count($html, 'class="tl-cat tl-cat--yellow"'));
+        foreach (['tools.bmi', 'tools.vnc', 'tools.departs-bip', 'tools.departs-bip-avance', 'tools.intervalles'] as $tool) {
+            $response->assertDontSee('href="'.route($tool).'"', false);
+        }
     }
 
     /** Contenu de la page (hors en-tête, pied de page et barre du bas) */
@@ -97,7 +98,6 @@ class ToolsPagesTest extends TestCase
             ->assertSee('class="tl-bar"', false)
             ->assertDontSee('id="navbarNav"', false);
 
-        $this->get(route('tools.index'))->assertSee(route('tools.departs-bip-avance'), false);
         $this->get(route('tools.category.swimming'))->assertSee(route('tools.departs-bip-avance'), false);
     }
 
@@ -162,7 +162,6 @@ class ToolsPagesTest extends TestCase
             ->assertSee('class="tl-bar"', false)
             ->assertSee('class="tl-footer"', false);
 
-        $this->get(route('tools.index'))->assertSee(route('tools.intervalles'), false);
         $this->get(route('tools.category.swimming'))->assertSee(route('tools.intervalles'), false);
     }
 
