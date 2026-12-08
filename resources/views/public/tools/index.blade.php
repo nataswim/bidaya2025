@@ -257,6 +257,25 @@
                 </a>
             </div>
 
+            <!-- 9. Annuaire de liens -->
+            <div class="col-12">
+                <a href="{{ route('directory.index') }}" class="text-decoration-none">
+                    <div class="card h-100 shadow-lg border-0 bg-white hover-lift category-card">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-1">Annuaire de liens utiles</h4>
+                            <p class="mb-0 opacity-75">Sites sélectionnés et notés par Nataswim</p>
+                        </div>
+                        <div class="card-body p-4">
+                            <p class="card-text text-muted mb-3">
+                                Technique de nage, entraînement, préparation physique, recherche, coaching, logiciels,
+                                fédérations, médias et matériel : les meilleures adresses, classées par thème.
+                            </p>
+                            <span class="text-info fw-bold">Ouvrir l'annuaire →</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
         </div>
 
     </div>

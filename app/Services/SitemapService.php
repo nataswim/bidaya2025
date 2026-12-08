@@ -140,6 +140,7 @@ class SitemapService
             '/outils/departs-bip',
             '/outils/departs-bip-avance',
             '/outils/calculateur-intervalles',
+            '/outils/annuaire',
         ];
 
         foreach ($tools as $tool) {
@@ -177,6 +178,38 @@ class SitemapService
         $count += $this->addPlansUrls();
         $count += $this->addExercicesUrls();
         $count += $this->addWorkoutsUrls();
+        $count += $this->addDirectoryUrls();
+
+        return $count;
+    }
+
+    /**
+     * Annuaire de liens : pages des catégories actives
+     */
+    private function addDirectoryUrls(): int
+    {
+        $count = 0;
+
+        try {
+            foreach (\App\Models\DirectoryCategory::active()->get() as $category) {
+                SitemapUrl::updateOrCreate(
+                    ['url' => route('directory.category', $category)],
+                    [
+                        'type' => 'dynamic',
+                        'source' => 'directory_categories',
+                        'source_id' => $category->id,
+                        'priority' => 0.5,
+                        'changefreq' => 'monthly',
+                        'is_approved' => false,
+                        'is_active' => true,
+                        'last_modified' => $category->updated_at,
+                    ]
+                );
+                $count++;
+            }
+        } catch (\Exception $e) {
+            Log::warning('Failed to add directory categories: ' . $e->getMessage());
+        }
 
         return $count;
     }

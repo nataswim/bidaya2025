@@ -49,7 +49,7 @@ class PublicMenu
             ['label' => 'Entraînements', 'colors' => ['#e3f6f9', '#00737f'], 'route' => 'public.workouts.index', 'active' => ['public.workouts.*'], 'items' => $categories['workouts']],
             ['label' => 'Ressources', 'colors' => ['#fff3dc', '#975500'], 'route' => 'ebook.index', 'active' => ['ebook.*'], 'items' => $categories['downloads']],
             ['label' => 'Musculation', 'colors' => ['#f1ebfb', '#6a3fb5'], 'route' => 'exercices.index', 'active' => ['exercices.*'], 'items' => $categories['exercices']],
-            ['label' => 'Outils', 'colors' => ['#fdebf7', '#9c2276'], 'route' => 'tools.index', 'active' => ['tools.*'], 'items' => self::tools()],
+            ['label' => 'Outils', 'colors' => ['#fdebf7', '#9c2276'], 'route' => 'tools.index', 'active' => ['tools.*', 'directory.*'], 'items' => self::tools()],
             ['label' => 'Veille', 'colors' => ['#eef4e0', '#4b6614'], 'route' => 'public.catalogue.index', 'active' => ['public.catalogue.*'], 'items' => $categories['catalogue']],
         ];
     }
@@ -84,9 +84,11 @@ class PublicMenu
         ];
     }
 
+    /** Sous-menu Outils : les 8 catégories d'outils, puis l'annuaire de liens (sans sous-menu propre) */
     private static function tools(): array
     {
         return collect(self::TOOL_CATEGORIES)
+            ->push(['Annuaire de liens', 'directory.index'])
             ->filter(fn ($t) => Route::has($t[1]))
             ->map(fn ($t) => [$t[0], route($t[1])])
             ->values()->all();

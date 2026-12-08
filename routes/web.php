@@ -209,6 +209,15 @@ Route::get('/outils/departs-bip', [ToolController::class, 'swimStartBeeps'])->na
 Route::get('/outils/departs-bip-avance', [ToolController::class, 'swimStartBeepsAdvanced'])->name('tools.departs-bip-avance');
 Route::get('/outils/calculateur-intervalles', [ToolController::class, 'intervalCalculator'])->name('tools.intervalles');
 
+// Annuaire de liens utiles (ouvert à tous ; proposer un lien : membres connectés, validation par un admin)
+Route::prefix('outils/annuaire')->name('directory.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\DirectoryController::class, 'index'])->name('index');
+    Route::get('/proposer', [\App\Http\Controllers\DirectoryController::class, 'create'])->name('create');
+    Route::post('/proposer', [\App\Http\Controllers\DirectoryController::class, 'store'])->middleware(['auth', 'throttle:10,60'])->name('store');
+    Route::get('/lien/{link}', [\App\Http\Controllers\DirectoryController::class, 'go'])->whereNumber('link')->name('go');
+    Route::get('/{category}', [\App\Http\Controllers\DirectoryController::class, 'category'])->name('category');
+});
+
 // Routes outils par categories
 Route::get('/outils', [ToolController::class, 'index'])->name('tools.index');
 Route::get('/outils/categorie/sante-composition-corporelle', [ToolController::class, 'healthBodyComposition'])->name('tools.category.health');
@@ -398,6 +407,13 @@ Route::patch('users/{user}/update-role', [UserController::class, 'updateRole'])-
     Route::get('app-notifications', [\App\Http\Controllers\Admin\AppNotificationController::class, 'index'])->name('app-notifications.index');
     Route::post('app-notifications', [\App\Http\Controllers\Admin\AppNotificationController::class, 'store'])->name('app-notifications.store');
     Route::get('app-notifications/users', [\App\Http\Controllers\Admin\AppNotificationController::class, 'searchUsers'])->name('app-notifications.users');
+    // Annuaire de liens (administrateurs)
+    Route::resource('directory-categories', \App\Http\Controllers\Admin\DirectoryCategoryController::class)->except('show');
+    Route::resource('directory-subcategories', \App\Http\Controllers\Admin\DirectorySubcategoryController::class)->except('show');
+    Route::post('directory-links/{directory_link}/approve', [\App\Http\Controllers\Admin\DirectoryLinkController::class, 'approve'])->name('directory-links.approve');
+    Route::patch('directory-links/{directory_link}/stars', [\App\Http\Controllers\Admin\DirectoryLinkController::class, 'stars'])->name('directory-links.stars');
+    Route::post('directory-links/{directory_link}/icon', [\App\Http\Controllers\Admin\DirectoryLinkController::class, 'refreshIcon'])->name('directory-links.icon');
+    Route::resource('directory-links', \App\Http\Controllers\Admin\DirectoryLinkController::class)->except('show');
 
     Route::get('profile', [AdminProfileController::class, 'show'])->name('profile.show');
     Route::get('profile/edit', [AdminProfileController::class, 'edit'])->name('profile.edit');

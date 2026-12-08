@@ -1,0 +1,40 @@
+/* Annuaire de liens utiles (pages publiques) */
+.dir-toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; }
+.dir-search { max-width: 420px; flex: 1 1 260px; }
+.dir-propose { font-weight: 700; border-radius: 10px; padding: .55rem 1rem; background: #ffc107; color: #3d2c00; border: 0; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }
+.dir-propose:hover, .dir-propose:focus-visible { background: #e0a800; color: #3d2c00; }
+.dir-propose small { font-weight: 500; opacity: .8; }
+
+/* Cartes de catégories */
+.dir-cat { background: #fff; border-radius: 14px; border-top: 4px solid #00acc0; box-shadow: 0 4px 16px rgba(9, 59, 77, .08); height: 100%; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+.dir-cat:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(9, 59, 77, .14); }
+.dir-cat__body { padding: 1.1rem 1.25rem; flex: 1; }
+.dir-cat__title { font-size: 1.15rem; font-weight: 700; margin-bottom: .35rem; }
+.dir-cat__title a { color: #0b2a33; text-decoration: none; }
+.dir-cat__title a::after { content: ""; position: absolute; inset: 0; } /* toute la carte est cliquable */
+.dir-cat { position: relative; }
+.dir-cat__desc { color: #5f7482; font-size: .92rem; margin-bottom: .75rem; }
+.dir-cat__subs { list-style: none; padding: 0; margin: 0; font-size: .88rem; color: #33475b; }
+.dir-cat__subs li { display: flex; justify-content: space-between; gap: .5rem; padding: .2rem 0; border-bottom: 1px dashed #e5edf2; }
+.dir-cat__foot { padding: .6rem 1.25rem; background: #f3f9fb; border-radius: 0 0 14px 14px; font-weight: 600; color: #006170; font-size: .9rem; }
+
+/* Liens */
+.dir-sub { margin-bottom: 2rem; }
+.dir-sub__title { font-size: 1.15rem; font-weight: 700; color: #0b2a33; border-left: 4px solid #00acc0; padding-left: .6rem; margin-bottom: 1rem; }
+.dir-link { background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(9, 59, 77, .07); padding: .9rem 1rem; height: 100%; display: flex; gap: .8rem; position: relative; transition: box-shadow .15s, transform .15s; }
+.dir-link:hover { box-shadow: 0 8px 20px rgba(9, 59, 77, .14); transform: translateY(-1px); }
+.dir-link__icon { width: 36px; height: 36px; border-radius: 8px; flex: none; object-fit: contain; background: #f3f6f8; }
+.dir-link__icon--default { display: inline-flex; align-items: center; justify-content: center; color: #8aa0ad; font-size: 1.1rem; }
+.dir-link__title { font-weight: 700; color: #0b2a33; text-decoration: none; line-height: 1.25; }
+.dir-link__title::after { content: ""; position: absolute; inset: 0; }  /* toute la carte est cliquable */
+.dir-link__title:hover { color: #0173b4; text-decoration: underline; }
+.dir-link__domain { font-size: .8rem; color: #0173b4; }
+.dir-link__desc { font-size: .88rem; color: #4a5a66; margin: .3rem 0 .35rem; }
+
+/* Étoiles */
+.dir-stars { letter-spacing: 1px; font-size: .95rem; white-space: nowrap; }
+.dir-stars .on { color: #f5b301; }
+.dir-stars .off { color: #d5dde3; }
+
+.dir-others a { display: inline-block; margin: 0 .4rem .5rem 0; padding: .35rem .8rem; border-radius: 999px; background: #e3f6f9; color: #006170; text-decoration: none; font-weight: 600; font-size: .88rem; }
+.dir-others a:hover { background: #00acc0; color: #fff; }

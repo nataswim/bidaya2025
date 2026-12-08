@@ -1,0 +1,463 @@
+{
+  "categories": [
+    {
+      "name": "Technique de Nage & Biomécanique",
+      "description": "Sites spécialisés dans l'apprentissage moteur, l'efficacité du geste et la correction technique.",
+      "subcategories": [
+        {
+          "name": "Portails de technique générale",
+          "links": [
+            {
+              "title": "Swim Smooth",
+              "url": "https://swimsmooth.com",
+              "description": "Référence mondiale sur la biomécanique du crawl et les profils de nageurs."
+            },
+            {
+              "title": "Effortless Swimming",
+              "url": "https://effortlessswimming.com",
+              "description": "Guides techniques approfondis, analyses de nage et éducatifs."
+            },
+            {
+              "title": "Mon Coach de Natation",
+              "url": "https://moncoachdenatation.fr",
+              "description": "Site francophone axé sur l'apprentissage et le perfectionnement technique du crawl."
+            }
+          ]
+        },
+        {
+          "name": "Banques d'éducatifs & Pédagogie aquatique",
+          "links": [
+            {
+              "title": "Apprendre à nager - Université de Rennes",
+              "url": "https://apprendre-a-nager.univ-rennes1.fr",
+              "description": "Ressource universitaire francophone sur la pédagogie et l'apprentissage des 4 nages."
+            },
+            {
+              "title": "Swim England - Learn to Swim",
+              "url": "https://swimming.org/learntoswim",
+              "description": "Référentiel pédagogique complet pour l'enseignement de la natation."
+            }
+          ]
+        },
+        {
+          "name": "Plateformes d'analyse vidéo & Biomécanique",
+          "links": [
+            {
+              "title": "The Race Club",
+              "url": "https://theraceclub.com",
+              "description": "Centre d'entraînement et d'analyse biomécanique de haut niveau fondé par Gary Hall Sr."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Entraînement, Séances & Planification",
+      "description": "Sites proposant des programmes structurés, des séances types et de la méthodologie d'entraînement.",
+      "subcategories": [
+        {
+          "name": "Plateformes de séances & Programmes",
+          "links": [
+            {
+              "title": "Nataswim",
+              "url": "https://nataswim.fr",
+              "description": "Base de données francophone de séances, microcycles, exercices et calculateurs d'allure."
+            },
+            {
+              "title": "Arena Swim",
+              "url": "https://arenaswim.com",
+              "description": "Bibliothèque gratuite de séances classées par objectif (vitesse, endurance, technique)."
+            },
+            {
+              "title": "U.S. Masters Swimming - Workouts",
+              "url": "https://usms.org/workouts",
+              "description": "Vaste archive de séances détaillées mises à jour régulièrement."
+            }
+          ]
+        },
+        {
+          "name": "Portails Eau Libre & Triathlon",
+          "links": [
+            {
+              "title": "World Open Water Swimming Association",
+              "url": "https://openwaterswimming.com",
+              "description": "Portail de référence sur la nage en eau libre."
+            },
+            {
+              "title": "Triathlete - Swim",
+              "url": "https://triathlete.com/training/swim",
+              "description": "Ressources dédiées à l'entraînement natation pour triathlètes."
+            }
+          ]
+        },
+        {
+          "name": "Sites pour Nageurs Maîtres (Masters)",
+          "links": [
+            {
+              "title": "FFN - Natation Maîtres",
+              "url": "https://ffnatation.fr",
+              "description": "Actualités, grilles de temps et compétitions masters en France."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Préparation Physique & Santé du Nageur",
+      "description": "Sites dédiés au travail à sec (dryland), à la prévention des blessures et à la récupération.",
+      "subcategories": [
+        {
+          "name": "Préparation Physique (Dryland)",
+          "links": [
+            {
+              "title": "Surge Strength",
+              "url": "https://surgestrength.com",
+              "description": "Site exclusivement dédié à la préparation physique à sec pour les nageurs et entraîneurs."
+            },
+            {
+              "title": "Sci-Sport",
+              "url": "https://sci-sport.com",
+              "description": "Site francophone de référence sur la préparation physique et la physiologie appliquée (avec de nombreux dossiers natation)."
+            }
+          ]
+        },
+        {
+          "name": "Kinésithérapie, Prévention & Médecine du sport",
+          "links": [
+            {
+              "title": "Swimming Science",
+              "url": "https://swimmingscience.net",
+              "description": "Site du Dr. John Mullen (kinésithérapeute du sport) sur la prévention des blessures (épaule du nageur) et la réathlétisation."
+            },
+            {
+              "title": "IRBMS",
+              "url": "https://irbms.com",
+              "description": "Institut de Recherche du Bien-être, de la Médecine et du Sport Santé (fiches médicales sur la natation)."
+            }
+          ]
+        },
+        {
+          "name": "Nutrition sportive",
+          "links": [
+            {
+              "title": "MySportScience",
+              "url": "https://mysportscience.com",
+              "description": "Vulgarisation scientifique de référence sur la nutrition des sports d'endurance par Asker Jeukendrup."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Portails Sciences du Sport & Recherche",
+      "description": "Sites académiques, revues spécialisées et centres de recherche.",
+      "subcategories": [
+        {
+          "name": "Revues scientifiques & Bases de données",
+          "links": [
+            {
+              "title": "The Journal of Swimming Research",
+              "url": "https://swimmingcoach.org",
+              "description": "Revue scientifique officielle dédiée à la recherche en natation."
+            },
+            {
+              "title": "PubMed",
+              "url": "https://pubmed.ncbi.nlm.nih.gov",
+              "description": "Base de données biomédicale mondiale (indispensable pour les études sur la physiologie aquatique)."
+            },
+            {
+              "title": "Journal of Sports Sciences",
+              "url": "https://tandfonline.com",
+              "description": "Revue académique publiant régulièrement des études en biomécanique de la natation."
+            }
+          ]
+        },
+        {
+          "name": "Archives & Bulletins scientifiques",
+          "links": [
+            {
+              "title": "Swimming Science Bulletin",
+              "url": "https://coachsci.sdsu.edu/swim/bullets/table.htm",
+              "description": "Archive historique et scientifique monumentale sur l'entraînement et l'USRPT par le Dr. Brent Rushall."
+            }
+          ]
+        },
+        {
+          "name": "Laboratoires & Instituts de recherche",
+          "links": [
+            {
+              "title": "INSEP",
+              "url": "https://insep.fr",
+              "description": "Publications et travaux de recherche de l'Institut National du Sport, de l'Expertise et de la Performance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Coaching, Formation & Préparation Mentale",
+      "description": "Ressources professionnelles pour les entraîneurs, éducateurs et préparateurs mentaux.",
+      "subcategories": [
+        {
+          "name": "Associations & Syndicats d'entraîneurs",
+          "links": [
+            {
+              "title": "ASCA - American Swimming Coaches Association",
+              "url": "https://swimmingcoach.org",
+              "description": "Plus grande association mondiale d'entraîneurs de natation."
+            },
+            {
+              "title": "AFEN",
+              "url": "https://afen.fr",
+              "description": "Association Française des Entraîneurs de Natation."
+            }
+          ]
+        },
+        {
+          "name": "Organismes de formation & Diplômes",
+          "links": [
+            {
+              "title": "INFAN",
+              "url": "https://ffnatation.fr",
+              "description": "Institut National de Formation des Activités de la Natation (diplômes fédéraux et professionnels)."
+            },
+            {
+              "title": "Ministère des Sports - Portail des métiers",
+              "url": "https://sports.gouv.fr",
+              "description": "Fiches officielles des diplômes d'État (BPJEPS AAN, DEJEPS, DESJEPS)."
+            }
+          ]
+        },
+        {
+          "name": "Préparation mentale & Psychologie du sport",
+          "links": [
+            {
+              "title": "BelievePerform",
+              "url": "https://believeperform.com",
+              "description": "Ressources visuelles et articles sur la psychologie de la performance sportive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Logiciels, Applications & Outils Web",
+      "description": "Outils numériques d'analyse, de planification et de gestion.",
+      "subcategories": [
+        {
+          "name": "Logiciels d'analyse vidéo",
+          "links": [
+            {
+              "title": "Kinovea",
+              "url": "https://kinovea.org",
+              "description": "Logiciel open-source et gratuit d'analyse vidéo et de mesure d'angles très utilisé au bord des bassins."
+            },
+            {
+              "title": "Dartfish",
+              "url": "https://dartfish.com",
+              "description": "Solution professionnelle d'analyse vidéo du mouvement utilisée par les fédérations."
+            },
+            {
+              "title": "Onform",
+              "url": "https://onform.com",
+              "description": "Application mobile de coaching vidéo et de comparaison côte à côte."
+            }
+          ]
+        },
+        {
+          "name": "Applications de suivi d'entraînement",
+          "links": [
+            {
+              "title": "MySwimPro",
+              "url": "https://myswimpro.com",
+              "description": "Application populaire de plans d'entraînement et de suivi sur montre connectée."
+            },
+            {
+              "title": "Commit Swimming",
+              "url": "https://commitswimming.com",
+              "description": "Logiciel de rédaction et d'analyse de séances conçu pour les entraîneurs."
+            }
+          ]
+        },
+        {
+          "name": "Gestion de club & Résultats",
+          "links": [
+            {
+              "title": "FFN ExtraNat",
+              "url": "https://ffn.extranat.fr",
+              "description": "Portail officiel des résultats, classements, records et engagements en France."
+            },
+            {
+              "title": "SwimCloud",
+              "url": "https://swimcloud.com",
+              "description": "Base de données mondiale de résultats, classements et statistiques de nageurs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sites Institutionnels & Fédérations",
+      "description": "Les instances officielles régissant la natation.",
+      "subcategories": [
+        {
+          "name": "Fédérations internationales",
+          "links": [
+            {
+              "title": "World Aquatics",
+              "url": "https://worldaquatics.com",
+              "description": "Fédération internationale de natation (règlements, records du monde, compétitions)."
+            },
+            {
+              "title": "European Aquatics",
+              "url": "https://len.eu",
+              "description": "Ligue Européenne de Natation."
+            }
+          ]
+        },
+        {
+          "name": "Fédérations nationales francophones",
+          "links": [
+            {
+              "title": "Fédération Française de Natation",
+              "url": "https://ffnatation.fr",
+              "description": null
+            },
+            {
+              "title": "Fédération Francophone Belge de Natation",
+              "url": "https://ffbn.be",
+              "description": null
+            },
+            {
+              "title": "Swiss Aquatics",
+              "url": "https://swiss-aquatics.ch",
+              "description": null
+            },
+            {
+              "title": "Natation Canada",
+              "url": "https://swimming.ca",
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "Fédérations nationales de référence",
+          "links": [
+            {
+              "title": "USA Swimming",
+              "url": "https://usaswimming.org",
+              "description": null
+            },
+            {
+              "title": "Swimming Australia",
+              "url": "https://swimming.org.au",
+              "description": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Médias, Podcasts & Chaînes Vidéo",
+      "description": "Les sites d'information, webzines et créateurs de contenu spécialisés.",
+      "subcategories": [
+        {
+          "name": "Sites d'actualité natation",
+          "links": [
+            {
+              "title": "SwimSwam",
+              "url": "https://swimswam.com",
+              "description": "Premier média mondial d'actualité sur la natation de compétition."
+            },
+            {
+              "title": "Swimming World Magazine",
+              "url": "https://swimmingworldmagazine.com",
+              "description": "Magazine historique et portail d'actualités natation."
+            },
+            {
+              "title": "SwimVortex",
+              "url": "https://swimvortex.com",
+              "description": "Analyses approfondies et journalisme d'investigation sur la natation internationale."
+            }
+          ]
+        },
+        {
+          "name": "Podcasts natation & coaching",
+          "links": [
+            {
+              "title": "Inside with Brett Hawke",
+              "url": "https://bretthawke.com",
+              "description": "Podcast d'interviews longues avec les plus grands entraîneurs et champions mondiaux."
+            },
+            {
+              "title": "Social Kick Podcast",
+              "url": "https://socialkickswim.com",
+              "description": "Discussions autour de la natation de haut niveau et du coaching."
+            }
+          ]
+        },
+        {
+          "name": "Chaînes YouTube de référence",
+          "links": [
+            {
+              "title": "Skills N' Talents",
+              "url": "https://youtube.com/@SkillsNT",
+              "description": "Analyses techniques en images de synthèse et décryptages des champions."
+            },
+            {
+              "title": "Fares Ksebati",
+              "url": "https://youtube.com/@FaresKsebati",
+              "description": "Tutoriels techniques et conseils d'entraînement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Équipementiers & Matériel Spécialisé",
+      "description": "Les sites des marques et fournisseurs de matériel aquatique.",
+      "subcategories": [
+        {
+          "name": "Marques d'équipement technique",
+          "links": [
+            {
+              "title": "Arena",
+              "url": "https://arenasport.com",
+              "description": null
+            },
+            {
+              "title": "Speedo",
+              "url": "https://speedo.com",
+              "description": null
+            },
+            {
+              "title": "TYR",
+              "url": "https://tyr.com",
+              "description": null
+            },
+            {
+              "title": "Finis",
+              "url": "https://finisswim.com",
+              "description": "Spécialiste reconnu du matériel pédagogique et technique (tubas frontaux, métronomes, plaquettes)."
+            }
+          ]
+        },
+        {
+          "name": "Matériel de bassin & Chronométrage",
+          "links": [
+            {
+              "title": "Omega Timing",
+              "url": "https://omegatiming.com",
+              "description": "Chronométreur officiel des grandes compétitions internationales (résultats PDF en direct)."
+            },
+            {
+              "title": "Malmsten",
+              "url": "https://malmsten.com",
+              "description": "Fournisseur officiel des lignes d'eau de compétition."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -37,6 +37,11 @@ class AdminMenu
                     ['label' => 'Catégories', 'route' => 'admin.fiches-categories.index', 'active' => ['admin.fiches-categories.*']],
                     ['label' => 'Sous-catégories', 'route' => 'admin.fiches-sous-categories.index', 'active' => ['admin.fiches-sous-categories.*']],
                 ]],
+                ['label' => 'Annuaire de liens', 'icon' => 'fa-link', 'links' => [
+                    ['label' => 'Liens et propositions', 'route' => 'admin.directory-links.index', 'active' => ['admin.directory-links.*']],
+                    ['label' => 'Catégories', 'route' => 'admin.directory-categories.index', 'active' => ['admin.directory-categories.*']],
+                    ['label' => 'Sous-catégories', 'route' => 'admin.directory-subcategories.index', 'active' => ['admin.directory-subcategories.*']],
+                ]],
             ]],
 
             ['heading' => 'Entraînement', 'items' => [
