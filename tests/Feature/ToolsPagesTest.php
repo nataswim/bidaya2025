@@ -145,7 +145,9 @@ class ToolsPagesTest extends TestCase
     public function test_auteur_affiche_hassan_el_haouat_2013(): void
     {
         foreach (['tools.index', 'tools.category.swimming', 'tools.bmi', 'tools.chronometre'] as $name) {
-            $this->get(route($name))->assertOk()->assertSee('Hassan EL HAOUAT 2013');
+            $this->get(route($name))->assertOk()
+                ->assertSee('Hassan EL HAOUAT 2013')
+                ->assertSee('Consulting et conseil en organisation, pédagogie et sciences du sport');
         }
     }
 

@@ -414,8 +414,8 @@
                             <span class="fw-bold" style="color: #FDE100;">Hassan EL HAOUAT 2013</span>
                         </p>
                         <p class="small text-light opacity-75">
-                            Expert en sciences du sport, physiologie de l'exercice et developpement 
-                            d'outils d'aide A la performance sportive evidence-based.
+                            Consulting et conseil en organisation, pédagogie et sciences du sport, physiologie de l'exercice
+                            et développement d'outils d'aide à la performance sportive fondés sur les preuves (evidence-based).
                         </p>
                     </div>
                     <div class="col-md-6">
