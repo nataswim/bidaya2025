@@ -1,0 +1,72 @@
+/* Pied de page du site public (layouts/partials/public-footer.blade.php) – bleu-vert foncé */
+.nf {
+    --nf-bg: #034047; --nf-accent: #00acc1; --nf-text: #d6e6e8; --nf-muted: #a9c4c8;
+    background: var(--nf-bg); color: var(--nf-text); margin-top: 50px;
+    border: 20px solid var(--nf-accent); border-top-color: #f9f5f4; border-bottom-color: #f9f5f4;
+}
+.nf a { color: #fff; }
+
+/* Appel à l'action */
+.nf-cta { background: rgba(0, 172, 193, .16); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.nf-cta__inner { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.nf-cta__text { margin: 0; font-size: 1.05rem; font-weight: 600; color: #fff; }
+.nf-cta__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.nf-btn { display: inline-block; font-weight: 700; padding: .6rem 1.15rem; border-radius: 10px; text-decoration: none; border: 2px solid transparent; line-height: 1.2; }
+.nf-btn--sm { padding: .4rem .9rem; font-size: .9rem; }
+.nf .nf-btn--yellow { background: #ffc107; color: #3d2c00; }
+.nf .nf-btn--yellow:hover, .nf .nf-btn--yellow:focus-visible { background: #e0a800; color: #3d2c00; }
+.nf .nf-btn--light { background: #fff; color: var(--nf-bg); }
+.nf .nf-btn--light:hover, .nf .nf-btn--light:focus-visible { background: #e0f4f6; color: var(--nf-bg); }
+.nf .nf-btn--ghost { border-color: rgba(255, 255, 255, .7); color: #fff; }
+.nf .nf-btn--ghost:hover, .nf .nf-btn--ghost:focus-visible { background: rgba(255, 255, 255, .12); color: #fff; }
+
+/* Contenu principal */
+.nf-main { padding: 2.5rem 0 2rem; }
+.nf-brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; margin-bottom: .8rem; }
+.nf-brand img { width: 48px; height: 48px; border-radius: 10px; background: #fff; padding: 3px; }
+.nf-brand span { font-size: 1.35rem; font-weight: 800; color: #fff; }
+.nf-about { color: var(--nf-text); font-size: .95rem; margin-bottom: 1.1rem; max-width: 26rem; }
+.nf-app { background: rgba(255, 255, 255, .06); border-left: 3px solid #ffc107; border-radius: 10px; padding: .8rem 1rem; margin-bottom: 1.1rem; max-width: 26rem; display: flex; flex-direction: column; gap: .2rem; }
+.nf-app strong { color: #fff; }
+.nf-app span { font-size: .88rem; color: var(--nf-muted); }
+.nf-app__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .4rem; }
+.nf .nf-link-strong { font-weight: 700; color: #fff; text-decoration: none; font-size: .9rem; }
+.nf .nf-link-strong:hover { text-decoration: underline; }
+.nf-social { display: flex; gap: .5rem; }
+.nf .nf-social a { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .1); color: #fff; text-decoration: none; transition: background .15s; }
+.nf .nf-social a:hover, .nf .nf-social a:focus-visible { background: var(--nf-accent); }
+
+/* Colonnes de liens (sans icônes) */
+.nf-title { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--nf-muted); margin-bottom: .8rem; }
+.nf-links { list-style: none; padding: 0; margin: 0; }
+.nf-links li { margin-bottom: .5rem; }
+.nf .nf-links a { color: var(--nf-text); text-decoration: none; }
+.nf .nf-links a:hover, .nf .nf-links a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Téléphone : chaque colonne devient un accordéon */
+.nf-toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .12); color: #fff; font: inherit; text-transform: uppercase; letter-spacing: .08em; padding: .75rem 0; }
+.nf-toggle::after { content: "+"; font-size: 1.2rem; line-height: 1; }
+.nf-toggle:not(.collapsed)::after { content: "−"; }
+@media (max-width: 767.98px) {
+    .nf-main .row { --bs-gutter-y: 0; }
+    .nf-title { margin-bottom: 0; }
+    .nf-links { padding: .4rem 0 .6rem; }
+    .nf-main .col-lg-4 { margin-bottom: 1rem; }
+}
+
+/* Barre du bas */
+.nf-bottom { background: var(--nf-accent); color: #fff; padding: 1rem 0 .8rem; }
+.nf-bottom__inner { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; }
+.nf-legal { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; padding: 0; margin: 0; }
+.nf .nf-legal a { color: #fff; text-decoration: none; font-size: .92rem; }
+.nf .nf-legal a:hover, .nf .nf-legal a:focus-visible { text-decoration: underline; }
+.nf-top { background: rgba(3, 64, 71, .25); color: #fff; border: 0; border-radius: 999px; padding: .35rem .9rem; font-weight: 600; font-size: .9rem; }
+.nf-top:hover, .nf-top:focus-visible { background: var(--nf-bg); }
+.nf-credit { margin: .6rem 0 0; font-size: .8rem; color: rgba(255, 255, 255, .85); }
+.nf .nf-credit a { font-weight: 700; color: #fff; text-decoration: none; }
+.nf .nf-credit a:hover { text-decoration: underline; }
+
+@media (max-width: 575.98px) {
+    .nf { border-width: 10px; }
+}
+@media print { .nf-cta, .nf-app, .nf-social, .nf-top { display: none !important; } }

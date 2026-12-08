@@ -1,5 +1,8 @@
 @extends('layouts.public')
 
+{{-- Annuaire : bas de page simple « Retour à l'accueil » (comme les pages Outils) --}}
+@section('simple_footer', '1')
+
 @section('title', 'Proposer un lien – Annuaire de liens utiles')
 
 @push('styles')

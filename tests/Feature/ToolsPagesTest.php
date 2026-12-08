@@ -127,7 +127,7 @@ class ToolsPagesTest extends TestCase
                 ->assertDontSee('id="navbarNav"', false)
                 ->assertSee('class="tl-footer"', false)
                 ->assertSee('Retour à l\'accueil', false)
-                ->assertDontSee('Nous partageons nos connaissances')     // pied de page du site
+                ->assertDontSee('class="nf"', false)                      // pied de page du site
                 ->assertDontSee('Dernieres Publications')
                 ->getContent();
 
@@ -139,7 +139,7 @@ class ToolsPagesTest extends TestCase
         $this->get(route('tools.index'))->assertDontSee('Tous les outils');
 
         // Le reste du site garde son pied de page
-        $this->get(route('home'))->assertOk()->assertSee('Nous partageons nos connaissances')->assertDontSee('class="tl-footer"', false);
+        $this->get(route('home'))->assertOk()->assertSee('class="nf"', false)->assertDontSee('class="tl-footer"', false);
     }
 
     public function test_auteur_affiche_hassan_el_haouat_2013(): void

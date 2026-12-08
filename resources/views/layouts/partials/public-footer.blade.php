@@ -1,225 +1,154 @@
-<footer class="text-light" style="background-color: #034047 !important;border-top: 20px solid #f9f5f4;margin-top: 50px;border-left: 20px solid #00acc1;border-right: 20px solid #00acc1;border-bottom: 20px solid #f9f5f4;">
-    <!-- Contenu principal du footer -->
-    <div class="py-5">
+{{--
+    Pied de page du site public (styles : public/css/footer.css).
+    Pages Outils et annuaire : layouts/partials/tools-footer (simple « Retour à l'accueil »).
+--}}
+<footer class="nf" aria-label="Pied de page">
+
+    {{-- Appel à l'action selon le visiteur --}}
+    <div class="nf-cta">
+        <div class="container-lg nf-cta__inner">
+            @auth
+                <p class="nf-cta__text">Bon retour{{ auth()->user()->first_name ? ', ' . auth()->user()->first_name : '' }} ! Retrouvez vos séances, carnets et progrès.</p>
+                <div class="nf-cta__actions">
+                    <a href="{{ route('user.dashboard') }}" class="nf-btn nf-btn--light">Mon espace</a>
+                </div>
+            @else
+                <p class="nf-cta__text">Rejoignez Nataswim : séances, outils et suivi d'entraînement pour sportifs et entraîneurs.</p>
+                <div class="nf-cta__actions">
+                    <a href="{{ route('register') }}" class="nf-btn nf-btn--yellow">Créer un compte gratuit</a>
+                    <a href="{{ route('pricing') }}" class="nf-btn nf-btn--ghost">Découvrir le Premium</a>
+                </div>
+            @endauth
+        </div>
+    </div>
+
+    {{-- Contenu principal --}}
+    <div class="nf-main">
         <div class="container-lg">
-
-
             <div class="row g-4">
-                <!-- A propos -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="d-flex align-items-center mb-4">
-                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center me-3"
-                            style="width: 50px; height: 50px;">
-                            <i class="fas fa-star text-primary"></i>
-                        </div>
-                        <h5 class="mb-0 text-white">Nata'Swim</h5>
-                    </div>
-                    <p class="text-light opacity-75 mb-4">
-Nous partageons nos connaissances avec la communauté du sport. 
- <a href="{{ route('public.catalogue.index') }}" class="text-white fw-bold text-decoration-none">
- Mettre à jour mes connaissances
-                            </a>
+                {{-- Présentation --}}
+                <div class="col-lg-4">
+                    <a href="{{ route('home') }}" class="nf-brand" aria-label="Nataswim, accueil">
+                        <img src="{{ asset('assets/images/team/nataswim_app_logo_3.png') }}" alt="" width="48" height="48" loading="lazy">
+                        <span>Nataswim</span>
+                    </a>
+                    <p class="nf-about">
+                        Natation, triathlon et préparation physique : articles, séances, outils et suivi d'entraînement
+                        pour sportifs et entraîneurs.
                     </p>
-                    <div class="text-light opacity-75">
-                        <i class="fas fa-shield-alt me-2"></i>
-                        <small>Vos données sont protégées. Aucun spam.</small>
-                    </div>
-                </div>
 
-                <!-- Navigation -->
-                <div class="col-lg-3 col-md-6">
-                    <h6 class="text-white fw-semibold mb-3">Navigation</h6>
-                    <ul class="list-unstyled">
-                        <li class="mb-2">
-                            <a href="{{ route('home') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-home me-2"></i>Accueil
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('about') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-info-circle me-2"></i>À propos
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('features') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-star me-2"></i>Fonctionnalités
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('pricing') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-tag me-2"></i>Plans d'inscription
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('guide') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-book-open me-2"></i>Guide d'utilisation
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('application') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-mobile-screen-button me-2"></i>L'application
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('contact') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-envelope me-2"></i>Contact
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Ressources -->
-                <div class="col-lg-3 col-md-6">
-                    <h6 class="text-white fw-semibold mb-3">Ressources</h6>
-                    <ul class="list-unstyled">
-                        <li class="mb-2">
-                            <a href="{{ route('public.index') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-newspaper me-2"></i>Articles & Dossiers
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('public.fiches.index') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-file-alt me-2"></i>Fiches thématiques
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('ebook.index') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-download me-2"></i>Documents à télécharger
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('exercices.index') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-dumbbell me-2"></i>Exercices
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('tools.index') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-calculator me-2"></i>Outils & Calculateurs
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Informations légales -->
-                <div class="col-lg-3 col-md-6">
-                    <h6 class="text-white fw-semibold mb-3">Informations</h6>
-                    <ul class="list-unstyled">
-                        <li class="mb-2">
-                            <a href="{{ route('legal') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-gavel me-2"></i>Mentions légales
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('privacy') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-shield-alt me-2"></i>Politique de confidentialité
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('cookies') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-cookie-bite me-2"></i>Politique de cookies
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ route('accessibility') }}" class="text-light text-decoration-none">
-                                <i class="fas fa-universal-access me-2"></i>Accessibilité
-                            </a>
-                        </li>
-                    </ul>
-
-                    <!-- Réseaux sociaux (optionnel) -->
-                    <div class="mt-4">
-                        <h6 class="text-white fw-semibold mb-3">Suivez-nous</h6>
-                        <div class="d-flex gap-2">
-                            <a href="https://www.facebook.com/Sports.Ressources/" class="btn btn-light btn-lg" aria-label="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                    
-                            <a href="https://www.instagram.com/med_hassan_el_haouat/" class="btn btn-light btn-lg" aria-label="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://www.youtube.com/@stevemarshvedravokivish2069" class="btn btn-light btn-lg" aria-label="YouTube">
-                                <i class="fab fa-youtube"></i>
-                            </a>
+                    {{-- Application : bouton d'installation direct (Android / Chrome / Edge), sinon page d'explication --}}
+                    <div class="nf-app" id="nfApp">
+                        <strong>L'application Nataswim</strong>
+                        <span>Accès rapide depuis l'écran d'accueil de votre téléphone.</span>
+                        <div class="nf-app__actions">
+                            <button type="button" class="nf-btn nf-btn--yellow nf-btn--sm" id="nfInstall" hidden>Installer</button>
+                            <a href="{{ route('application') }}" class="nf-link-strong">Comment l'installer →</a>
                         </div>
                     </div>
+
+                    <div class="nf-social" role="group" aria-label="Nataswim sur les réseaux sociaux">
+                        @foreach (\App\Support\SocialLinks::ALL as [$name, $url, $icon])
+                            <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $name }} (nouvel onglet)" title="{{ $name }}">
+                                <i class="fab {{ $icon }}" aria-hidden="true"></i>
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
+
+                {{-- Liens (accordéons sur téléphone) --}}
+                @php
+                    $nfGroups = [
+                        ['nf-g1', 'Découvrir', [
+                            ['Articles & dossiers', 'public.index'],
+                            ['Fiches thématiques', 'public.fiches.index'],
+                            ['Vidéos', 'public.videos.index'],
+                            ['Séances d\'entraînement', 'public.workouts.index'],
+                            ['Exercices de musculation', 'exercices.index'],
+                            ['Veille & formations', 'public.catalogue.index'],
+                        ]],
+                        ['nf-g2', 'Outils & services', [
+                            ['Outils & calculateurs', 'tools.index'],
+                            ['Annuaire de liens', 'directory.index'],
+                            ['Documents & eBooks', 'ebook.index'],
+                            ['L\'application', 'application'],
+                            ['Tarifs', 'pricing'],
+                            ['Guide d\'utilisation', 'guide'],
+                        ]],
+                        ['nf-g3', 'Nataswim', [
+                            ['À propos', 'about'],
+                            ['Fonctionnalités', 'features'],
+                            ['Contact', 'contact'],
+                        ]],
+                    ];
+                @endphp
+                @foreach ($nfGroups as [$id, $title, $links])
+                    <div class="col-md-4 col-lg-{{ $loop->last ? '2' : '3' }}">
+                        <nav aria-labelledby="{{ $id }}-title">
+                            <h2 class="nf-title" id="{{ $id }}-title">
+                                <span class="d-none d-md-inline">{{ $title }}</span>
+                                <button class="nf-toggle d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{ $id }}" aria-expanded="false" aria-controls="{{ $id }}">
+                                    {{ $title }}
+                                </button>
+                            </h2>
+                            <ul class="nf-links collapse d-md-block" id="{{ $id }}">
+                                @foreach ($links as [$label, $routeName])
+                                    @if (\Illuminate\Support\Facades\Route::has($routeName))
+                                        <li><a href="{{ route($routeName) }}">{{ $label }}</a></li>
+                                    @endif
+                                @endforeach
+                            </ul>
+                        </nav>
+                    </div>
+                @endforeach
             </div>
         </div>
     </div>
 
-    <!-- Barre de copyright -->
-    <div style="background-color: #00acc1;">
-
-
-        <div class="container-lg py-4">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <p class="mb-0 text-light opacity-75">
-                        &copy; {{ date('Y') }} {{ config('app.name') }}. Tous droits réservés.
-                    </p>
-                    <p class="mb-0 text-light opacity-75 mt-2">
-                        Conception et développement
-                        <a href="https://mycreanet.fr/realisations-projets/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="text-white text-decoration-none hover-opacity-100 fw-semibold">
-                            MyCreaNet Agency
-                        </a>
-                    </p>
-                </div>
-
-                <div class="col-md-6 text-md-end mt-3 mt-md-0">
-                    <div class="d-flex flex-wrap justify-content-md-end gap-3">
-                        <a href="{{ route('privacy') }}" class="text-light text-decoration-none">
-                            Politique de confidentialité
-                        </a>
-                        <a href="{{ route('cookies') }}" class="text-light text-decoration-none">
-                            Cookies
-                        </a>
-                        <a href="{{ route('legal') }}" class="text-light text-decoration-none">
-                            Mentions légales
-                        </a>
-                    </div>
-                </div>
-            </div>
+    {{-- Barre du bas : une seule fois les liens légaux --}}
+    <div class="nf-bottom">
+        <div class="container-lg nf-bottom__inner">
+            <p class="mb-0">&copy; {{ date('Y') }} Nataswim. Tous droits réservés.</p>
+            <nav aria-label="Informations légales">
+                <ul class="nf-legal">
+                    <li><a href="{{ route('legal') }}">Mentions légales</a></li>
+                    <li><a href="{{ route('privacy') }}">Confidentialité</a></li>
+                    <li><a href="{{ route('cookies') }}">Cookies</a></li>
+                    <li><a href="{{ route('accessibility') }}">Accessibilité</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="nf-top" id="nfTop">↑ Haut de page</button>
         </div>
-
-
-
-
-
+        <div class="container-lg">
+            <p class="nf-credit">
+                Site conçu et développé par
+                <a href="https://mycreanet.fr/realisations-projets/" target="_blank" rel="noopener noreferrer">MyCreaNet Agency</a>
+                · création de sites et d'applications web sur mesure
+            </p>
+        </div>
     </div>
 </footer>
-@push('styles')
-<style>
-    .hover-opacity-100:hover {
-        opacity: 1 !important;
-        transition: opacity 0.3s ease;
-    }
 
-    /* Style pour l'image de la boutique avec effet hover */
-    .shop-link {
-        display: inline-block;
-        transition: transform 0.3s ease, opacity 0.3s ease;
-    }
+<script>
+// Pied de page : retour en haut ; bouton « Installer » si le navigateur le permet (et pas déjà installée)
+(() => {
+    document.getElementById('nfTop')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    .shop-link:hover {
-        transform: scale(1.05);
-        opacity: 0.9;
-    }
-
-    .shop-image {
-        display: block;
-        width: 100%;
-        max-width: 1200px;
-        height: auto;
-        transition: all 0.3s ease;
-    }
-
-    @media (max-width: 768px) {
-        .shop-image {
-            max-width: 100%;
-        }
-    }
-</style>
-@endpush
+    const box = document.getElementById('nfApp'), btn = document.getElementById('nfInstall');
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (standalone && box) { box.hidden = true; return; }
+    if (!btn) return;
+    const show = () => { if (window.nataswimInstallPrompt) btn.hidden = false; };
+    document.addEventListener('nataswim:installable', show);
+    show();
+    btn.addEventListener('click', async () => {
+        const prompt = window.nataswimInstallPrompt;
+        if (!prompt) return;
+        prompt.prompt();
+        try { await prompt.userChoice; } catch (e) {}
+        window.nataswimInstallPrompt = null;
+        btn.hidden = true;
+    });
+    window.addEventListener('appinstalled', () => { if (box) box.hidden = true; });
+})();
+</script>

@@ -30,6 +30,7 @@
                     'name' => config('app.name'),
                     'url' => url('/'),
                     'logo' => asset('assets/images/team/nataswim_app_logo_3.png'),
+                    'sameAs' => \App\Support\SocialLinks::urls(),
                 ],
                 [
                     '@type' => 'WebSite',
@@ -105,6 +106,7 @@
     <link rel="stylesheet" href="{{ asset('css/social-share.css') }}">
     {{-- Barre de navigation du bas (téléphone) --}}
     <link rel="stylesheet" href="{{ asset('css/bottom-nav.css') . '?v=' . filemtime(public_path('css/bottom-nav.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/footer.css') . '?v=' . filemtime(public_path('css/footer.css')) }}">
 
     @stack('styles')
     <!-- Google tag (gtag.js) -->
@@ -157,8 +159,8 @@
         @yield('content')
     </main>
     
-    {{-- Pages d'outils (layouts.tools) : simple lien retour vers l'accueil à la place du pied de page --}}
-    @hasSection('tool_page')
+    {{-- Pages d'outils (layouts.tools) et annuaire (section « simple_footer ») : simple lien retour vers l'accueil --}}
+    @if ($__env->hasSection('tool_page') || $__env->hasSection('simple_footer'))
         @include('layouts.partials.tools-footer')
     @else
         @include('layouts.partials.public-footer')

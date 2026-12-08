@@ -1,5 +1,8 @@
 @extends('layouts.public')
 
+{{-- Annuaire : bas de page simple « Retour à l'accueil » (comme les pages Outils) --}}
+@section('simple_footer', '1')
+
 @section('title', 'Annuaire de liens utiles – natation, entraînement, sciences du sport')
 @section('meta_description', 'Annuaire de liens utiles sélectionnés et notés par Nataswim : technique de nage, entraînement, préparation physique, recherche, coaching, logiciels, fédérations, médias et matériel.')
 
