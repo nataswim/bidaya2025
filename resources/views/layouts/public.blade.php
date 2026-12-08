@@ -166,6 +166,9 @@
 
     {{-- Barre de navigation du bas sur téléphone --}}
     @include('layouts.partials.public-bottom-nav')
+
+    {{-- Bandeau « Installer l'application » (après 30 s sur le site) --}}
+    @include('layouts.partials.pwa-install-banner')
     
     {{-- Scripts --}}
     {{-- Scripts : chargés par @vite dans <head> --}}
