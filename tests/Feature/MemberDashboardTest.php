@@ -152,4 +152,19 @@ class MemberDashboardTest extends TestCase
         $this->assertGreaterThan(strpos($html, 'id="mbr-site"'), strpos($html, 'id="mbr-news"'));
         $this->assertGreaterThan(strpos($html, 'id="mbr-start"'), strpos($html, 'id="mbr-news"'));
     }
+
+    public function test_le_bloc_application_est_en_haut_de_la_page(): void
+    {
+        $html = $this->actingAs($this->userWithRole('user', ['premium_until' => now()->addMonths(2)]))
+            ->get(route('user.dashboard'))
+            ->assertOk()
+            ->assertSee("Installez l'application Nataswim", false)
+            ->assertSee(route('application'))
+            ->assertSee('data-push-panel', false)
+            ->assertSee('Activer les notifications')
+            ->getContent();
+
+        // Avant la carte de statut
+        $this->assertLessThan(strpos($html, 'id="mbr-hello"'), strpos($html, 'id="mbr-app"'));
+    }
 }

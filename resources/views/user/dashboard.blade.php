@@ -6,6 +6,9 @@
 {{-- Tableau de bord membre : données préparées par App\Http\Controllers\User\DashboardController --}}
 <div class="mbr-dashboard">
 
+    {{-- En haut : installer l'application, ou gérer les notifications si elle est installée --}}
+    @include('user.partials.dashboard-app')
+
     {{-- Statut du compte --}}
     <section class="card border-0 shadow-sm mb-4 mbr-status" aria-labelledby="mbr-hello">
         <div class="card-body p-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
