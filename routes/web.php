@@ -407,6 +407,7 @@ Route::patch('users/{user}/update-role', [UserController::class, 'updateRole'])-
     Route::get('app-notifications', [\App\Http\Controllers\Admin\AppNotificationController::class, 'index'])->name('app-notifications.index');
     Route::post('app-notifications', [\App\Http\Controllers\Admin\AppNotificationController::class, 'store'])->name('app-notifications.store');
     Route::get('app-notifications/users', [\App\Http\Controllers\Admin\AppNotificationController::class, 'searchUsers'])->name('app-notifications.users');
+    Route::post('app-notifications/test', [\App\Http\Controllers\Admin\AppNotificationController::class, 'test'])->name('app-notifications.test');
     // Annuaire de liens (administrateurs)
     Route::resource('directory-categories', \App\Http\Controllers\Admin\DirectoryCategoryController::class)->except('show');
     Route::resource('directory-subcategories', \App\Http\Controllers\Admin\DirectorySubcategoryController::class)->except('show');

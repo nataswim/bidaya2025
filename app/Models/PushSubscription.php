@@ -17,6 +17,19 @@ class PushSubscription extends Model
         return $this->belongsTo(User::class);
     }
 
+    /** Type d'appareil lu dans le navigateur enregistré : iPhone, iPad, Android ou Ordinateur */
+    public function deviceLabel(): string
+    {
+        $ua = (string) $this->user_agent;
+
+        return match (true) {
+            str_contains($ua, 'iPhone') => 'iPhone',
+            str_contains($ua, 'iPad') => 'iPad',
+            str_contains($ua, 'Android') => 'Android',
+            default => 'Ordinateur',
+        };
+    }
+
     public static function hashEndpoint(string $endpoint): string
     {
         return hash('sha256', $endpoint);

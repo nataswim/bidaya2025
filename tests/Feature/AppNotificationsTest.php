@@ -135,6 +135,120 @@ class AppNotificationsTest extends TestCase
             ->assertJsonFragment(['email' => 'lea@example.com']);
     }
 
+    public function test_la_liste_des_membres_ayant_l_application(): void
+    {
+        $lea = $this->userWithRole('user', ['first_name' => 'Léa', 'last_name' => 'Nageuse']);
+        PushSubscription::create([
+            'user_id' => $lea->id, 'endpoint' => 'https://push.example.com/lea', 'endpoint_hash' => PushSubscription::hashEndpoint('https://push.example.com/lea'),
+            'public_key' => 'cle', 'auth_token' => 'auth', 'user_agent' => 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)',
+        ]);
+        $this->userWithRole('user', ['first_name' => 'Paul', 'last_name' => 'Sansapp']);
+
+        $html = $this->actingAs($this->userWithRole('admin'))
+            ->get(route('admin.app-notifications.index'))
+            ->assertOk()
+            ->assertSee("Membres ayant l'application (1)", false)
+            ->assertSee('Léa Nageuse')
+            ->assertSee('iPhone')
+            ->assertSee("Seulement ceux qui ont l'application", false)
+            ->assertSee('Aperçu')
+            ->assertSee("M'envoyer un test", false)
+            ->assertSee(route('payments.index', [], false))
+            ->getContent();
+
+        // La liste ne contient que les membres ayant l'application
+        preg_match('/<ul class="list-group list-group-flush" id="appList">(.*?)<\/ul>/s', $html, $m);
+        $this->assertStringContainsString('Léa Nageuse', $m[1] ?? '');
+        $this->assertStringNotContainsString('Paul Sansapp', $m[1] ?? '');
+    }
+
+    public function test_l_admin_envoie_a_des_membres_choisis_dans_la_liste_de_l_application(): void
+    {
+        $lea = $this->userWithRole('user');
+        $paul = $this->userWithRole('visitor');
+        $this->device($lea);
+        $this->device($paul);
+
+        $this->actingAs($this->userWithRole('admin'))
+            ->post(route('admin.app-notifications.store'), [
+                'audience' => 'app', 'user_ids' => [$lea->id], 'title' => 'Bravo', 'body' => 'Belle séance !',
+            ])->assertRedirect(route('admin.app-notifications.index'));
+
+        $this->assertSame([$lea->id], AppMessage::firstOrFail()->recipients->pluck('id')->all());
+        $this->assertSame(1, $this->push->lastCount);
+
+        $this->actingAs($this->userWithRole('admin'))
+            ->post(route('admin.app-notifications.store'), ['audience' => 'app', 'title' => 'T', 'body' => 'B'])
+            ->assertSessionHasErrors('user_ids');
+    }
+
+    public function test_l_admin_envoie_a_tous_les_visiteurs_ayant_l_application(): void
+    {
+        $visiteur = $this->userWithRole('visitor');
+        $visiteurSansApp = $this->userWithRole('visitor');
+        $premium = $this->userWithRole('user');
+        $this->device($visiteur);
+        $this->device($visiteur);
+        $this->device($premium);
+
+        $this->actingAs($this->userWithRole('admin'))
+            ->post(route('admin.app-notifications.store'), [
+                'audience' => 'group_visitors', 'title' => 'Passez Premium', 'body' => 'Offre du moment', 'url' => '/payments',
+            ])->assertRedirect(route('admin.app-notifications.index'));
+
+        $message = AppMessage::firstOrFail();
+        $this->assertSame([$visiteur->id], $message->recipients->pluck('id')->all());
+        $this->assertSame(2, $this->push->lastCount); // ses 2 appareils
+
+        // Groupe vide : refusé, rien n'est créé
+        $this->actingAs($this->userWithRole('admin'))
+            ->post(route('admin.app-notifications.store'), ['audience' => 'group_premium', 'title' => 'T', 'body' => 'B'])
+            ->assertRedirect();
+        $this->assertSame(2, AppMessage::count());
+        $premium->pushSubscriptions()->delete();
+        $this->actingAs($this->userWithRole('admin'))
+            ->post(route('admin.app-notifications.store'), ['audience' => 'group_premium', 'title' => 'T', 'body' => 'B'])
+            ->assertSessionHasErrors('audience');
+        $this->assertSame(2, AppMessage::count());
+    }
+
+    public function test_la_recherche_seulement_ceux_qui_ont_l_application(): void
+    {
+        $avec = $this->userWithRole('user', ['name' => 'Léa Nageuse', 'email' => 'lea@example.com']);
+        $this->userWithRole('user', ['name' => 'Lou Nageuse', 'email' => 'lou@example.com']);
+        $this->device($avec);
+
+        $this->actingAs($this->userWithRole('admin'))
+            ->getJson(route('admin.app-notifications.users', ['q' => 'Nageuse', 'app' => 1]))
+            ->assertOk()
+            ->assertJsonCount(1)
+            ->assertJsonFragment(['email' => 'lea@example.com']);
+    }
+
+    public function test_le_test_part_seulement_sur_les_appareils_de_l_admin_sans_historique(): void
+    {
+        $admin = $this->userWithRole('admin');
+        $this->device($this->userWithRole('user'));
+
+        // Sans appareil : message d'aide
+        $this->actingAs($admin)->from(route('admin.app-notifications.index'))
+            ->post(route('admin.app-notifications.test'), ['title' => 'Essai', 'body' => 'Texte'])
+            ->assertRedirect(route('admin.app-notifications.index'))
+            ->assertSessionHas('error');
+
+        $this->device($admin);
+        $this->actingAs($admin)->from(route('admin.app-notifications.index'))
+            ->post(route('admin.app-notifications.test'), ['title' => 'Essai', 'body' => 'Texte'])
+            ->assertSessionHas('success');
+
+        $this->assertSame(1, $this->push->lastCount);
+        $this->assertSame(0, AppMessage::count());
+
+        $this->actingAs($this->userWithRole('editor'))
+            ->post(route('admin.app-notifications.test'), ['title' => 'Essai', 'body' => 'Texte'])
+            ->assertForbidden();
+    }
+
     public function test_la_cloche_affiche_les_messages_du_membre_puis_les_marque_lus(): void
     {
         $lea = $this->userWithRole('user', ['created_at' => now()->subDays(10)]);
