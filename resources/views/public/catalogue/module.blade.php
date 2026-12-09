@@ -7,7 +7,8 @@
 @section('content')
 
 <!-- Section Titre avec Breadcrumb -->
-<section class="py-5 text-white text-center nataswim-titre3">
+{{-- Bandeau de titre : vidéo ou couleur choisie dans l'admin (lot 64) --}}
+<x-hero :hero="$module" rubric="catalogue" class="py-5 text-white text-center">
     <div class="container-lg">
 
         <div class="row align-items-center">
@@ -25,7 +26,7 @@
             </div>
         </div>
     </div>
-</section>
+</x-hero>
 
 <!-- Description longue (si disponible) -->
 @if($module->long_description)

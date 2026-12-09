@@ -72,6 +72,7 @@
                 </div>
             </div>
         </div>
+        @include('admin.partials.hero-fields', ['heroModel' => $downloadCategory ?? null, 'rubric' => 'downloads'])
     </div>
 
     <!-- Sidebar -->

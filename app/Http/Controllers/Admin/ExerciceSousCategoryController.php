@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Support\HeroBackground;
 use App\Http\Controllers\Controller;
 use App\Models\ExerciceSousCategory;
 use App\Models\ExerciceCategory;
@@ -85,7 +86,10 @@ class ExerciceSousCategoryController extends Controller
 
         $data['is_active'] = $request->boolean('is_active', true);
         
-        ExerciceSousCategory::create($data);
+        // Arrière-plan du titre (vidéo / couleur), validé avant l'enregistrement
+        $hero = HeroBackground::validate($request);
+        $heroTarget = ExerciceSousCategory::create($data);
+        HeroBackground::apply($heroTarget, $hero, $request);
 
         return redirect()->route('admin.exercice-sous-categories.index')
             ->with('success', 'Sous-catégorie créée avec succès.');
@@ -133,7 +137,9 @@ class ExerciceSousCategoryController extends Controller
 
         $data['is_active'] = $request->boolean('is_active', true);
         
+        $hero = HeroBackground::validate($request);
         $exerciceSousCategory->update($data);
+        HeroBackground::apply($exerciceSousCategory, $hero, $request);
 
         return redirect()->route('admin.exercice-sous-categories.index')
             ->with('success', 'Sous-catégorie mise à jour avec succès.');

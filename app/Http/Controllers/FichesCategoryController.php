@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\HeroBackground;
 use App\Models\FichesCategory;
 use Illuminate\Http\Request;
 
@@ -77,7 +78,10 @@ class FichesCategoryController extends Controller
         $data['created_by'] = auth()->id();
         $data['is_active'] = $request->boolean('is_active', true);
         
-        FichesCategory::create($data);
+        // Arrière-plan du titre (vidéo / couleur), validé avant l'enregistrement
+        $hero = HeroBackground::validate($request);
+        $heroTarget = FichesCategory::create($data);
+        HeroBackground::apply($heroTarget, $hero, $request);
 
         return redirect()->route('admin.fiches-categories.index')
             ->with('success', 'Catégorie créée avec succès.');
@@ -122,7 +126,9 @@ class FichesCategoryController extends Controller
         $data['updated_by'] = auth()->id();
         $data['is_active'] = $request->boolean('is_active', true);
         
+        $hero = HeroBackground::validate($request);
         $fichesCategory->update($data);
+        HeroBackground::apply($fichesCategory, $hero, $request);
 
         return redirect()->route('admin.fiches-categories.index')
             ->with('success', 'Catégorie mise à jour avec succès.');

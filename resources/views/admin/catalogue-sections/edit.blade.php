@@ -6,7 +6,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <form method="POST" action="{{ route('admin.catalogue-sections.update', $catalogueSection) }}">
+    <form method="POST" enctype="multipart/form-data" action="{{ route('admin.catalogue-sections.update', $catalogueSection) }}">
         @method('PUT')
         @include('admin.catalogue-sections.partials.form', [
             'submitLabel' => 'Mettre à jour la section',

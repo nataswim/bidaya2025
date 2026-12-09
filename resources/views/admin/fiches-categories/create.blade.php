@@ -6,7 +6,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <form method="POST" action="{{ route('admin.fiches-categories.store') }}">
+    <form method="POST" enctype="multipart/form-data" action="{{ route('admin.fiches-categories.store') }}">
         @csrf
         
         <div class="row g-4">
@@ -91,6 +91,7 @@
                         </div>
                     </div>
                 </div>
+                @include('admin.partials.hero-fields', ['heroModel' => $fichesCategory ?? null, 'rubric' => 'fiches'])
             </div>
 
             <!-- Sidebar -->

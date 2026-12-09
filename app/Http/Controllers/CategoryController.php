@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\HeroBackground;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreCategoryRequest;
@@ -45,7 +46,10 @@ class CategoryController extends Controller
         
         $data = $request->validated();
         $data['created_by'] = auth()->id();
-        Category::create($data);
+        // Arrière-plan du titre (vidéo / couleur), validé avant l'enregistrement
+        $hero = HeroBackground::validate($request);
+        $heroTarget = Category::create($data);
+        HeroBackground::apply($heroTarget, $hero, $request);
 
         return redirect()->route('admin.categories.index')
             ->with('success', 'Categorie creee avec succes.');
@@ -71,7 +75,9 @@ class CategoryController extends Controller
         
         $data = $request->validated();
         $data['updated_by'] = auth()->id();
+        $hero = HeroBackground::validate($request);
         $category->update($data);
+        HeroBackground::apply($category, $hero, $request);
 
         return redirect()->route('admin.categories.index')
             ->with('success', 'Categorie mise A jour avec succes.');

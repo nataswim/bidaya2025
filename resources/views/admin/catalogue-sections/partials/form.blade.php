@@ -128,6 +128,7 @@
                 </div>
             </div>
         </div>
+        @include('admin.partials.hero-fields', ['heroModel' => $catalogueSection ?? null, 'rubric' => 'catalogue'])
     </div>
 
     <!-- Sidebar -->

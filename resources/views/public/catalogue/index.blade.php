@@ -7,7 +7,8 @@
 @section('content')
 
 <!-- Section Titre -->
-<section class="py-5 text-white text-center nataswim-titre3">
+{{-- Bandeau de titre : vidéo ou couleur choisie dans l'admin (lot 64) --}}
+<x-hero :hero="\App\Models\PageHero::for('catalogue')" rubric="catalogue" class="py-5 text-white text-center">
     <div class="container-lg">
         <div class="row align-items-center">
             <div class="col-lg mb-4 mb-lg-0">
@@ -21,7 +22,7 @@
             </div>
         </div>
     </div>
-</section>
+</x-hero>
 
 <!-- Grille des Sections -->
 <section class="py-5 bg-light">

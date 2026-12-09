@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Support\HeroBackground;
 use App\Http\Controllers\Controller;
 use App\Models\VideoCategory;
 use Illuminate\Http\Request;
@@ -79,7 +80,10 @@ class VideoCategoryController extends Controller
         
         $data['is_active'] = $request->boolean('is_active', true);
         
-        VideoCategory::create($data);
+        // Arrière-plan du titre (vidéo / couleur), validé avant l'enregistrement
+        $hero = HeroBackground::validate($request);
+        $heroTarget = VideoCategory::create($data);
+        HeroBackground::apply($heroTarget, $hero, $request);
 
         return redirect()->route('admin.video-categories.index')
             ->with('success', 'Catégorie créée avec succès.');
@@ -112,7 +116,9 @@ class VideoCategoryController extends Controller
         
         $data['is_active'] = $request->boolean('is_active', true);
         
+        $hero = HeroBackground::validate($request);
         $videoCategory->update($data);
+        HeroBackground::apply($videoCategory, $hero, $request);
 
         return redirect()->route('admin.video-categories.index')
             ->with('success', 'Catégorie mise à jour avec succès.');

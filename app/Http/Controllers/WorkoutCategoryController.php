@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\HeroBackground;
 use App\Models\WorkoutCategory;
 use App\Models\WorkoutSection;
 use Illuminate\Http\Request;
@@ -86,7 +87,10 @@ class WorkoutCategoryController extends Controller
             $data['slug'] = \Str::slug($data['name']);
         }
         
-        WorkoutCategory::create($data);
+        // Arrière-plan du titre (vidéo / couleur), validé avant l'enregistrement
+        $hero = HeroBackground::validate($request);
+        $heroTarget = WorkoutCategory::create($data);
+        HeroBackground::apply($heroTarget, $hero, $request);
 
         return redirect()->route('admin.workout-categories.index')
             ->with('success', 'Catégorie créée avec succès.');
@@ -122,7 +126,9 @@ class WorkoutCategoryController extends Controller
             $data['slug'] = \Str::slug($data['name']);
         }
         
+        $hero = HeroBackground::validate($request);
         $workoutCategory->update($data);
+        HeroBackground::apply($workoutCategory, $hero, $request);
 
         return redirect()->route('admin.workout-categories.index')
             ->with('success', 'Catégorie mise à jour avec succès.');

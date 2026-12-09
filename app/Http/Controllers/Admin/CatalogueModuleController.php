@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Support\HeroBackground;
 use App\Http\Controllers\Controller;
 use App\Models\CatalogueModule;
 use App\Models\CatalogueSection;
@@ -83,7 +84,10 @@ class CatalogueModuleController extends Controller
         }
         
         // 🇬🇧 Create module / 🇫🇷 Créer le module
+        // Arrière-plan du titre (vidéo / couleur), validé avant l'enregistrement
+        $hero = HeroBackground::validate($request);
         $module = CatalogueModule::create($data);
+        HeroBackground::apply($module, $hero, $request);
 
         $action = $request->input('action', 'save');
         
@@ -127,7 +131,9 @@ class CatalogueModuleController extends Controller
         }
         
         // 🇬🇧 Update module / 🇫🇷 Mettre à jour le module
+        $hero = HeroBackground::validate($request);
         $catalogueModule->update($data);
+        HeroBackground::apply($catalogueModule, $hero, $request);
 
         $action = $request->input('action', 'save');
         

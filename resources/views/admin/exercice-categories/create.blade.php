@@ -9,7 +9,7 @@
         <p class="text-muted">Ajoutez une nouvelle catégorie pour organiser vos exercices</p>
     </div>
 
-    <form method="POST" action="{{ route('admin.exercice-categories.store') }}">
+    <form method="POST" enctype="multipart/form-data" action="{{ route('admin.exercice-categories.store') }}">
         @include('admin.exercice-categories.partials.form', [
             'submitLabel' => 'Créer la catégorie'
         ])

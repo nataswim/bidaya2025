@@ -6,7 +6,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <form method="POST" action="{{ route('admin.video-categories.update', $videoCategory) }}">
+    <form method="POST" enctype="multipart/form-data" action="{{ route('admin.video-categories.update', $videoCategory) }}">
         @method('PUT')
         @csrf
         
@@ -87,6 +87,7 @@
                         </div>
                     </div>
                 </div>
+                @include('admin.partials.hero-fields', ['heroModel' => $videoCategory ?? null, 'rubric' => 'videos'])
             </div>
 
             <!-- Sidebar -->

@@ -104,6 +104,7 @@
                 </div>
             </div>
         </div>
+        @include('admin.partials.hero-fields', ['heroModel' => $category ?? null, 'rubric' => 'posts'])
     </div>
 
     <!-- Sidebar -->

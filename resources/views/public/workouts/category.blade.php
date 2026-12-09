@@ -8,7 +8,8 @@
 <!-- Section titre  -->
 
 
-<section class="py-5 text-white text-center nataswim-titre3">
+{{-- Bandeau de titre : vidéo ou couleur choisie dans l'admin (lot 64) --}}
+<x-hero :hero="$category" rubric="workouts" class="py-5 text-white text-center">
     <div class="container-lg">
         <div class="row align-items-center">
             <div class="col-lg mb-4 mb-lg-0">
@@ -29,7 +30,7 @@
         </div>
         
     </div>
-</section>
+</x-hero>
 
 
 

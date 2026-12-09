@@ -62,7 +62,8 @@
 <!-- En-tÃªte de categorie -->
 
 
-<section class="py-5 text-white text-center nataswim-titre3">    <div class="container-lg">
+{{-- Bandeau de titre : vidéo ou couleur choisie dans l'admin (lot 64) --}}
+<x-hero :hero="$category" rubric="downloads" class="py-5 text-white text-center">    <div class="container-lg">
     <div class="container-lg">
         <div class="row align-items-center">
             <div class="col-lg-7 mb-4 mb-lg-0">
@@ -94,7 +95,7 @@
             </div>
         </div>
     </div>
-</section>
+</x-hero>
 
 
 

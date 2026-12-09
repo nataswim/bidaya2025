@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\HeroBackground;
 use App\Models\WorkoutSection;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreWorkoutSectionRequest;
@@ -68,7 +69,10 @@ class WorkoutSectionController extends Controller
             $data['slug'] = \Str::slug($data['name']);
         }
         
-        WorkoutSection::create($data);
+        // Arrière-plan du titre (vidéo / couleur), validé avant l'enregistrement
+        $hero = HeroBackground::validate($request);
+        $heroTarget = WorkoutSection::create($data);
+        HeroBackground::apply($heroTarget, $hero, $request);
 
         return redirect()->route('admin.workout-sections.index')
             ->with('success', 'Section créée avec succès.');
@@ -101,7 +105,9 @@ class WorkoutSectionController extends Controller
             $data['slug'] = \Str::slug($data['name']);
         }
         
+        $hero = HeroBackground::validate($request);
         $workoutSection->update($data);
+        HeroBackground::apply($workoutSection, $hero, $request);
 
         return redirect()->route('admin.workout-sections.index')
             ->with('success', 'Section mise à jour avec succès.');

@@ -7,9 +7,8 @@
 
 <section class="position-relative text-white py-5 nataswim-titre3 overflow-hidden" style="min-height: 600px;">
     <!-- Video Background -->
-    <video autoplay muted loop playsinline class="position-absolute top-0 start-0 w-100 h-100" style="object-fit: cover; z-index: 1;">
-        <source src="{{ asset('assets/images/team/nataswim-sport-training-2.mp4') }}" type="video/mp4">
-    </video>
+    {{-- Fond vidéo / couleur modifiable dans Admin → Bandeaux des rubriques (lot 64) ; vidéo du site par défaut --}}
+    <x-hero-media :hero="\App\Models\PageHero::for('videos')" rubric="videos" default-video="assets/images/team/nataswim-sport-training-2.mp4" :overlay="false" />
 
     <!-- Overlay sombre pour meilleure lisibilité -->
     <div class="position-absolute top-0 start-0 w-100 h-100" style="z-index: 2;"></div>

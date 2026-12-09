@@ -6,7 +6,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <form method="POST" action="{{ route('admin.download-categories.update', $downloadCategory) }}">
+    <form method="POST" enctype="multipart/form-data" action="{{ route('admin.download-categories.update', $downloadCategory) }}">
         @method('PUT')
         @include('admin.download-categories.partials.form', [
             'submitLabel' => 'Mettre A jour la categorie',

@@ -6,7 +6,8 @@
 @section('content')
 
 <!-- Section titre -->
-<section class="py-5 text-white text-center nataswim-titre3">     <div class="container">
+{{-- Bandeau de titre : vidéo ou couleur choisie dans l'admin (lot 64) --}}
+<x-hero :hero="$category" rubric="exercices" class="py-5 text-white text-center">     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg">
                 <h1 class="display-4 fw-bold mb-3">{{ $category->name }}</h1>
@@ -24,7 +25,7 @@
 
         </div>
     </div>
-</section>
+</x-hero>
 
 <!-- Sous-catégories disponibles -->
 @if(isset($sousCategories) && $sousCategories->count() > 0)

@@ -94,6 +94,7 @@ class AdminMenu
 
             ['heading' => 'Configuration', 'items' => [
                 ['label' => 'Rôles', 'icon' => 'fa-user-shield', 'route' => 'admin.roles.index', 'active' => ['admin.roles.*']],
+                ['label' => 'Bandeaux des rubriques', 'icon' => 'fa-film', 'route' => 'admin.page-heroes.index', 'active' => ['admin.page-heroes.*']],
                 ['label' => 'Permissions', 'icon' => 'fa-key', 'route' => 'admin.permissions.index', 'active' => ['admin.permissions.*']],
                 ['label' => 'Intelligence artificielle', 'icon' => 'fa-robot', 'route' => 'admin.aitext.settings', 'active' => ['admin.aitext.*']],
                 ['label' => 'Sitemap', 'icon' => 'fa-sitemap', 'route' => 'admin.sitemap.index', 'active' => ['admin.sitemap.*']],

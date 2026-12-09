@@ -6,7 +6,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <form method="POST" action="{{ route('admin.categories.update', $category) }}">
+    <form method="POST" enctype="multipart/form-data" action="{{ route('admin.categories.update', $category) }}">
         @method('PUT')
         @include('admin.categories.partials.form', [
             'submitLabel' => 'Mettre A jour la categorie',

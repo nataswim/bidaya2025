@@ -107,6 +107,7 @@
     {{-- Barre de navigation du bas (téléphone) --}}
     <link rel="stylesheet" href="{{ asset('css/bottom-nav.css') . '?v=' . filemtime(public_path('css/bottom-nav.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/footer.css') . '?v=' . filemtime(public_path('css/footer.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/hero.css') . '?v=' . filemtime(public_path('css/hero.css')) }}">
 
     @stack('styles')
     <!-- Google tag (gtag.js) -->

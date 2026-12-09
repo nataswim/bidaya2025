@@ -9,7 +9,7 @@
         <p class="text-muted">{{ $exerciceSousCategory->name }}</p>
     </div>
 
-    <form method="POST" action="{{ route('admin.exercice-sous-categories.update', $exerciceSousCategory) }}">
+    <form method="POST" enctype="multipart/form-data" action="{{ route('admin.exercice-sous-categories.update', $exerciceSousCategory) }}">
         @method('PUT')
         @include('admin.exercice-sous-categories.partials.form', [
             'submitLabel' => 'Mettre à jour',

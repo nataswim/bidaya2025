@@ -5,7 +5,8 @@
 
 @section('content')
 <!-- Section titre avec breadcrumb -->
-<section class="py-5 text-white text-center nataswim-titre3">
+{{-- Bandeau de titre : vidéo ou couleur choisie dans l'admin (lot 64) --}}
+<x-hero :hero="$category" rubric="videos" class="py-5 text-white text-center">
     <div class="container">
  
 
@@ -24,7 +25,7 @@
                 </div>
 
     </div>
-</section>
+</x-hero>
 
 
 

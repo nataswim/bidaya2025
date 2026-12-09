@@ -6,7 +6,8 @@
 
 @section('content')
 <!-- En-tête de la catégorie -->
-<section class="py-5 bg-primary text-white nataswim-titre3">
+{{-- Bandeau de titre : vidéo ou couleur choisie dans l'admin (lot 64) --}}
+<x-hero :hero="$category" rubric="posts" class="py-5 text-white">
     <div class="container-lg">
         <div class="row align-items-center">
             <div class="col-lg-8">
@@ -60,7 +61,7 @@
             @endif
         </div>
     </div>
-</section>
+</x-hero>
 
 <!-- Liste des articles -->
 <section class="py-5">

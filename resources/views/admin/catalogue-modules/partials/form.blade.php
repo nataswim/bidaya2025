@@ -59,6 +59,7 @@
                 </div>
             </div>
         </div>
+        @include('admin.partials.hero-fields', ['heroModel' => $catalogueModule ?? null, 'rubric' => 'catalogue'])
     </div>
 
     <div class="col-lg-4">

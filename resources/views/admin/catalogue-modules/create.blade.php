@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <form method="POST" action="{{ route('admin.catalogue-modules.store') }}">
+    <form method="POST" enctype="multipart/form-data" action="{{ route('admin.catalogue-modules.store') }}">
         @include('admin.catalogue-modules.partials.form', [
             'submitLabel' => 'Créer le module'
         ])

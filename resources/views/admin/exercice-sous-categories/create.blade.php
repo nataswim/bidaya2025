@@ -9,7 +9,7 @@
         <p class="text-muted">Ajoutez une nouvelle sous-catégorie pour affiner l'organisation</p>
     </div>
 
-    <form method="POST" action="{{ route('admin.exercice-sous-categories.store') }}">
+    <form method="POST" enctype="multipart/form-data" action="{{ route('admin.exercice-sous-categories.store') }}">
         @include('admin.exercice-sous-categories.partials.form', [
             'submitLabel' => 'Créer la sous-catégorie'
         ])

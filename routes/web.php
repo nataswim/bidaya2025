@@ -404,6 +404,10 @@ Route::patch('users/{user}/update-role', [UserController::class, 'updateRole'])-
     Route::get('premiums-expiring', [\App\Http\Controllers\Admin\ExpiringPremiumController::class, 'index'])->name('premiums.expiring');
     Route::post('premiums-expiring/{user}/remind', [\App\Http\Controllers\Admin\ExpiringPremiumController::class, 'remind'])->name('premiums.remind');
     // Notifications de l'application
+    // Bandeaux de titre des 7 pages principales des rubriques (lot 64)
+    Route::get('bandeaux-rubriques', [\App\Http\Controllers\Admin\PageHeroController::class, 'index'])->name('page-heroes.index');
+    Route::get('bandeaux-rubriques/{key}', [\App\Http\Controllers\Admin\PageHeroController::class, 'edit'])->name('page-heroes.edit');
+    Route::put('bandeaux-rubriques/{key}', [\App\Http\Controllers\Admin\PageHeroController::class, 'update'])->name('page-heroes.update');
     Route::get('app-notifications', [\App\Http\Controllers\Admin\AppNotificationController::class, 'index'])->name('app-notifications.index');
     Route::post('app-notifications', [\App\Http\Controllers\Admin\AppNotificationController::class, 'store'])->name('app-notifications.store');
     Route::get('app-notifications/users', [\App\Http\Controllers\Admin\AppNotificationController::class, 'searchUsers'])->name('app-notifications.users');

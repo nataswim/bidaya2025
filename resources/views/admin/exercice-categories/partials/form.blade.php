@@ -99,6 +99,7 @@
                 </div>
             </div>
         </div>
+        @include('admin.partials.hero-fields', ['heroModel' => $exerciceCategory ?? null, 'rubric' => 'exercices'])
     </div>
 
     <!-- Sidebar -->

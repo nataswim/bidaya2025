@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Support\HeroBackground;
 use App\Http\Controllers\Controller;
 use App\Models\CatalogueSection;
 use App\Http\Requests\StoreCatalogueSectionRequest;
@@ -72,7 +73,10 @@ class CatalogueSectionController extends Controller
         }
         
         // 🇬🇧 Create section / 🇫🇷 Créer la section
+        // Arrière-plan du titre (vidéo / couleur), validé avant l'enregistrement
+        $hero = HeroBackground::validate($request);
         $section = CatalogueSection::create($data);
+        HeroBackground::apply($section, $hero, $request);
 
         $action = $request->input('action', 'save');
         
@@ -114,7 +118,9 @@ class CatalogueSectionController extends Controller
         }
         
         // 🇬🇧 Update section / 🇫🇷 Mettre à jour la section
+        $hero = HeroBackground::validate($request);
         $catalogueSection->update($data);
+        HeroBackground::apply($catalogueSection, $hero, $request);
 
         $action = $request->input('action', 'save');
         

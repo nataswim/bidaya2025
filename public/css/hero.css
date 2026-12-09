@@ -1,0 +1,15 @@
+/* Bandeaux de titre avec arrière-plan vidéo (serveur / YouTube) ou couleur — App\Support\HeroBackground */
+.nh-hero { position: relative; overflow: hidden; min-height: 300px; display: flex; align-items: center; background: none !important; }
+.nh-hero-content { position: relative; z-index: 3; width: 100%; }
+.nh-hero-color { position: absolute; inset: 0; z-index: 0; }
+.nh-hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; pointer-events: none; }
+.nh-hero-overlay { position: absolute; inset: 0; z-index: 2; background: rgba(0, 0, 0, .45); }
+
+/* YouTube : la vidéo couvre tout le bandeau (format 16/9 agrandi et centré) */
+.nh-hero-yt { overflow: hidden; container-type: size; }
+.nh-hero-yt iframe { position: absolute; top: 50%; left: 50%; border: 0; width: max(100cqw, 177.78cqh); height: max(56.25cqw, 100cqh); transform: translate(-50%, -50%) scale(1.15); }
+
+/* Animations réduites demandées par le visiteur : couleur seule */
+@media (prefers-reduced-motion: reduce) {
+    .nh-hero-media, .nh-hero-overlay { display: none; }
+}

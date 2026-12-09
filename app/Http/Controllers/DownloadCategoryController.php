@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\HeroBackground;
 use App\Models\DownloadCategory;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreDownloadCategoryRequest;
@@ -69,7 +70,10 @@ class DownloadCategoryController extends Controller
             $data['slug'] = \Str::slug($data['name']);
         }
         
+        // Arrière-plan du titre (vidéo / couleur), validé avant l'enregistrement
+        $hero = HeroBackground::validate($request);
         $category = DownloadCategory::create($data);
+        HeroBackground::apply($category, $hero, $request);
 
         return redirect()->route('admin.download-categories.index')
             ->with('success', 'Categorie creee avec succes.');
@@ -102,7 +106,9 @@ class DownloadCategoryController extends Controller
             $data['slug'] = \Str::slug($data['name']);
         }
         
+        $hero = HeroBackground::validate($request);
         $downloadCategory->update($data);
+        HeroBackground::apply($downloadCategory, $hero, $request);
 
         return redirect()->route('admin.download-categories.index')
             ->with('success', 'Categorie mise A jour avec succes.');
