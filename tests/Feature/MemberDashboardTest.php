@@ -106,6 +106,9 @@ class MemberDashboardTest extends TestCase
             ->assertDontSee('Votre compte vous donne un aperçu du site')
             ->assertSee('Visiteur ou Premium ?')
             ->assertSee('Planification des séances')
+            ->assertSee('Limité à 20 % du contenu')
+            ->assertDontSee('En accès libre')
+            ->assertSee('mbr-status-note--visitor')
             ->assertSee('mbr-btn-premium')
             ->getContent();
 

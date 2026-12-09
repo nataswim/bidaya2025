@@ -3,8 +3,8 @@
     // [fonction, accès visiteur (true / false / texte), accès premium]
     $compareRows = [
         ['Outils et calculateurs', true, true],
-        ['Dossiers, articles et fiches techniques', 'En accès libre', 'Tous'],
-        ['Vidéos', 'En accès libre', 'Toutes'],
+        ['Dossiers, articles et fiches techniques', 'Limité à 20 % du contenu', 'Tous'],
+        ['Vidéos', 'Limité à 20 % du contenu', 'Toutes'],
         ['Planification des séances', false, true],
         ['Mes progrès', false, true],
         ['Plans d\'entraînement', false, true],

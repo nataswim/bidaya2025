@@ -30,7 +30,7 @@
                 ({{ $status['pendingPayment']->plan_name }}) a bien été reçu : votre accès Premium sera activé très prochainement.
             </div>
         @elseif ($status['isVisitor'])
-            <div class="mbr-status-note">
+            <div class="mbr-status-note mbr-status-note--visitor">
                 Votre profil visiteur est créé : vous pouvez déjà utiliser les outils du site et consulter les dossiers, fiches et articles thématiques.
                 Passez au statut <strong>membre Premium</strong> pour planifier vos séances, suivre vos progrès, accéder aux plans d'entraînement
                 et à tous les contenus : 3, 6 ou 12 mois, paiement unique, sans abonnement.

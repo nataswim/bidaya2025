@@ -12,6 +12,10 @@
 .mbr-status-note { padding: .85rem 1.5rem; background: var(--n-soft); color: var(--n-dark); font-size: .95rem; }
 .mbr-status-note--wait { background: #fff7e0; }
 .mbr-status-note--warn { background: #fdecea; }
+.mbr-status-note--visitor { background: #e6f7ef; }
+
+/* Carte « Bien démarrer » */
+.mbr-onboarding { background: #fef3dc !important; }
 
 /* Bouton rouge « Passer Premium » (couleur fixée : le thème redéfinit les boutons Bootstrap) */
 .mbr-btn-premium { background: #dc3545 !important; border-color: #dc3545 !important; color: #fff !important; }
@@ -47,7 +51,7 @@
 .mbr-line-label { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--n-muted); margin-bottom: .25rem; }
 
 /* Tuiles d'accès rapide */
-.mbr-tile { border-radius: 14px; color: var(--n-dark); transition: transform .2s ease, box-shadow .2s ease; }
+.mbr-tile { border-radius: 14px; background: #e3f6f9 !important; color: var(--n-dark); transition: transform .2s ease, box-shadow .2s ease; }
 .mbr-tile:hover, .mbr-tile:focus { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(1, 115, 180, .18) !important; color: var(--n-dark); }
 .mbr-tile-icon { width: 56px; height: 56px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #fff; background: linear-gradient(135deg, var(--n-primary), var(--n-secondary)); }
 .mbr-premium-badge { background: #fff4d6; color: #8a6100; font-weight: 600; }
