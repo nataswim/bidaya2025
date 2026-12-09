@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Event;
+use App\Models\Post;
 use App\Models\Role;
 use App\Models\User;
+use App\Models\Video;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -72,7 +74,8 @@ class MemberDashboardTest extends TestCase
 
         $this->actingAs($this->userWithRole('visitor'))
             ->get(route('user.dashboard'))
-            ->assertDontSee('Mes plans d&#039;entraînement', false)
+            ->assertSee('Mes plans d&#039;entraînement', false) // visible mais verrouillé (lot 60)
+            ->assertDontSee(route('user.training.index'))
             ->assertSee('Catalogue de formation');
     }
 
@@ -91,5 +94,59 @@ class MemberDashboardTest extends TestCase
         // « Bien démarrer » est maintenant placé après les contenus du site
         $this->assertGreaterThan(strpos($html, 'id="mbr-site"'), strpos($html, 'id="mbr-start"'));
         $this->assertGreaterThan(strpos($html, 'id="mbr-tiles"'), strpos($html, 'id="mbr-start"'));
+    }
+
+    public function test_un_visiteur_voit_le_comparatif_et_le_bouton_rouge(): void
+    {
+        $html = $this->actingAs($this->userWithRole('visitor'))
+            ->get(route('user.dashboard'))
+            ->assertOk()
+            ->assertSee('Votre profil visiteur est créé')
+            ->assertSee('membre Premium')
+            ->assertDontSee('Votre compte vous donne un aperçu du site')
+            ->assertSee('Visiteur ou Premium ?')
+            ->assertSee('Planification des séances')
+            ->assertSee('mbr-btn-premium')
+            ->getContent();
+
+        // Le bouton rouge est placé sous le comparatif
+        $this->assertGreaterThan(strpos($html, 'mbr-compare-table'), strpos($html, 'mbr-btn-premium'));
+    }
+
+    public function test_un_premium_ne_voit_pas_le_comparatif(): void
+    {
+        $this->actingAs($this->userWithRole('user', ['premium_until' => now()->addMonths(2)]))
+            ->get(route('user.dashboard'))
+            ->assertOk()
+            ->assertDontSee('Visiteur ou Premium ?')
+            ->assertDontSee('mbr-btn-premium');
+    }
+
+    public function test_les_nouveautes_sont_en_bas_avec_les_10_dernieres_publications_melangees(): void
+    {
+        // 11 articles (le plus ancien ne doit pas apparaître) et 1 vidéo récente
+        foreach (range(1, 11) as $i) {
+            Post::create(['name' => "Article numéro $i", 'slug' => "article-numero-$i", 'status' => 'published',
+                'visibility' => 'public', 'published_at' => now()->subDays(20 - $i)]);
+        }
+        Video::create(['title' => 'Vidéo crawl', 'slug' => 'video-crawl', 'type' => 'youtube',
+            'external_url' => 'https://www.youtube.com/watch?v=abc', 'is_published' => true,
+            'visibility' => 'public', 'published_at' => now()->subDay()]);
+
+        $html = $this->actingAs($this->userWithRole('visitor'))
+            ->get(route('user.dashboard'))
+            ->assertOk()
+            ->assertSee('Vidéo crawl')
+            ->assertSee('Article numéro 11')
+            ->assertSee('Article numéro 3')
+            ->assertDontSee('Article numéro 2')
+            ->getContent();
+
+        preg_match('/<ul class="list-unstyled mb-0 mbr-news">(.*?)<\/ul>/s', $html, $m);
+        $this->assertSame(10, substr_count($m[1] ?? '', '<li>'));
+
+        // Après « Contenus du site » et « Bien démarrer »
+        $this->assertGreaterThan(strpos($html, 'id="mbr-site"'), strpos($html, 'id="mbr-news"'));
+        $this->assertGreaterThan(strpos($html, 'id="mbr-start"'), strpos($html, 'id="mbr-news"'));
     }
 }

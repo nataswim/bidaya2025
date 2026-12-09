@@ -82,10 +82,15 @@
                                 </li>
                             @else
                                 <li>
-                                    <a href="{{ $item['url'] }}" class="adm-nav-link {{ $item['active'] ? 'active' : '' }}"
+                                    <a href="{{ $item['url'] }}" class="adm-nav-link {{ $item['active'] ? 'active' : '' }} {{ ! empty($item['locked']) ? 'is-locked' : '' }}"
                                        @if ($item['active']) aria-current="page" @endif>
                                         <i class="fas {{ $item['icon'] }} fa-fw" aria-hidden="true"></i>
                                         <span>{{ $item['label'] }}</span>
+                                        {{-- Fonction Premium verrouillée pour un visiteur : le lien mène aux tarifs --}}
+                                        @if (! empty($item['locked']))
+                                            <span class="mbr-lock ms-auto"><i class="fas fa-lock" aria-hidden="true"></i> Premium</span>
+                                            <span class="visually-hidden"> : réservé au Premium, voir les formules</span>
+                                        @endif
                                         {{-- Compteur des activités de la semaine --}}
                                         @if ($item['badge'] === 'calendar')
                                             <x-calendar-badge />

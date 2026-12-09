@@ -13,6 +13,29 @@
 .mbr-status-note--wait { background: #fff7e0; }
 .mbr-status-note--warn { background: #fdecea; }
 
+/* Bouton rouge « Passer Premium » (couleur fixée : le thème redéfinit les boutons Bootstrap) */
+.mbr-btn-premium { background: #dc3545 !important; border-color: #dc3545 !important; color: #fff !important; }
+.mbr-btn-premium:hover, .mbr-btn-premium:focus-visible { background: #b02a37 !important; border-color: #b02a37 !important; color: #fff !important; }
+
+/* Comparatif Visiteur / Premium (visiteurs) */
+.mbr-compare { border-top: 1px solid var(--n-line); }
+.mbr-compare-table { max-width: 640px; margin-left: auto; margin-right: auto; }
+.mbr-compare-table th, .mbr-compare-table td { padding: .55rem .75rem; }
+.mbr-compare-table thead th { font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; color: var(--n-muted); }
+.mbr-compare-table th.mbr-compare-premium { color: #b02a37; }
+.mbr-compare-premium { background: #fff5f5; }
+.mbr-yes { color: #198754; font-weight: 700; font-size: 1.1rem; }
+.mbr-no { color: #adb5bd; font-weight: 700; font-size: 1.1rem; }
+@media (max-width: 575.98px) {
+    .mbr-compare-table th, .mbr-compare-table td { padding: .5rem .35rem; font-size: .9rem; }
+    .mbr-compare-table thead th { font-size: .72rem; letter-spacing: 0; }
+}
+
+/* Menu de gauche : fonctions Premium verrouillées pour un visiteur */
+.adm-nav-link.is-locked { color: var(--n-muted); }
+.mbr-lock { font-size: .7rem; font-weight: 600; padding: .1rem .45rem; border-radius: 999px; background: #fff4d6; color: #8a6100; white-space: nowrap; }
+.mbr-lock i { font-size: .65rem; }
+
 /* Chiffres de la semaine */
 .mbr-kpi { display: flex; flex-direction: column; align-items: center; text-align: center; padding: .9rem .5rem; border-radius: 12px; background: var(--n-soft); color: var(--n-dark); height: 100%; }
 .mbr-kpi strong { font-size: 1.6rem; line-height: 1.1; color: var(--n-primary); }
@@ -64,8 +87,8 @@
 .mbr-bell + .adm-topbar-right { margin-left: 0; }
 
 /* Contenus du site (tableau de bord) : cartes de couleurs claires */
-.mbr-site-card { display: flex; flex-direction: column; gap: .25rem; height: 100%; padding: 1rem 1.1rem; border-radius: 14px; background: var(--c-bg); color: var(--c-fg); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.mbr-site-card { display: flex; flex-direction: column; gap: .25rem; height: 100%; padding: 1rem 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--n-line); box-shadow: 0 1px 3px rgb(0 0 0 / 6%); color: var(--c-fg); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
 .mbr-site-card:hover, .mbr-site-card:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(0 0 0 / 10%); color: var(--c-fg); }
-.mbr-site-card i { font-size: 1.35rem; margin-bottom: .2rem; }
+.mbr-site-card i { width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--c-bg); font-size: 1.2rem; margin-bottom: .35rem; }
 .mbr-site-title { font-weight: 700; color: var(--n-dark); }
 .mbr-site-text { font-size: .82rem; color: var(--n-muted); }

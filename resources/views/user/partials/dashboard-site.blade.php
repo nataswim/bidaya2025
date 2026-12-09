@@ -1,4 +1,4 @@
-{{-- Bloc du tableau de bord membre (voir user/dashboard.blade.php) : accès aux contenus du site, couleurs claires comme le tableau de bord de l'administration --}}
+{{-- Bloc du tableau de bord membre (voir user/dashboard.blade.php) : accès aux contenus du site, cartes blanches (la couleur de la rubrique reste sur l'icône) --}}
 <section class="mb-4" aria-labelledby="mbr-site">
     <h2 id="mbr-site" class="h5 mb-3"><i class="fas fa-water text-primary me-2" aria-hidden="true"></i>Contenus du site</h2>
     <div class="row g-3">

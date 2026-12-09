@@ -1,5 +1,5 @@
 {{-- Bloc du tableau de bord membre (voir user/dashboard.blade.php) --}}
-{{-- Nouveautés --}}
+{{-- Nouveautés : les 10 dernières publications (articles, fiches, séances, vidéos) --}}
 @if ($news)
     <section class="card border-0 shadow-sm mb-4" aria-labelledby="mbr-news">
         <div class="card-body p-4">

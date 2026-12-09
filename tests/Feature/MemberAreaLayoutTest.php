@@ -30,7 +30,7 @@ class MemberAreaLayoutTest extends TestCase
         return $m[0] ?? '';
     }
 
-    public function test_un_visiteur_voit_le_menu_membre_sans_la_planification(): void
+    public function test_un_visiteur_voit_mon_suivi_verrouille(): void
     {
         $html = $this->actingAs($this->userWithRole('visitor'))
             ->get(route('user.dashboard'))
@@ -39,12 +39,19 @@ class MemberAreaLayoutTest extends TestCase
             ->getContent();
 
         $menu = $this->sidebar($html);
-        $this->assertStringNotContainsString('Carnets', $menu); // réservés au Premium
         $this->assertStringContainsString('Mon profil', $menu);
         $this->assertStringContainsString('Passer Premium', $menu);
         $this->assertStringContainsString('Contenus du site', $menu);
-        $this->assertStringNotContainsString('Planification', $menu);
         $this->assertStringContainsString('aria-current="page"', $menu);
+
+        // « Mon suivi » visible mais verrouillé : 4 cadenas, liens vers les tarifs, jamais vers les fonctions
+        $this->assertStringContainsString('Planification', $menu);
+        $this->assertStringContainsString('Carnets', $menu);
+        $this->assertSame(4, substr_count($menu, 'is-locked'));
+        $this->assertStringNotContainsString(route('user.calendar.index'), $menu);
+        $this->assertStringNotContainsString(route('user.notebooks.index'), $menu);
+        $this->assertStringNotContainsString(route('user.progress'), $menu);
+        $this->assertStringNotContainsString(route('user.training.index'), $menu);
     }
 
     public function test_un_premium_voit_la_planification_et_pas_passer_premium(): void
@@ -56,6 +63,8 @@ class MemberAreaLayoutTest extends TestCase
 
         $this->assertStringContainsString('Planification', $menu);
         $this->assertStringNotContainsString('Passer Premium', $menu);
+        $this->assertStringNotContainsString('is-locked', $menu);
+        $this->assertStringContainsString(route('user.calendar.index'), $menu);
     }
 
     public function test_le_lien_administration_n_apparait_que_pour_un_admin(): void

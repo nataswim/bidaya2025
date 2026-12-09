@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
  *   - lien direct      : ['label', 'icon', 'route', 'active' => [motifs], 'roles' => [...]]
  *   - entrée dépliante : ['label', 'icon', 'links' => [liens…]]
  * Sans « roles », l'entrée est visible par tout compte connecté.
+ * Avec « teaser » => true, un compte sans le rôle voit quand même l'entrée, verrouillée (cadenas) et menant aux tarifs.
  * Les liens dont la route n'existe pas sont ignorés ; une rubrique vide disparaît.
  */
 class MemberMenu
@@ -24,16 +25,16 @@ class MemberMenu
             ]],
 
             ['heading' => 'Mon suivi', 'items' => [
-                // Planification, progrès et plans : réservés aux premiums, éditeurs et administrateurs (comme avant)
+                // Planification, progrès, plans et carnets : réservés aux premiums, éditeurs et administrateurs.
+                // Un visiteur les voit verrouillés (teaser) : le lien mène aux tarifs.
                 ['label' => 'Planification', 'icon' => 'fa-calendar-alt', 'route' => 'user.calendar.index', 'active' => ['user.calendar.*'],
-                    'roles' => ['user', 'editor', 'admin'], 'badge' => 'calendar'],
+                    'roles' => ['user', 'editor', 'admin'], 'badge' => 'calendar', 'teaser' => true],
                 ['label' => 'Mes progrès', 'icon' => 'fa-chart-line', 'route' => 'user.progress', 'active' => ['user.progress'],
-                    'roles' => ['user', 'editor', 'admin']],
+                    'roles' => ['user', 'editor', 'admin'], 'teaser' => true],
                 ['label' => 'Mes plans d\'entraînement', 'icon' => 'fa-route', 'route' => 'user.training.index', 'active' => ['user.training.*'],
-                    'roles' => ['user', 'editor', 'admin']],
-                // Carnets : réservés aux premiums, éditeurs et administrateurs (NotebookController)
+                    'roles' => ['user', 'editor', 'admin'], 'teaser' => true],
                 ['label' => 'Carnets', 'icon' => 'fa-book', 'route' => 'user.notebooks.index', 'active' => ['user.notebooks.*'],
-                    'roles' => ['user', 'editor', 'admin']],
+                    'roles' => ['user', 'editor', 'admin'], 'teaser' => true],
             ]],
 
             ['heading' => 'Mon compte', 'items' => [
@@ -75,6 +76,19 @@ class MemberMenu
 
             foreach ($group['items'] as $item) {
                 if (!self::allowed($item, $user)) {
+                    // Entrée Premium montrée verrouillée : pas de lien vers la fonction, seulement vers les tarifs
+                    if ($user && !empty($item['teaser']) && Route::has('payments.index')) {
+                        $items[] = [
+                            'label' => $item['label'],
+                            'route' => 'payments.index',
+                            'url' => route('payments.index'),
+                            'active' => false,
+                            'icon' => $item['icon'],
+                            'badge' => null,
+                            'locked' => true,
+                        ];
+                    }
+
                     continue;
                 }
 
@@ -100,7 +114,7 @@ class MemberMenu
                 }
 
                 if ($link = self::link($item)) {
-                    $items[] = $link + ['icon' => $item['icon'], 'badge' => $item['badge'] ?? null];
+                    $items[] = $link + ['icon' => $item['icon'], 'badge' => $item['badge'] ?? null, 'locked' => false];
                 }
             }
 

@@ -8,6 +8,7 @@ use App\Models\Fiche;
 use App\Models\Notebook;
 use App\Models\Post;
 use App\Models\UserPlan;
+use App\Models\Video;
 use App\Models\Workout;
 use App\Support\MemberProfile;
 use Illuminate\Http\Request;
@@ -15,7 +16,7 @@ use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
- * Tableau de bord de l'espace membre : statut du compte, bien démarrer, ma semaine, accès rapides, nouveautés.
+ * Tableau de bord de l'espace membre : statut du compte, ma semaine, accès rapides, contenus du site, bien démarrer, nouveautés (en bas).
  * Les accès rapides et l'ordre des blocs dépendent du profil (sportif ou entraîneur, voir MemberProfile).
  */
 class DashboardController extends Controller
@@ -142,34 +143,57 @@ class DashboardController extends Controller
         ];
     }
 
-    /** Nouveautés : le dernier article, la dernière fiche et la dernière séance publiés */
+    /** Nombre de publications affichées dans « Nouveautés » */
+    public const NEWS_COUNT = 10;
+
+    /**
+     * Nouveautés : les 10 dernières publications, articles, fiches, séances et vidéos mélangés, triés par date
+     */
     private function news(): array
     {
-        $news = [];
+        $limit = self::NEWS_COUNT;
+        $news = collect();
 
-        $article = Post::where('status', 'published')->whereNotNull('published_at')
-            ->orderByDesc('published_at')->first();
-        if ($article) {
-            $news[] = ['type' => 'Article', 'icon' => 'fa-newspaper', 'title' => $this->plain($article->name),
-                'url' => route('public.show', $article), 'date' => $article->published_at];
-        }
+        // Articles publiés
+        Post::where('status', 'published')->whereNotNull('published_at')
+            ->orderByDesc('published_at')->limit($limit)->get()
+            ->each(function ($article) use ($news) {
+                $news->push(['type' => 'Article', 'icon' => 'fa-newspaper', 'title' => $this->plain($article->name),
+                    'url' => route('public.show', $article), 'date' => $article->published_at]);
+            });
 
-        $fiche = Fiche::with('category')->where('is_published', true)->where('visibility', 'public')
+        // Fiches techniques publiques publiées
+        Fiche::with('category')->where('is_published', true)->where('visibility', 'public')
             ->whereNotNull('published_at')->where('published_at', '<=', now())
-            ->orderByDesc('created_at')->first();
-        if ($fiche && $fiche->category) {
-            $news[] = ['type' => 'Fiche technique', 'icon' => 'fa-file-alt', 'title' => $this->plain($fiche->title),
-                'url' => route('public.fiches.show', [$fiche->category, $fiche]), 'date' => $fiche->created_at];
-        }
+            ->orderByDesc('created_at')->limit($limit)->get()
+            ->each(function ($fiche) use ($news) {
+                if ($fiche->category) {
+                    $news->push(['type' => 'Fiche technique', 'icon' => 'fa-file-alt', 'title' => $this->plain($fiche->title),
+                        'url' => route('public.fiches.show', [$fiche->category, $fiche]), 'date' => $fiche->created_at]);
+                }
+            });
 
-        $workout = Workout::with('categories.section')->orderByDesc('created_at')->first();
-        $category = $workout?->categories->first();
-        if ($workout && $category && $category->section) {
-            $news[] = ['type' => 'Séance', 'icon' => 'fa-swimmer', 'title' => $this->plain($workout->title),
-                'url' => route('public.workouts.show', [$category->section, $category, $workout]), 'date' => $workout->created_at];
-        }
+        // Séances (rangées dans une catégorie et une section)
+        Workout::with('categories.section')->orderByDesc('created_at')->limit($limit)->get()
+            ->each(function ($workout) use ($news) {
+                $category = $workout->categories->first();
+                if ($category && $category->section) {
+                    $news->push(['type' => 'Séance', 'icon' => 'fa-swimmer', 'title' => $this->plain($workout->title),
+                        'url' => route('public.workouts.show', [$category->section, $category, $workout]), 'date' => $workout->created_at]);
+                }
+            });
 
-        return $news;
+        // Vidéos publiées (mêmes règles que la liste publique des vidéos)
+        Video::where('is_published', true)->whereNotNull('published_at')->where('published_at', '<=', now())
+            ->whereIn('visibility', ['public', 'authenticated'])
+            ->orderByDesc('published_at')->limit($limit)->get()
+            ->each(function ($video) use ($news) {
+                $news->push(['type' => 'Vidéo', 'icon' => 'fa-circle-play', 'title' => $this->plain($video->title),
+                    'url' => route('public.videos.show', $video), 'date' => $video->published_at]);
+            });
+
+        return $news->sortByDesc(fn ($item) => $item['date']?->getTimestamp() ?? 0)
+            ->take($limit)->values()->all();
     }
 
     /** Titre sans balises HTML (certains titres en contiennent) */

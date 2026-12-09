@@ -20,11 +20,6 @@
                     @endif
                 </p>
             </div>
-            @if ($status['isVisitor'] && ! $status['pendingPayment'])
-                <a href="{{ route('payments.index') }}" class="btn btn-primary btn-lg">
-                    <i class="fas fa-crown me-2" aria-hidden="true"></i>Passer Premium
-                </a>
-            @endif
         </div>
 
         {{-- Messages selon la situation --}}
@@ -36,9 +31,12 @@
             </div>
         @elseif ($status['isVisitor'])
             <div class="mbr-status-note">
-                Votre compte vous donne un aperçu du site. Le Premium débloque la planification, les plans d'entraînement et tous les contenus
-                (3, 6 ou 12 mois, paiement unique).
+                Votre profil visiteur est créé : vous pouvez déjà utiliser les outils du site et consulter les dossiers, fiches et articles thématiques.
+                Passez au statut <strong>membre Premium</strong> pour planifier vos séances, suivre vos progrès, accéder aux plans d'entraînement
+                et à tous les contenus : 3, 6 ou 12 mois, paiement unique, sans abonnement.
             </div>
+            {{-- Comparatif Visiteur / Premium + bouton rouge « Passer Premium » --}}
+            @include('user.partials.dashboard-compare')
         @elseif ($status['renewSoon'])
             <div class="mbr-status-note mbr-status-note--warn">
                 <i class="fas fa-bell me-2" aria-hidden="true"></i>
@@ -55,15 +53,13 @@
     {{-- Ordre des blocs selon le profil : l'entraîneur voit d'abord les ressources --}}
     @if ($profile === \App\Support\MemberProfile::COACH)
         @include('user.partials.dashboard-tiles')
-        @include('user.partials.dashboard-news')
         @include('user.partials.dashboard-week')
     @else
         @include('user.partials.dashboard-week')
         @include('user.partials.dashboard-tiles')
-        @include('user.partials.dashboard-news')
     @endif
 
-    {{-- Contenus du site : une carte de couleur claire par rubrique --}}
+    {{-- Contenus du site : une carte blanche par rubrique --}}
     @include('user.partials.dashboard-site')
 
     {{-- Bien démarrer : disparaît quand toutes les étapes sont faites --}}
@@ -93,6 +89,9 @@
             </div>
         </section>
     @endif
+
+    {{-- Nouveautés : les 10 dernières publications, en bas de la page --}}
+    @include('user.partials.dashboard-news')
 
     <div class="text-center my-4">
         {{-- Lien texte vers le guide --}}
