@@ -13,13 +13,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ShopProduct extends Model
 {
     protected $fillable = [
-        'shop_category_id', 'shop_subcategory_id', 'asin', 'title', 'slug', 'brand', 'description',
+        'shop_category_id', 'shop_subcategory_id', 'shop_brand_id', 'is_featured', 'asin', 'title', 'slug', 'brand', 'description',
         'features', 'image_url', 'image_path', 'status', 'sort_order', 'imported_at', 'rating', 'pros', 'cons',
     ];
 
     protected $casts = [
         'features' => 'array',
         'pros' => 'array',
+        'is_featured' => 'boolean',
         'cons' => 'array',
         'rating' => 'integer',
         'sort_order' => 'integer',
@@ -35,6 +36,18 @@ class ShopProduct extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(ShopCategory::class, 'shop_category_id');
+    }
+
+    /** Fiche de la marque (le texte « brand » reste le nom affiché) */
+    public function brandPage(): BelongsTo
+    {
+        return $this->belongsTo(ShopBrand::class, 'shop_brand_id');
+    }
+
+    /** Page de la marque si elle est active, sinon null */
+    public function getBrandUrlAttribute(): ?string
+    {
+        return $this->brandPage?->is_active ? route('shop.brand', $this->brandPage) : null;
     }
 
     public function subcategory(): BelongsTo
@@ -99,7 +112,7 @@ class ShopProduct extends Model
             'url' => route('shop.show', $this),
             'image' => $this->image_absolute,
             'description' => \Illuminate\Support\Str::limit(trim(strip_tags((string) $this->description)) ?: implode(' ', (array) $this->features), 500),
-            'brand' => $this->brand ? ['@type' => 'Brand', 'name' => $this->brand] : null,
+            'brand' => $this->brand ? array_filter(['@type' => 'Brand', 'name' => $this->brand, 'url' => $this->brand_url]) : null,
             'category' => $this->subcategory?->name ?? $this->category?->name,
         ]);
 

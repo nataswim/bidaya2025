@@ -86,7 +86,10 @@
                                 <span class="badge text-bg-warning">Sans catégorie</span>
                             @endif
                         </td>
-                        <td>{!! $product->isPublished() ? '<span class="badge text-bg-success">Publié</span>' : '<span class="badge text-bg-secondary">Brouillon</span>' !!}</td>
+                        <td>
+                            {!! $product->isPublished() ? '<span class="badge text-bg-success">Publié</span>' : '<span class="badge text-bg-secondary">Brouillon</span>' !!}
+                            @if ($product->is_featured)<span class="badge text-bg-warning">À la une</span>@endif
+                        </td>
                         <td class="text-center">{{ $product->clicks }}</td>
                         <td class="text-end text-nowrap">
                             @if ($product->isPublished() && $product->category)

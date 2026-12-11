@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasFaqSchema;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,6 +12,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class ShopCategory extends Model
 {
+    use HasFaqSchema;
+
     protected $fillable = ['name', 'slug', 'description', 'guide', 'faq', 'sort_order', 'is_active'];
 
     protected $casts = [
@@ -32,24 +35,6 @@ class ShopCategory extends Model
     public function products(): HasMany
     {
         return $this->hasMany(ShopProduct::class);
-    }
-
-    /** Données structurées schema.org « FAQPage » de la FAQ de la catégorie (null si vide) */
-    public function faqSchema(): ?array
-    {
-        if (empty($this->faq)) {
-            return null;
-        }
-
-        return [
-            '@context' => 'https://schema.org',
-            '@type' => 'FAQPage',
-            'mainEntity' => collect($this->faq)->map(fn ($item) => [
-                '@type' => 'Question',
-                'name' => $item['q'],
-                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']],
-            ])->values()->all(),
-        ];
     }
 
     public function scopeActive(Builder $query): Builder

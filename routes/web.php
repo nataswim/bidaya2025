@@ -215,6 +215,8 @@ Route::prefix('boutique')->name('shop.')->group(function () {
     Route::get('/', [\App\Http\Controllers\ShopController::class, 'index'])->name('index');
     Route::get('produit/{product}', [\App\Http\Controllers\ShopController::class, 'show'])->name('show');
     Route::get('amazon/{product:id}', [\App\Http\Controllers\ShopController::class, 'go'])->name('go');
+    Route::get('marques', [\App\Http\Controllers\ShopController::class, 'brands'])->name('brands');
+    Route::get('marque/{brand}', [\App\Http\Controllers\ShopController::class, 'brand'])->name('brand');
     Route::get('{category}', [\App\Http\Controllers\ShopController::class, 'category'])->name('category');
     Route::get('{category}/{subcategory:slug}', [\App\Http\Controllers\ShopController::class, 'subcategory'])->name('subcategory')->scopeBindings();
 });
@@ -428,6 +430,7 @@ Route::patch('users/{user}/update-role', [UserController::class, 'updateRole'])-
     Route::post('shop-products/amazon-test', [\App\Http\Controllers\Admin\ShopProductController::class, 'testConnection'])->name('shop-products.test');
     Route::post('shop-products/{shop_product}/refresh', [\App\Http\Controllers\Admin\ShopProductController::class, 'refresh'])->name('shop-products.refresh');
     Route::resource('shop-products', \App\Http\Controllers\Admin\ShopProductController::class)->except('show');
+    Route::resource('shop-brands', \App\Http\Controllers\Admin\ShopBrandController::class)->except('show');
     Route::resource('shop-categories', \App\Http\Controllers\Admin\ShopCategoryController::class)->except('show');
     Route::resource('shop-subcategories', \App\Http\Controllers\Admin\ShopSubcategoryController::class)->except('show');
     Route::resource('directory-categories', \App\Http\Controllers\Admin\DirectoryCategoryController::class)->except('show');

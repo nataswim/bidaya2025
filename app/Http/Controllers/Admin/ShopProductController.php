@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Exceptions\AmazonApiException;
 use App\Http\Controllers\Controller;
+use App\Models\ShopBrand;
 use App\Models\ShopCategory;
 use App\Models\ShopProduct;
 use App\Models\ShopSubcategory;
@@ -161,9 +162,11 @@ class ShopProductController extends Controller
 
         $updates = ['image_url' => $data['image'] ?: $shopProduct->image_url, 'imported_at' => now()];
         if ($request->boolean('texts')) {
+            $brand = ShopBrand::resolve($data['brand'] ?? null);
             $updates += array_filter([
                 'title' => Str::limit($data['title'], 250, ''),
-                'brand' => $data['brand'] ? Str::limit($data['brand'], 120, '') : null,
+                'brand' => $brand?->name,
+                'shop_brand_id' => $brand?->id,
                 'features' => $data['features'] ?: null,
             ]);
         }
@@ -231,7 +234,9 @@ class ShopProductController extends Controller
         }
 
         foreach ($items as $item) {
+            $brand = ShopBrand::resolve($item['brand'] ?? null);
             ShopProduct::create($this->fromAmazon($item) + [
+                'shop_brand_id' => $brand?->id,
                 'shop_category_id' => $data['shop_category_id'] ?? null,
                 'shop_subcategory_id' => $subcategoryId,
                 'status' => 'draft',
@@ -277,6 +282,7 @@ class ShopProductController extends Controller
         return [
             'product' => $product,
             'categories' => ShopCategory::ordered()->with('subcategories:id,shop_category_id,name')->get(['id', 'name']),
+            'brands' => ShopBrand::orderBy('name')->pluck('name'),
             'configured' => app(AmazonCreatorsService::class)->isConfigured(),
         ];
     }
@@ -298,6 +304,7 @@ class ShopProductController extends Controller
             'shop_category_id' => ['nullable', 'integer', 'exists:shop_categories,id'],
             'shop_subcategory_id' => ['nullable', 'integer', 'exists:shop_subcategories,id'],
             'status' => ['required', 'in:published,draft'],
+            'is_featured' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ], [
             'asin.regex' => 'Le code produit Amazon (ASIN) fait 10 caractères, lettres et chiffres.',
@@ -318,6 +325,11 @@ class ShopProductController extends Controller
         $data['pros'] = $this->lines($data['pros'] ?? null, 8);
         $data['cons'] = $this->lines($data['cons'] ?? null, 8);
         $data['rating'] = $data['rating'] ?? null;
+        $data['is_featured'] = $request->boolean('is_featured');
+        // Marque : reliée à sa fiche (créée si nouvelle), nom écrit comme dans la fiche
+        $brand = ShopBrand::resolve($data['brand'] ?? null);
+        $data['shop_brand_id'] = $brand?->id;
+        $data['brand'] = $brand?->name;
         unset($data['photo']);
 
         return $data;

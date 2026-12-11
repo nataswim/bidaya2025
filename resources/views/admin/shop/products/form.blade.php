@@ -56,7 +56,11 @@
                         </div>
                         <div class="col-sm-8">
                             <label for="brand" class="form-label fw-semibold">Marque</label>
-                            <input type="text" id="brand" name="brand" class="form-control @error('brand') is-invalid @enderror" value="{{ old('brand', $product->brand) }}" maxlength="120">
+                            <input type="text" id="brand" name="brand" list="brandList" class="form-control @error('brand') is-invalid @enderror" value="{{ old('brand', $product->brand) }}" maxlength="120" autocomplete="off">
+                            <datalist id="brandList">
+                                @foreach ($brands as $brandName)<option value="{{ $brandName }}">@endforeach
+                            </datalist>
+                            <div class="form-text">Choisissez une marque existante ou tapez-en une nouvelle (sa fiche sera créée).</div>
                             @error('brand')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                     </div>
@@ -154,6 +158,11 @@
                                 @endforeach
                             @endforeach
                         </select>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" role="switch" id="is_featured" name="is_featured" value="1" @checked(old('is_featured', $product->is_featured))>
+                        <label class="form-check-label fw-semibold" for="is_featured">À la une</label>
+                        <div class="form-text">Affiché dans le bandeau « À la une » en bas des fiches produits.</div>
                     </div>
                     <div class="mb-4">
                         <label for="sort_order" class="form-label fw-semibold">Ordre</label>

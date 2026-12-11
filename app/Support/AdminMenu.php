@@ -45,6 +45,7 @@ class AdminMenu
                 ['label' => 'Boutique', 'icon' => 'fa-bag-shopping', 'links' => [
                     ['label' => 'Produits', 'route' => 'admin.shop-products.index', 'active' => ['admin.shop-products.index', 'admin.shop-products.create', 'admin.shop-products.edit']],
                     ['label' => 'Rechercher sur Amazon', 'route' => 'admin.shop-products.search', 'active' => ['admin.shop-products.search']],
+                    ['label' => 'Marques', 'route' => 'admin.shop-brands.index', 'active' => ['admin.shop-brands.*']],
                     ['label' => 'Catégories', 'route' => 'admin.shop-categories.index', 'active' => ['admin.shop-categories.*']],
                     ['label' => 'Sous-catégories', 'route' => 'admin.shop-subcategories.index', 'active' => ['admin.shop-subcategories.*']],
                 ]],

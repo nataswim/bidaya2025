@@ -12,6 +12,7 @@
     <div class="container-lg">
         <h1>Boutique</h1>
         <p>Le matériel que nous recommandons pour nager, s'entraîner et récupérer.</p>
+        <a href="{{ route('shop.brands') }}" class="shop-head__link">Toutes les marques →</a>
     </div>
 </header>
 
@@ -42,6 +43,8 @@
                 @endforeach
             </div>
         @endif
+
+        <p class="text-center mt-4 mb-0"><a href="{{ route('shop.brands') }}" class="fw-semibold">Voir toutes les marques →</a></p>
 
         @include('public.shop.partials.disclosure')
     </div>

@@ -25,6 +25,22 @@ class AmazonLink
         ]);
     }
 
+    /** Ajoute (ou remplace) le tag d'affiliation dans un lien amazon.* ; les autres liens ne changent pas */
+    public static function withTag(string $url): string
+    {
+        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+        if (! preg_match('~(^|\.)amazon\.[a-z.]+$~', $host)) {
+            return $url;
+        }
+
+        $fragment = parse_url($url, PHP_URL_FRAGMENT);
+        parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+        $query['tag'] = config('services.amazon.tag', 'nataswim-21');
+        $base = strtok(preg_replace('~#.*$~', '', $url), '?');
+
+        return $base . '?' . http_build_query($query) . ($fragment ? '#' . $fragment : '');
+    }
+
     /**
      * ASIN trouvé dans un lien Amazon (/dp/, /gp/product/, /gp/aw/d/, /product/, ?asin=), un lien court
      * (amzn.to, amzn.eu…) ou un code seul ; null si rien n'est reconnu

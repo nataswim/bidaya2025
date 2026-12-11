@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Role;
+use App\Models\ShopBrand;
 use App\Models\ShopCategory;
 use App\Models\ShopProduct;
 use App\Models\ShopSubcategory;
@@ -459,5 +460,133 @@ class ShopTest extends TestCase
         ShopCategory::create(['name' => 'Plongée et apnée', 'slug' => 'plongee-et-apnee', 'is_active' => true]);
 
         $this->get(route('shop.index'))->assertOk()->assertSee('Matériel')->assertDontSee('Plongée et apnée');
+    }
+
+    public function test_la_marque_est_reliee_a_l_enregistrement_sans_doublon(): void
+    {
+        $category = ShopCategory::create(['name' => 'Matériel', 'slug' => 'materiel', 'is_active' => true]);
+        $admin = $this->admin();
+        $post = fn ($asin, $brand) => $this->actingAs($admin)->post(route('admin.shop-products.store'), [
+            'asin' => $asin, 'title' => "Produit {$asin}", 'brand' => $brand, 'status' => 'published', 'shop_category_id' => $category->id,
+        ])->assertSessionHasNoErrors();
+
+        $post('B000000001', 'Arena');
+        $post('B000000002', 'ARENA');   // même marque, autre écriture
+        $post('B000000003', 'Speedo');
+
+        $this->assertSame(2, ShopBrand::count());
+        $arena = ShopBrand::where('slug', 'arena')->firstOrFail();
+        $this->assertSame(2, $arena->products()->count());
+        $this->assertSame('Arena', ShopProduct::where('asin', 'B000000002')->value('brand'));
+    }
+
+    public function test_import_amazon_cree_et_relie_la_marque(): void
+    {
+        $this->fakeAmazon();
+
+        $this->actingAs($this->admin())->post(route('admin.shop-products.import'), ['asins' => ['B000TEST01']]);
+
+        $product = ShopProduct::where('asin', 'B000TEST01')->firstOrFail();
+        $this->assertSame('Arena', $product->brandPage->name);
+    }
+
+    public function test_commande_sync_brands_relie_les_produits_existants(): void
+    {
+        $product = $this->product(['brand' => 'Arena']);
+        $this->product(['asin' => 'B000000009', 'slug' => 'autre', 'brand' => 'arena ']);
+        $this->assertNull($product->shop_brand_id);
+
+        $this->artisan('shop:sync-brands', ['--dry-run' => true])->assertSuccessful();
+        $this->assertSame(0, ShopBrand::count());
+
+        $this->artisan('shop:sync-brands')->assertSuccessful();
+        $this->assertSame(1, ShopBrand::count());
+        $this->assertSame(2, ShopProduct::whereNotNull('shop_brand_id')->count());
+
+        $this->artisan('shop:sync-brands')->assertSuccessful(); // relançable
+        $this->assertSame(1, ShopBrand::count());
+    }
+
+    public function test_admin_fiche_marque_logo_liens_guide_faq(): void
+    {
+        Storage::fake('public');
+        $brand = ShopBrand::create(['name' => 'Arena', 'slug' => 'arena', 'is_active' => true]);
+        $this->product(['shop_brand_id' => $brand->id]);
+
+        $this->actingAs($this->admin())->put(route('admin.shop-brands.update', $brand), [
+            'name' => 'Arena', 'is_active' => 1,
+            'description' => 'Marque de natation de compétition.',
+            'website_url' => 'https://www.arenasport.com',
+            'amazon_url' => 'https://www.amazon.fr/stores/arena/page/ABC?ref_=ast_bln&tag=autre-21',
+            'logo' => UploadedFile::fake()->image('arena.png', 400, 160),
+            'guide' => 'Les gammes Arena.',
+            'faq' => [['q' => 'Arena taille-t-elle petit ?', 'a' => 'Prenez votre taille habituelle.']],
+        ])->assertSessionHasNoErrors();
+
+        $brand->refresh();
+        Storage::disk('public')->assertExists($brand->logo_path);
+        $this->assertStringContainsString('tag=nataswim-21', $brand->amazon_affiliate_url);
+        $this->assertStringNotContainsString('autre-21', $brand->amazon_affiliate_url);
+
+        $this->actingAs($this->admin())->put(route('admin.shop-brands.update', $brand), [
+            'name' => 'Arena', 'amazon_url' => 'https://www.decathlon.fr/arena',
+        ])->assertSessionHasErrors('amazon_url');
+    }
+
+    public function test_pages_publiques_des_marques(): void
+    {
+        $arena = ShopBrand::create(['name' => 'Arena', 'slug' => 'arena', 'is_active' => true, 'logo_path' => 'boutique/marques/arena.png',
+            'description' => 'Spécialiste de la natation.', 'website_url' => 'https://www.arenasport.com',
+            'amazon_url' => 'https://www.amazon.fr/stores/arena/page/ABC', 'faq' => [['q' => 'Question Arena ?', 'a' => 'Réponse.']]]);
+        ShopBrand::create(['name' => 'Vide', 'slug' => 'vide', 'is_active' => true]);
+        $product = $this->product(['shop_brand_id' => $arena->id]);
+
+        $this->get(route('shop.brands'))->assertOk()->assertSee('Arena')->assertDontSee('>Vide<', false)
+            ->assertSee(url('storage/boutique/marques/arena.png'), false);
+
+        $html = $this->get(route('shop.brand', $arena))
+            ->assertOk()
+            ->assertSee('Logo Arena', false)
+            ->assertSee('Spécialiste de la natation.')
+            ->assertSee('https://www.arenasport.com', false)
+            ->assertSee('tag=nataswim-21', false)
+            ->assertSee('Plaquettes Arena')
+            ->assertSee('Question Arena ?')
+            ->assertSee('"@type":"Brand"', false)
+            ->assertSee('"@type":"FAQPage"', false)
+            ->assertSee('<meta property="og:image" content="' . url('storage/boutique/marques/arena.png') . '">', false)
+            ->getContent();
+
+        // Marque cliquable sur la carte et la fiche produit
+        $this->get(route('shop.category', 'materiel'))->assertSee('href="' . route('shop.brand', $arena) . '"', false);
+        $this->get(route('shop.show', $product))->assertSee('href="' . route('shop.brand', $arena) . '"', false);
+        $this->get(route('shop.index'))->assertSee(route('shop.brands'));
+
+        $arena->update(['is_active' => false]);
+        $this->get(route('shop.brand', $arena))->assertNotFound();
+    }
+
+    public function test_bandeau_a_la_une_sous_chaque_produit(): void
+    {
+        $product = $this->product();
+        $category = $product->category;
+        ShopProduct::create(['shop_category_id' => $category->id, 'asin' => 'B000UNE001', 'title' => 'Lunettes à la une', 'slug' => 'lunettes-une', 'status' => 'published', 'is_featured' => true]);
+        ShopProduct::create(['shop_category_id' => $category->id, 'asin' => 'B000UNE002', 'title' => 'Brouillon à la une', 'slug' => 'brouillon-une', 'status' => 'draft', 'is_featured' => true]);
+
+        $this->get(route('shop.show', $product))
+            ->assertOk()
+            ->assertSee('À la une')
+            ->assertSee('Lunettes à la une')
+            ->assertDontSee('Brouillon à la une');
+
+        // La fiche du produit à la une ne se montre pas elle-même : bandeau absent s'il n'y a pas d'autre produit
+        $this->get(route('shop.show', 'lunettes-une'))->assertOk()->assertDontSee('id="une-titre"', false);
+
+        // Case « À la une » dans l'admin
+        $this->actingAs($this->admin())->put(route('admin.shop-products.update', $product), [
+            'asin' => $product->asin, 'title' => $product->title, 'status' => 'published',
+            'shop_category_id' => $category->id, 'is_featured' => 1,
+        ])->assertSessionHasNoErrors();
+        $this->assertTrue($product->fresh()->is_featured);
     }
 }

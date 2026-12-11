@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ShopBrand;
 use App\Models\ShopCategory;
 use App\Models\ShopProduct;
 use App\Models\ShopSubcategory;
@@ -35,7 +36,7 @@ class ShopController extends Controller
             'category' => $category,
             'subcategory' => null,
             'subcategories' => $this->subcategories($category),
-            'products' => $category->products()->visible()->ordered()->paginate(24),
+            'products' => $category->products()->visible()->with('brandPage')->ordered()->paginate(24),
         ]);
     }
 
@@ -47,7 +48,7 @@ class ShopController extends Controller
             'category' => $category,
             'subcategory' => $subcategory,
             'subcategories' => $this->subcategories($category),
-            'products' => $subcategory->products()->visible()->ordered()->paginate(24),
+            'products' => $subcategory->products()->visible()->with('brandPage')->ordered()->paginate(24),
         ]);
     }
 
@@ -55,9 +56,35 @@ class ShopController extends Controller
     {
         abort_unless($product->isPublished() && $product->category?->is_active, 404);
 
-        $product->load(['category', 'subcategory']);
+        $product->load(['category', 'subcategory', 'brandPage']);
 
-        return view('public.shop.show', compact('product'));
+        // Bandeau « À la une » : produits mis en avant (sauf celui-ci)
+        $featured = ShopProduct::visible()->where('is_featured', true)->whereKeyNot($product->id)
+            ->with('brandPage')->ordered()->limit(8)->get();
+
+        return view('public.shop.show', compact('product', 'featured'));
+    }
+
+    /** Toutes les marques qui ont au moins un produit publié */
+    public function brands(): View
+    {
+        $brands = ShopBrand::active()
+            ->withCount(['products' => fn ($q) => $q->visible()])
+            ->orderBy('name')->get()
+            ->filter(fn ($brand) => $brand->products_count > 0)->values();
+
+        return view('public.shop.brands', compact('brands'));
+    }
+
+    /** Page d'une marque : logo, description, liens, produits, guide et FAQ */
+    public function brand(ShopBrand $brand): View
+    {
+        abort_unless($brand->is_active, 404);
+
+        return view('public.shop.brand', [
+            'brand' => $brand,
+            'products' => $brand->products()->visible()->with('brandPage')->ordered()->paginate(24),
+        ]);
     }
 
     /** Clic vers Amazon : compteur +1 puis redirection vers le lien d'affiliation (jamais vers une autre adresse) */

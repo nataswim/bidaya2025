@@ -43,7 +43,11 @@
                 </div>
             </div>
             <div class="col-md-7">
-                @if ($product->brand)<div class="shop-card__brand mb-1">{{ $product->brand }}</div>@endif
+                @if ($product->brand)
+                    <div class="shop-card__brand mb-1">
+                        @if ($product->brand_url)<a href="{{ $product->brand_url }}" title="Tous les produits {{ $product->brand }}">{{ $product->brand }}</a>@else{{ $product->brand }}@endif
+                    </div>
+                @endif
                 <h1 class="h2 fw-bold mb-3">{{ $product->title }}</h1>
 
                 <div class="mb-4" style="max-width: 420px;">@include('public.shop.partials.buttons')</div>
@@ -97,6 +101,18 @@
                 @include('public.shop.partials.disclosure')
             </div>
         </div>
+
+        {{-- Bandeau « À la une » --}}
+        @if ($featured->isNotEmpty())
+            <section class="shop-featured mt-5" aria-labelledby="une-titre">
+                <h2 id="une-titre" class="h4 fw-bold mb-3">À la une</h2>
+                <div class="shop-featured__track">
+                    @foreach ($featured as $item)
+                        <div class="shop-featured__item">@include('public.shop.partials.card', ['product' => $item])</div>
+                    @endforeach
+                </div>
+            </section>
+        @endif
     </div>
 </section>
 @endsection

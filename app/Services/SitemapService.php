@@ -142,6 +142,7 @@ class SitemapService
             '/outils/calculateur-intervalles',
             '/outils/annuaire',
             '/boutique',
+            '/boutique/marques',
         ];
 
         foreach ($tools as $tool) {
@@ -228,6 +229,9 @@ class SitemapService
             // Catégories qui ont au moins un produit publié
             foreach (\App\Models\ShopCategory::active()->whereHas('products', fn ($q) => $q->visible())->get() as $category) {
                 $entries[] = [route('shop.category', $category), 'shop_categories', $category];
+            }
+            foreach (\App\Models\ShopBrand::active()->whereHas('products', fn ($q) => $q->visible())->get() as $brand) {
+                $entries[] = [route('shop.brand', $brand), 'shop_brands', $brand];
             }
             foreach (\App\Models\ShopProduct::visible()->get() as $product) {
                 $entries[] = [route('shop.show', $product), 'shop_products', $product];

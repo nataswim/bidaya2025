@@ -6,7 +6,11 @@
         @endif
     </a>
     <div class="shop-card__body">
-        @if ($product->brand)<div class="shop-card__brand">{{ $product->brand }}</div>@endif
+        @if ($product->brand)
+            <div class="shop-card__brand">
+                @if ($product->brand_url)<a href="{{ $product->brand_url }}">{{ $product->brand }}</a>@else{{ $product->brand }}@endif
+            </div>
+        @endif
         <h3 class="shop-card__title"><a href="{{ route('shop.show', $product) }}">{{ $product->title }}</a></h3>
         @include('public.shop.partials.buttons')
     </div>
