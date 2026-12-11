@@ -19,7 +19,10 @@ class ShopController extends Controller
         $categories = ShopCategory::active()->ordered()
             ->with(['subcategories' => fn ($q) => $q->active()->withCount(['products' => fn ($p) => $p->visible()])])
             ->withCount(['products' => fn ($q) => $q->visible()])
-            ->get();
+            ->get()
+            // Catégories sans produit publié : masquées jusqu'à l'ajout de produits
+            ->filter(fn ($category) => $category->products_count > 0)
+            ->values();
 
         return view('public.shop.index', compact('categories'));
     }

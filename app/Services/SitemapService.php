@@ -225,7 +225,8 @@ class SitemapService
 
         try {
             $entries = [];
-            foreach (\App\Models\ShopCategory::active()->get() as $category) {
+            // Catégories qui ont au moins un produit publié
+            foreach (\App\Models\ShopCategory::active()->whereHas('products', fn ($q) => $q->visible())->get() as $category) {
                 $entries[] = [route('shop.category', $category), 'shop_categories', $category];
             }
             foreach (\App\Models\ShopProduct::visible()->get() as $product) {

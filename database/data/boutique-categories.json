@@ -1,0 +1,333 @@
+{
+  "categories": [
+    {
+      "name": "Matériel de natation",
+      "description": "Lunettes, bonnets, plaquettes, pull-buoys et palmes : le matériel de base pour nager, travailler sa technique et progresser à l'entraînement.",
+      "aliases": [],
+      "subcategories": [
+        {
+          "name": "Lunettes et masques",
+          "description": "Lunettes d'entraînement, de compétition et masques de natation pour une vision nette et sans buée.",
+          "aliases": [
+            "Lunettes Masques",
+            "Lunettes",
+            "Masques",
+            "Lunettes et masques de natation"
+          ]
+        },
+        {
+          "name": "Bonnets de bain",
+          "description": "Bonnets en silicone, en tissu ou en latex, pour la piscine, la compétition et les cheveux longs.",
+          "aliases": [
+            "Bonnets"
+          ]
+        },
+        {
+          "name": "Plaquettes et pull-buoys",
+          "description": "Plaquettes de main et pull-buoys pour renforcer l'appui, travailler les bras et corriger la technique.",
+          "aliases": [
+            "Plaquettes",
+            "Pull-buoys",
+            "Pull buoy"
+          ]
+        },
+        {
+          "name": "Palmes de natation",
+          "description": "Palmes courtes et longues pour travailler les battements, la vitesse et la souplesse des chevilles.",
+          "aliases": [
+            "Palmes"
+          ]
+        },
+        {
+          "name": "Planches et tubas frontaux",
+          "description": "Planches de battements et tubas frontaux pour isoler les jambes et travailler la position du corps.",
+          "aliases": [
+            "Planches",
+            "Tubas frontaux",
+            "Tuba frontal"
+          ]
+        },
+        {
+          "name": "Pince-nez et bouchons d'oreilles",
+          "description": "Petits accessoires de confort pour nager sans gêne : pince-nez, bouchons d'oreilles, protections.",
+          "aliases": [
+            "Pince-nez",
+            "Bouchons d'oreilles"
+          ]
+        },
+        {
+          "name": "Sacs et filets de matériel",
+          "description": "Sacs étanches, sacs à dos de piscine et filets pour transporter et faire sécher son matériel.",
+          "aliases": [
+            "Sacs",
+            "Filets"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Maillots et vêtements de natation",
+      "description": "Maillots d'entraînement et de compétition pour homme, femme et enfant, résistants au chlore, et tenues d'après-bain.",
+      "aliases": [
+        "Maillots"
+      ],
+      "subcategories": [
+        {
+          "name": "Maillots homme",
+          "description": "Slips, boxers et jammers d'entraînement résistants au chlore.",
+          "aliases": []
+        },
+        {
+          "name": "Maillots femme",
+          "description": "Maillots une pièce d'entraînement, dos nageur ou croisé, résistants au chlore.",
+          "aliases": []
+        },
+        {
+          "name": "Maillots enfant",
+          "description": "Maillots et combishorts pour les enfants, de l'apprentissage aux premiers clubs.",
+          "aliases": []
+        },
+        {
+          "name": "Combinaisons de compétition",
+          "description": "Jammers et combinaisons longues techniques pour les compétitions de natation.",
+          "aliases": []
+        },
+        {
+          "name": "Peignoirs et ponchos",
+          "description": "Peignoirs, ponchos et serviettes microfibre pour se sécher et se couvrir au bord du bassin.",
+          "aliases": [
+            "Peignoirs",
+            "Ponchos",
+            "Serviettes"
+          ]
+        },
+        {
+          "name": "Sandales et claquettes de piscine",
+          "description": "Claquettes et sandales antidérapantes pour les vestiaires et les plages de piscine.",
+          "aliases": [
+            "Claquettes",
+            "Sandales"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Natation en eau libre",
+      "description": "Combinaisons, bouées de sécurité et accessoires pour nager en mer, en lac et en rivière en toute sécurité.",
+      "aliases": [
+        "Eau libre"
+      ],
+      "subcategories": [
+        {
+          "name": "Combinaisons néoprène eau libre",
+          "description": "Combinaisons isothermes pour nager en eau froide avec flottabilité et liberté d'épaules.",
+          "aliases": []
+        },
+        {
+          "name": "Bouées de sécurité",
+          "description": "Bouées gonflables visibles, avec ou sans poche étanche, pour être repéré en eau libre.",
+          "aliases": []
+        },
+        {
+          "name": "Lunettes eau libre",
+          "description": "Lunettes à verres teintés, miroir ou polarisés et grand champ de vision pour l'extérieur.",
+          "aliases": []
+        },
+        {
+          "name": "Bonnets chauds et chaussons néoprène",
+          "description": "Bonnets et chaussons en néoprène pour garder la chaleur en eau froide.",
+          "aliases": []
+        },
+        {
+          "name": "Graisses anti-frottement",
+          "description": "Crèmes et sticks anti-frottement pour protéger la peau sous la combinaison.",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "name": "Triathlon : équipement",
+      "description": "Trifonctions, combinaisons néoprène, ceintures porte-dossard et accessoires pour réussir ses transitions.",
+      "aliases": [
+        "Triathlon"
+      ],
+      "subcategories": [
+        {
+          "name": "Trifonctions et combinaisons de triathlon",
+          "description": "Tenues une pièce ou deux pièces pour nager, rouler et courir sans se changer.",
+          "aliases": []
+        },
+        {
+          "name": "Combinaisons néoprène de triathlon",
+          "description": "Combinaisons homologuées pour la partie natation des triathlons.",
+          "aliases": []
+        },
+        {
+          "name": "Ceintures porte-dossard",
+          "description": "Ceintures élastiques pour fixer le dossard, avec porte-gels selon les modèles.",
+          "aliases": []
+        },
+        {
+          "name": "Lacets élastiques et accessoires de transition",
+          "description": "Lacets autobloquants, élastiques et petits accessoires pour gagner du temps en transition.",
+          "aliases": []
+        },
+        {
+          "name": "Sacs de transition",
+          "description": "Sacs de triathlon avec compartiments séparés pour le matériel mouillé et sec.",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "name": "Triathlon : vélo et course à pied",
+      "description": "Casques, chaussures de course, accessoires vélo et home-trainers pour préparer les parties vélo et course.",
+      "aliases": [],
+      "subcategories": [
+        {
+          "name": "Casques de vélo",
+          "description": "Casques route et contre-la-montre homologués pour l'entraînement et la compétition.",
+          "aliases": []
+        },
+        {
+          "name": "Chaussures de course",
+          "description": "Chaussures de running pour l'entraînement, la compétition et les enchaînements.",
+          "aliases": []
+        },
+        {
+          "name": "Accessoires vélo",
+          "description": "Bidons, porte-bidons, sacoches, éclairages et petits accessoires pour l'entraînement à vélo.",
+          "aliases": []
+        },
+        {
+          "name": "Lunettes de sport",
+          "description": "Lunettes de soleil légères pour le vélo et la course à pied.",
+          "aliases": []
+        },
+        {
+          "name": "Home-trainers",
+          "description": "Home-trainers et rouleaux pour rouler à l'intérieur toute l'année.",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "name": "Plongée et apnée",
+      "description": "Masques, tubas, palmes, combinaisons et ordinateurs pour la plongée sous-marine, l'apnée et la randonnée palmée.",
+      "aliases": [
+        "Plongée"
+      ],
+      "subcategories": [
+        {
+          "name": "Masques et tubas",
+          "description": "Masques de plongée et d'apnée, tubas classiques et sets masque-tuba.",
+          "aliases": []
+        },
+        {
+          "name": "Palmes de plongée et d'apnée",
+          "description": "Palmes chaussantes, réglables et longues palmes d'apnée.",
+          "aliases": []
+        },
+        {
+          "name": "Combinaisons de plongée",
+          "description": "Combinaisons, shorty et vêtements isothermes pour la plongée et l'apnée.",
+          "aliases": []
+        },
+        {
+          "name": "Ordinateurs et montres de plongée",
+          "description": "Ordinateurs de plongée, montres d'apnée et instruments de mesure sous l'eau.",
+          "aliases": []
+        },
+        {
+          "name": "Lampes de plongée",
+          "description": "Lampes principales, lampes de secours et phares pour plonger en sécurité.",
+          "aliases": []
+        },
+        {
+          "name": "Accessoires de plongée",
+          "description": "Couteaux, gants, chaussons, sacs et petits accessoires de plongée.",
+          "aliases": []
+        },
+        {
+          "name": "Randonnée palmée (snorkeling)",
+          "description": "Équipements simples pour découvrir les fonds marins en surface.",
+          "aliases": [
+            "Snorkeling"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Montres et électronique",
+      "description": "Montres GPS, cardiofréquencemètres, écouteurs étanches et chronomètres pour mesurer et suivre son entraînement.",
+      "aliases": [
+        "Électronique"
+      ],
+      "subcategories": [
+        {
+          "name": "Montres GPS natation et triathlon",
+          "description": "Montres qui comptent les longueurs, mesurent l'allure et enregistrent les séances multisports.",
+          "aliases": []
+        },
+        {
+          "name": "Cardiofréquencemètres et ceintures cardio",
+          "description": "Ceintures et capteurs de fréquence cardiaque compatibles avec la natation.",
+          "aliases": []
+        },
+        {
+          "name": "Écouteurs étanches",
+          "description": "Écouteurs à conduction osseuse et lecteurs étanches pour nager en musique.",
+          "aliases": []
+        },
+        {
+          "name": "Chronomètres",
+          "description": "Chronomètres d'entraînement pour les entraîneurs et les nageurs.",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "name": "Préparation physique et récupération",
+      "description": "Élastiques, matériel de musculation, rouleaux et pistolets de massage, nutrition et soins pour s'entraîner hors de l'eau et mieux récupérer.",
+      "aliases": [
+        "Récupération",
+        "Préparation physique"
+      ],
+      "subcategories": [
+        {
+          "name": "Élastiques et tubes de résistance",
+          "description": "Élastiques et tubes pour renforcer les épaules et simuler les mouvements de nage à sec.",
+          "aliases": []
+        },
+        {
+          "name": "Matériel de musculation",
+          "description": "Haltères, kettlebells, barres de traction et matériel de gainage pour la préparation physique.",
+          "aliases": []
+        },
+        {
+          "name": "Rouleaux de massage et balles",
+          "description": "Rouleaux de mousse et balles de massage pour l'auto-massage et la mobilité.",
+          "aliases": []
+        },
+        {
+          "name": "Pistolets de massage",
+          "description": "Pistolets de massage à percussion pour la récupération musculaire.",
+          "aliases": []
+        },
+        {
+          "name": "Nutrition sportive",
+          "description": "Boissons d'effort, gels, barres et récupération pour les longues séances et les courses.",
+          "aliases": []
+        },
+        {
+          "name": "Soins après piscine",
+          "description": "Shampooings, gels douche et crèmes après-chlore pour protéger la peau et les cheveux.",
+          "aliases": [
+            "Soins de la peau et des cheveux",
+            "Soins"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -429,4 +429,35 @@ class ShopTest extends TestCase
         }
         $this->fail('Pas de données structurées Product.');
     }
+
+    public function test_import_des_categories_de_depart_sans_doublon(): void
+    {
+        // Déjà créées par l'admin : gardées telles quelles (alias « Lunettes Masques »)
+        $existing = ShopCategory::create(['name' => 'Matériel de natation', 'slug' => 'materiel-de-natation', 'description' => 'Ma description', 'is_active' => true]);
+        $existing->subcategories()->create(['name' => 'Lunettes Masques', 'slug' => 'lunettes-masques', 'is_active' => true]);
+
+        $this->artisan('shop:import-categories', ['--dry-run' => true])->assertSuccessful();
+        $this->assertSame(1, ShopCategory::count());
+
+        $this->artisan('shop:import-categories')->assertSuccessful();
+
+        $this->assertSame(8, ShopCategory::count());
+        $this->assertSame(45, ShopSubcategory::count());
+        $this->assertSame('Ma description', $existing->fresh()->description);
+        $this->assertSame(0, ShopSubcategory::where('name', 'Lunettes et masques')->count());
+        $this->assertTrue(ShopCategory::where('slug', 'plongee-et-apnee')->exists());
+
+        // Relancée : rien de plus
+        $this->artisan('shop:import-categories')->assertSuccessful();
+        $this->assertSame(8, ShopCategory::count());
+        $this->assertSame(45, ShopSubcategory::count());
+    }
+
+    public function test_categorie_sans_produit_publie_masquee(): void
+    {
+        $this->product(); // « Matériel » avec 1 produit publié
+        ShopCategory::create(['name' => 'Plongée et apnée', 'slug' => 'plongee-et-apnee', 'is_active' => true]);
+
+        $this->get(route('shop.index'))->assertOk()->assertSee('Matériel')->assertDontSee('Plongée et apnée');
+    }
 }
