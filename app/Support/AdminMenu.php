@@ -42,6 +42,12 @@ class AdminMenu
                     ['label' => 'Catégories', 'route' => 'admin.directory-categories.index', 'active' => ['admin.directory-categories.*']],
                     ['label' => 'Sous-catégories', 'route' => 'admin.directory-subcategories.index', 'active' => ['admin.directory-subcategories.*']],
                 ]],
+                ['label' => 'Boutique', 'icon' => 'fa-bag-shopping', 'links' => [
+                    ['label' => 'Produits', 'route' => 'admin.shop-products.index', 'active' => ['admin.shop-products.index', 'admin.shop-products.create', 'admin.shop-products.edit']],
+                    ['label' => 'Rechercher sur Amazon', 'route' => 'admin.shop-products.search', 'active' => ['admin.shop-products.search']],
+                    ['label' => 'Catégories', 'route' => 'admin.shop-categories.index', 'active' => ['admin.shop-categories.*']],
+                    ['label' => 'Sous-catégories', 'route' => 'admin.shop-subcategories.index', 'active' => ['admin.shop-subcategories.*']],
+                ]],
             ]],
 
             ['heading' => 'Entraînement', 'items' => [

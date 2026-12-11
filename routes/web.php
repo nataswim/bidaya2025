@@ -210,6 +210,15 @@ Route::get('/outils/departs-bip-avance', [ToolController::class, 'swimStartBeeps
 Route::get('/outils/calculateur-intervalles', [ToolController::class, 'intervalCalculator'])->name('tools.intervalles');
 
 // Annuaire de liens utiles (ouvert à tous ; proposer un lien : membres connectés, validation par un admin)
+// Boutique vitrine (produits Amazon en affiliation) — lot 65
+Route::prefix('boutique')->name('shop.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\ShopController::class, 'index'])->name('index');
+    Route::get('produit/{product}', [\App\Http\Controllers\ShopController::class, 'show'])->name('show');
+    Route::get('amazon/{product:id}', [\App\Http\Controllers\ShopController::class, 'go'])->name('go');
+    Route::get('{category}', [\App\Http\Controllers\ShopController::class, 'category'])->name('category');
+    Route::get('{category}/{subcategory:slug}', [\App\Http\Controllers\ShopController::class, 'subcategory'])->name('subcategory')->scopeBindings();
+});
+
 Route::prefix('outils/annuaire')->name('directory.')->group(function () {
     Route::get('/', [\App\Http\Controllers\DirectoryController::class, 'index'])->name('index');
     Route::get('/proposer', [\App\Http\Controllers\DirectoryController::class, 'create'])->name('create');
@@ -413,6 +422,14 @@ Route::patch('users/{user}/update-role', [UserController::class, 'updateRole'])-
     Route::get('app-notifications/users', [\App\Http\Controllers\Admin\AppNotificationController::class, 'searchUsers'])->name('app-notifications.users');
     Route::post('app-notifications/test', [\App\Http\Controllers\Admin\AppNotificationController::class, 'test'])->name('app-notifications.test');
     // Annuaire de liens (administrateurs)
+    // Boutique (affiliation Amazon) — lot 65
+    Route::get('shop-products/amazon-search', [\App\Http\Controllers\Admin\ShopProductController::class, 'search'])->name('shop-products.search');
+    Route::post('shop-products/amazon-import', [\App\Http\Controllers\Admin\ShopProductController::class, 'importSelection'])->name('shop-products.import');
+    Route::post('shop-products/amazon-test', [\App\Http\Controllers\Admin\ShopProductController::class, 'testConnection'])->name('shop-products.test');
+    Route::post('shop-products/{shop_product}/refresh', [\App\Http\Controllers\Admin\ShopProductController::class, 'refresh'])->name('shop-products.refresh');
+    Route::resource('shop-products', \App\Http\Controllers\Admin\ShopProductController::class)->except('show');
+    Route::resource('shop-categories', \App\Http\Controllers\Admin\ShopCategoryController::class)->except('show');
+    Route::resource('shop-subcategories', \App\Http\Controllers\Admin\ShopSubcategoryController::class)->except('show');
     Route::resource('directory-categories', \App\Http\Controllers\Admin\DirectoryCategoryController::class)->except('show');
     Route::resource('directory-subcategories', \App\Http\Controllers\Admin\DirectorySubcategoryController::class)->except('show');
     Route::post('directory-links/{directory_link}/approve', [\App\Http\Controllers\Admin\DirectoryLinkController::class, 'approve'])->name('directory-links.approve');

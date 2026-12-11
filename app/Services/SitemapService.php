@@ -141,6 +141,7 @@ class SitemapService
             '/outils/departs-bip-avance',
             '/outils/calculateur-intervalles',
             '/outils/annuaire',
+            '/boutique',
         ];
 
         foreach ($tools as $tool) {
@@ -179,6 +180,7 @@ class SitemapService
         $count += $this->addExercicesUrls();
         $count += $this->addWorkoutsUrls();
         $count += $this->addDirectoryUrls();
+        $count += $this->addShopUrls();
 
         return $count;
     }
@@ -209,6 +211,45 @@ class SitemapService
             }
         } catch (\Exception $e) {
             Log::warning('Failed to add directory categories: ' . $e->getMessage());
+        }
+
+        return $count;
+    }
+
+    /**
+     * Boutique : catégories actives et produits publiés
+     */
+    private function addShopUrls(): int
+    {
+        $count = 0;
+
+        try {
+            $entries = [];
+            foreach (\App\Models\ShopCategory::active()->get() as $category) {
+                $entries[] = [route('shop.category', $category), 'shop_categories', $category];
+            }
+            foreach (\App\Models\ShopProduct::visible()->get() as $product) {
+                $entries[] = [route('shop.show', $product), 'shop_products', $product];
+            }
+
+            foreach ($entries as [$url, $source, $model]) {
+                SitemapUrl::updateOrCreate(
+                    ['url' => $url],
+                    [
+                        'type' => 'dynamic',
+                        'source' => $source,
+                        'source_id' => $model->id,
+                        'priority' => 0.4,
+                        'changefreq' => 'monthly',
+                        'is_approved' => false,
+                        'is_active' => true,
+                        'last_modified' => $model->updated_at,
+                    ]
+                );
+                $count++;
+            }
+        } catch (\Exception $e) {
+            Log::warning('Failed to add shop urls: ' . $e->getMessage());
         }
 
         return $count;

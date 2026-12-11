@@ -42,4 +42,14 @@ return [
         ],
     ],
 
+    // Boutique : affiliation Amazon et Creators API (identifiants dans le .env, jamais dans le code)
+    'amazon' => [
+        'tag' => env('AMAZON_ASSOCIATE_TAG', 'nataswim-21'),
+        'marketplace' => env('AMAZON_MARKETPLACE', 'www.amazon.fr'),
+        'credential_id' => env('AMAZON_CREATORS_CREDENTIAL_ID'),
+        'credential_secret' => env('AMAZON_CREATORS_CREDENTIAL_SECRET'),
+        'token_url' => env('AMAZON_CREATORS_TOKEN_URL', 'https://api.amazon.co.uk/auth/o2/token'),
+        'api_url' => env('AMAZON_CREATORS_API_URL', 'https://creatorsapi.amazon/catalog/v1'),
+    ],
+
 ];

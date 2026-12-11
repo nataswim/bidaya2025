@@ -70,6 +70,7 @@
                         ['nf-g2', 'Outils & services', [
                             ['Outils & calculateurs', 'tools.index'],
                             ['Annuaire de liens', 'directory.index'],
+                            ['Boutique', 'shop.index'],
                             ['Documents & eBooks', 'ebook.index'],
                             ['L\'application', 'application'],
                             ['Tarifs', 'pricing'],

@@ -149,6 +149,13 @@
                                             ces sites et n'assumera aucune responsabilité de ce fait quant aux contenus 
                                             de ces sites.
                                         </p>
+                                        {{-- Boutique : mention obligatoire du programme Partenaires Amazon (lot 65) --}}
+                                        <p class="mb-0 mt-3">
+                                            Nataswim participe au Programme Partenaires d'Amazon EU, un programme d'affiliation
+                                            conçu pour permettre à des sites de percevoir une rémunération grâce à la création de liens
+                                            vers Amazon.fr. En tant que Partenaire Amazon, Nataswim réalise un bénéfice sur les achats
+                                            remplissant les conditions requises (liens de la <a href="{{ route('shop.index') }}">boutique</a>).
+                                        </p>
                                     </div>
                                 </div>
                             </div>
