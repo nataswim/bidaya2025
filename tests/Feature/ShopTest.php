@@ -319,4 +319,114 @@ class ShopTest extends TestCase
 
         $this->assertNull($product->fresh()->shop_category_id);
     }
+
+    public function test_avis_nataswim_enregistre_affiche_et_en_donnees_structurees(): void
+    {
+        $category = ShopCategory::create(['name' => 'Matériel', 'slug' => 'materiel', 'is_active' => true]);
+
+        $this->actingAs($this->admin())->post(route('admin.shop-products.store'), [
+            'asin' => 'B0B8YRG733', 'title' => 'Plaquettes Arena', 'brand' => 'Arena', 'status' => 'published',
+            'shop_category_id' => $category->id, 'image_url' => 'https://m.media-amazon.com/images/I/x.jpg',
+            'rating' => 4, 'pros' => "Bonne prise d'eau\nConfortables", 'cons' => "Élastiques fragiles\n",
+        ])->assertSessionHasNoErrors();
+
+        $product = ShopProduct::firstOrFail();
+        $this->assertSame(4, $product->rating);
+        $this->assertSame(["Bonne prise d'eau", 'Confortables'], $product->pros);
+        $this->assertSame(['Élastiques fragiles'], $product->cons);
+
+        $html = $this->get(route('shop.show', $product))
+            ->assertOk()
+            ->assertSee('Avis Nataswim')
+            ->assertSee('4/5')
+            ->assertSee('Points forts')
+            ->assertSee('Élastiques fragiles')
+            // Partage : image du produit, sans la taille de la bannière du site
+            ->assertSee('<meta property="og:image" content="https://m.media-amazon.com/images/I/x.jpg">', false)
+            ->assertDontSee('og:image:width', false)
+            ->assertSee('<meta property="og:type" content="product">', false)
+            ->getContent();
+
+        $schema = $this->productSchema($html);
+        $this->assertSame('Product', $schema['@type']);
+        $this->assertSame('Arena', $schema['brand']['name']);
+        $this->assertSame(4, $schema['review']['reviewRating']['ratingValue']);
+        $this->assertSame('Person', $schema['review']['author']['@type']);
+        $this->assertSame('Confortables', $schema['review']['positiveNotes']['itemListElement'][1]['name']);
+        $this->assertSame('Élastiques fragiles', $schema['review']['negativeNotes']['itemListElement'][0]['name']);
+        $this->assertArrayNotHasKey('offers', $schema); // aucun prix
+    }
+
+    public function test_produit_sans_avis_pas_de_review(): void
+    {
+        $product = $this->product();
+
+        $html = $this->get(route('shop.show', $product))->assertOk()->assertDontSee('Avis Nataswim')->getContent();
+
+        $this->assertArrayNotHasKey('review', $this->productSchema($html));
+    }
+
+    public function test_image_de_partage_photo_personnelle_en_adresse_complete(): void
+    {
+        $product = $this->product(['image_path' => 'boutique/photo.jpg']);
+
+        $this->get(route('shop.show', $product))
+            ->assertSee('<meta property="og:image" content="' . url('storage/boutique/photo.jpg') . '">', false);
+    }
+
+    public function test_guide_d_achat_et_faq_de_la_categorie(): void
+    {
+        $admin = $this->admin();
+        $this->actingAs($admin)->post(route('admin.shop-categories.store'), [
+            'name' => 'Plaquettes', 'is_active' => 1,
+            'guide' => "Choisissez la taille selon la main.\nCommencez par de petites plaquettes.",
+            'faq' => [
+                ['q' => 'Quelle taille choisir ?', 'a' => 'Un peu plus grande que la paume.'],
+                ['q' => '', 'a' => ''],
+                ['q' => 'Question sans réponse', 'a' => ''],
+            ],
+        ])->assertSessionHasNoErrors();
+
+        $category = ShopCategory::where('slug', 'plaquettes')->firstOrFail();
+        $this->assertCount(1, $category->faq);
+
+        $html = $this->get(route('shop.category', $category))
+            ->assertOk()
+            ->assertSee("Guide d'achat", false)
+            ->assertSee('Choisissez la taille selon la main.<br />', false)
+            ->assertSee('Quelle taille choisir ?')
+            ->assertSee('"@type":"FAQPage"', false)
+            ->getContent();
+
+        // Le formulaire d'admin propose le guide et la FAQ
+        $this->actingAs($admin)->get(route('admin.shop-categories.edit', $category))
+            ->assertOk()->assertSee("Guide d'achat", false)->assertSee('Quelle taille choisir ?');
+    }
+
+    public function test_robots_txt_bloque_l_entrainement_ia_et_garde_la_recherche_ia(): void
+    {
+        $robots = file_get_contents(public_path('robots.txt'));
+
+        foreach (['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot'] as $bot) {
+            $this->assertMatchesRegularExpression("/User-agent: {$bot}\\nDisallow: \\//", $robots);
+        }
+        foreach (['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'] as $bot) {
+            $this->assertDoesNotMatchRegularExpression("/User-agent: {$bot}/", $robots); // suivent la règle générale
+        }
+        $this->assertStringContainsString("User-agent: *\nAllow: /", $robots);
+        $this->assertStringContainsString('Disallow: /admin/', $robots);
+    }
+
+    /** Bloc JSON-LD « Product » de la page */
+    private function productSchema(string $html): array
+    {
+        preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
+        foreach ($m[1] as $json) {
+            $data = json_decode($json, true);
+            if (($data['@type'] ?? null) === 'Product') {
+                return $data;
+            }
+        }
+        $this->fail('Pas de données structurées Product.');
+    }
 }

@@ -290,6 +290,9 @@ class ShopProductController extends Controller
             'brand' => ['nullable', 'string', 'max:120'],
             'description' => ['nullable', 'string', 'max:10000'],
             'features' => ['nullable', 'string', 'max:5000'],
+            'rating' => ['nullable', 'integer', 'between:1,5'],
+            'pros' => ['nullable', 'string', 'max:3000'],
+            'cons' => ['nullable', 'string', 'max:3000'],
             'image_url' => ['nullable', 'url:https', 'max:500'],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'shop_category_id' => ['nullable', 'integer', 'exists:shop_categories,id'],
@@ -310,12 +313,22 @@ class ShopProductController extends Controller
         $data['shop_subcategory_id'] = $this->subcategoryOf($data['shop_category_id'] ?? null, $data['shop_subcategory_id'] ?? null);
         $data['slug'] = ($data['slug'] ?? null) ?: ($product?->slug ?: $this->uniqueSlug($data['title'], $product));
         $data['sort_order'] = $data['sort_order'] ?? 0;
-        // Points clés : un par ligne, 15 au plus
-        $features = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) ($data['features'] ?? '')))));
-        $data['features'] = $features ? array_slice($features, 0, 15) : null;
+        // Points clés (15 au plus), points forts et points faibles (8 au plus) : un par ligne
+        $data['features'] = $this->lines($data['features'] ?? null, 15);
+        $data['pros'] = $this->lines($data['pros'] ?? null, 8);
+        $data['cons'] = $this->lines($data['cons'] ?? null, 8);
+        $data['rating'] = $data['rating'] ?? null;
         unset($data['photo']);
 
         return $data;
+    }
+
+    /** Texte saisi « un élément par ligne » → liste (null si vide) */
+    private function lines(?string $text, int $max): ?array
+    {
+        $items = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $text))));
+
+        return $items ? array_slice($items, 0, $max) : null;
     }
 
     /** Sous-catégorie gardée seulement si elle appartient à la catégorie choisie */

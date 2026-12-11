@@ -14,11 +14,14 @@ class ShopProduct extends Model
 {
     protected $fillable = [
         'shop_category_id', 'shop_subcategory_id', 'asin', 'title', 'slug', 'brand', 'description',
-        'features', 'image_url', 'image_path', 'status', 'sort_order', 'imported_at',
+        'features', 'image_url', 'image_path', 'status', 'sort_order', 'imported_at', 'rating', 'pros', 'cons',
     ];
 
     protected $casts = [
         'features' => 'array',
+        'pros' => 'array',
+        'cons' => 'array',
+        'rating' => 'integer',
         'sort_order' => 'integer',
         'clicks' => 'integer',
         'imported_at' => 'datetime',
@@ -65,6 +68,55 @@ class ShopProduct extends Model
         }
 
         return $this->image_url ?: null;
+    }
+
+    /** Adresse complète de l'image (partage sur les réseaux sociaux, données structurées) */
+    public function getImageAbsoluteAttribute(): ?string
+    {
+        $image = $this->image;
+
+        return $image && ! str_starts_with($image, 'http') ? url($image) : $image;
+    }
+
+    /**
+     * Données structurées schema.org « Product » avec l'avis Nataswim (note, points forts, points faibles).
+     * Sans prix : l'avis éditorial suffit à Google pour les extraits enrichis produit.
+     */
+    public function schema(): array
+    {
+        $notes = fn (?array $items) => [
+            '@type' => 'ItemList',
+            'itemListElement' => collect($items)->values()->map(fn ($item, $i) => [
+                '@type' => 'ListItem', 'position' => $i + 1, 'name' => $item,
+            ])->all(),
+        ];
+
+        $schema = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Product',
+            '@id' => route('shop.show', $this) . '#product',
+            'name' => $this->title,
+            'url' => route('shop.show', $this),
+            'image' => $this->image_absolute,
+            'description' => \Illuminate\Support\Str::limit(trim(strip_tags((string) $this->description)) ?: implode(' ', (array) $this->features), 500),
+            'brand' => $this->brand ? ['@type' => 'Brand', 'name' => $this->brand] : null,
+            'category' => $this->subcategory?->name ?? $this->category?->name,
+        ]);
+
+        if ($this->rating) {
+            $schema['review'] = array_filter([
+                '@type' => 'Review',
+                'name' => 'Avis Nataswim : ' . $this->title,
+                'author' => ['@type' => 'Person', 'name' => config('services.amazon.review_author')],
+                'publisher' => ['@type' => 'Organization', 'name' => config('app.name')],
+                'datePublished' => $this->updated_at?->toDateString(),
+                'reviewRating' => ['@type' => 'Rating', 'ratingValue' => $this->rating, 'bestRating' => 5, 'worstRating' => 1],
+                'positiveNotes' => ! empty($this->pros) ? $notes($this->pros) : null,
+                'negativeNotes' => ! empty($this->cons) ? $notes($this->cons) : null,
+            ]);
+        }
+
+        return $schema;
     }
 
     public function isPublished(): bool

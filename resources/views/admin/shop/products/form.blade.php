@@ -9,6 +9,9 @@
 
 @php
     $featuresText = old('features', implode("\n", (array) $product->features));
+    $prosText = old('pros', implode("\n", (array) $product->pros));
+    $consText = old('cons', implode("\n", (array) $product->cons));
+    $rating = (int) old('rating', $product->rating);
     $categoryId = (int) old('shop_category_id', $product->shop_category_id);
     $subcategoryId = (int) old('shop_subcategory_id', $product->shop_subcategory_id);
 @endphp
@@ -78,6 +81,32 @@
                         <div class="form-text">Un point par ligne (15 au plus). Importés depuis Amazon, modifiables.</div>
                         @error('features')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
+
+                    {{-- Avis Nataswim : note et points forts / faibles (affichés sur la fiche et lus par Google) --}}
+                    <fieldset class="border rounded-3 p-3 mb-3 bg-light">
+                        <legend class="float-none w-auto px-2 fs-6 fw-semibold mb-0">Avis Nataswim</legend>
+                        <div class="mb-3" style="max-width: 260px;">
+                            <label for="rating" class="form-label small fw-semibold">Note</label>
+                            <select id="rating" name="rating" class="form-select @error('rating') is-invalid @enderror">
+                                <option value="">— Pas d'avis —</option>
+                                @for ($i = 5; $i >= 1; $i--)
+                                    <option value="{{ $i }}" @selected($rating === $i)>{{ str_repeat('★', $i) . str_repeat('☆', 5 - $i) }} ({{ $i }}/5)</option>
+                                @endfor
+                            </select>
+                            @error('rating')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="pros" class="form-label small fw-semibold">Points forts</label>
+                                <textarea id="pros" name="pros" rows="4" class="form-control @error('pros') is-invalid @enderror" placeholder="Un point par ligne">{{ $prosText }}</textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="cons" class="form-label small fw-semibold">Points faibles</label>
+                                <textarea id="cons" name="cons" rows="4" class="form-control @error('cons') is-invalid @enderror" placeholder="Un point par ligne">{{ $consText }}</textarea>
+                            </div>
+                        </div>
+                        <div class="form-text">Votre avis réel sur le produit. Avec une note et au moins deux points (forts ou faibles), Google peut afficher les étoiles et les avantages / inconvénients dans ses résultats.</div>
+                    </fieldset>
 
                     <div class="mb-0">
                         <label for="slug" class="form-label fw-semibold">Adresse (slug)</label>

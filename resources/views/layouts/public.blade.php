@@ -70,8 +70,11 @@
     <meta property="og:url" content="@yield('og_url', url()->current())">
     <meta property="og:image" content="{{ $ogImage }}">
     <meta property="og:image:secure_url" content="{{ $ogImage }}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    {{-- Taille annoncée seulement pour la bannière du site (les pages peuvent la changer ou l'omettre avec og_image_size = none) --}}
+    @if (trim($__env->yieldContent('og_image_size', '')) !== 'none')
+        <meta property="og:image:width" content="@yield('og_image_width', '1200')">
+        <meta property="og:image:height" content="@yield('og_image_height', '630')">
+    @endif
     <meta property="og:image:alt" content="{!! $__env->hasSection('og_image_alt') ? trim($__env->yieldContent('og_image_alt')) : $ogTitle !!}">
     <meta property="og:locale" content="fr_FR">
     <meta property="fb:pages" content="Sports.Ressources">

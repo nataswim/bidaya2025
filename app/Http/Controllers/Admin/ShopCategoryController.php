@@ -76,11 +76,21 @@ class ShopCategoryController extends Controller
             'name' => ['required', 'string', 'max:150'],
             'slug' => ['nullable', 'string', 'max:170', 'alpha_dash', Rule::unique('shop_categories', 'slug')->ignore($category)],
             'description' => ['nullable', 'string', 'max:300'],
+            'guide' => ['nullable', 'string', 'max:20000'],
+            'faq' => ['nullable', 'array', 'max:10'],
+            'faq.*.q' => ['nullable', 'string', 'max:255'],
+            'faq.*.a' => ['nullable', 'string', 'max:2000'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ], [], ['name' => 'nom', 'slug' => 'adresse (slug)']);
 
         $data['slug'] = ($data['slug'] ?? null) ?: $this->uniqueSlug($data['name'], $category);
         $data['sort_order'] = $data['sort_order'] ?? 0;
+        // FAQ : seulement les questions qui ont une réponse
+        $faq = collect($data['faq'] ?? [])
+            ->map(fn ($item) => ['q' => trim((string) ($item['q'] ?? '')), 'a' => trim((string) ($item['a'] ?? ''))])
+            ->filter(fn ($item) => $item['q'] !== '' && $item['a'] !== '')
+            ->values()->all();
+        $data['faq'] = $faq ?: null;
         $data['is_active'] = $request->boolean('is_active');
 
         return $data;

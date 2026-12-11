@@ -11,10 +11,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class ShopCategory extends Model
 {
-    protected $fillable = ['name', 'slug', 'description', 'sort_order', 'is_active'];
+    protected $fillable = ['name', 'slug', 'description', 'guide', 'faq', 'sort_order', 'is_active'];
 
     protected $casts = [
         'is_active' => 'boolean',
+        'faq' => 'array',
         'sort_order' => 'integer',
     ];
 
@@ -31,6 +32,24 @@ class ShopCategory extends Model
     public function products(): HasMany
     {
         return $this->hasMany(ShopProduct::class);
+    }
+
+    /** Données structurées schema.org « FAQPage » de la FAQ de la catégorie (null si vide) */
+    public function faqSchema(): ?array
+    {
+        if (empty($this->faq)) {
+            return null;
+        }
+
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => collect($this->faq)->map(fn ($item) => [
+                '@type' => 'Question',
+                'name' => $item['q'],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']],
+            ])->values()->all(),
+        ];
     }
 
     public function scopeActive(Builder $query): Builder

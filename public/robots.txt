@@ -16,5 +16,35 @@ Disallow: /password/
 # Désindexer les API
 Disallow: /api/
 
+# Moteurs de recherche IA (citent le site et envoient des visiteurs) : autorisés par les règles ci-dessus.
+# OAI-SearchBot et ChatGPT-User (ChatGPT), Claude-SearchBot et Claude-User (Claude),
+# PerplexityBot et Perplexity-User (Perplexity), Googlebot (Google, dont AI Overviews), Bingbot (Bing, Copilot).
+# Ils n'ont pas de section propre pour garder les interdictions ci-dessus (/admin/, /user/…).
+
+# Robots d'entraînement des modèles d'IA (aucune visite en retour) : bloqués (lot 66)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: cohere-training-data-crawler
+Disallow: /
+
 User-agent: AhrefsBot
 Disallow: /

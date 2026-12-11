@@ -50,6 +50,8 @@ return [
         'credential_secret' => env('AMAZON_CREATORS_CREDENTIAL_SECRET'),
         'token_url' => env('AMAZON_CREATORS_TOKEN_URL', 'https://api.amazon.co.uk/auth/o2/token'),
         'api_url' => env('AMAZON_CREATORS_API_URL', 'https://creatorsapi.amazon/catalog/v1'),
+        // Auteur des « Avis Nataswim » dans les données structurées (Google demande le nom d'une personne)
+        'review_author' => env('SHOP_REVIEW_AUTHOR', 'Hassan EL HAOUAT'),
     ],
 
 ];
