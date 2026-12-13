@@ -29,7 +29,11 @@ class WebPushDeliveryTest extends TestCase
         $key = openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPENSSL_KEYTYPE_EC]);
         $d = openssl_pkey_get_details($key)['ec'];
 
-        return rtrim(strtr(base64_encode("\x04" . $d['x'] . $d['y']), '+/', '-_'), '=');
+        // OpenSSL omet parfois un octet nul en tête (environ 1 clé sur 150) : x et y complétés à 32 octets, comme une vraie clé de navigateur
+        $x = str_pad($d['x'], 32, "\0", STR_PAD_LEFT);
+        $y = str_pad($d['y'], 32, "\0", STR_PAD_LEFT);
+
+        return rtrim(strtr(base64_encode("\x04" . $x . $y), '+/', '-_'), '=');
     }
 
     private function device(string $endpoint): PushSubscription

@@ -6,6 +6,8 @@ use App\Support\AmazonLink;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Boutique : produit Amazon (affiliation). Pas de prix affiché : boutons « Voir le prix » et « Détails » vers Amazon.
@@ -65,6 +67,35 @@ class ShopProduct extends Model
     public function scopeOrdered(Builder $query): Builder
     {
         return $query->orderBy('sort_order')->orderBy('title');
+    }
+
+    /** Clé du cache du bandeau défilant au-dessus du pied de page */
+    public const MARQUEE_CACHE = 'shop_marquee_v1';
+
+    /** Nombre de produits au plus dans le bandeau défilant */
+    public const MARQUEE_LIMIT = 16;
+
+    protected static function booted(): void
+    {
+        // Bandeau à jour dès qu'un produit est enregistré ou supprimé
+        static::saved(fn () => Cache::forget(self::MARQUEE_CACHE));
+        static::deleted(fn () => Cache::forget(self::MARQUEE_CACHE));
+    }
+
+    /**
+     * Produits « À la une » publiés et avec image, pour le bandeau défilant (cache 10 min)
+     *
+     * @return Collection<int, array{title: string, url: string, image: string}>
+     */
+    public static function marquee(): Collection
+    {
+        return Cache::remember(self::MARQUEE_CACHE, 600, fn () => static::visible()
+            ->where('is_featured', true)
+            ->where(fn ($q) => $q->whereNotNull('image_path')->orWhereNotNull('image_url'))
+            ->ordered()->limit(self::MARQUEE_LIMIT)->get()
+            ->map(fn (self $p) => ['title' => $p->title, 'url' => route('shop.show', $p), 'image' => $p->image])
+            ->filter(fn (array $item) => filled($item['image']))
+            ->values());
     }
 
     /** Lien d'affiliation Amazon (avec le tag du site) */

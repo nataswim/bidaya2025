@@ -38,7 +38,7 @@ class AppNotificationsTest extends TestCase
         return User::factory()->create(array_merge(['role_id' => $role->id], $attributes));
     }
 
-    private function device(?User $user = null, string $id = null): PushSubscription
+    private function device(?User $user = null, ?string $id = null): PushSubscription
     {
         $endpoint = 'https://push.example.com/send/' . ($id ?? uniqid());
 

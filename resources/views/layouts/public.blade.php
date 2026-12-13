@@ -167,6 +167,10 @@
     @if ($__env->hasSection('tool_page') || $__env->hasSection('simple_footer'))
         @include('layouts.partials.tools-footer')
     @else
+        {{-- Bandeau des produits « À la une » qui défilent (pas sur les pages de la boutique) --}}
+        @unless (request()->routeIs('shop.*'))
+            @include('layouts.partials.shop-marquee')
+        @endunless
         @include('layouts.partials.public-footer')
     @endif
 

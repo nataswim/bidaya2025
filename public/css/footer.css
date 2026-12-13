@@ -70,3 +70,32 @@
     .nf { border-width: 10px; }
 }
 @media print { .nf-cta, .nf-app, .nf-social, .nf-top { display: none !important; } }
+
+/* Bandeau défilant des produits « À la une » (layouts/partials/shop-marquee.blade.php) */
+.sm { margin-top: 50px; padding: 1.5rem 0 1.5rem; background: #fff; border-top: 1px solid #e6eef0; }
+.sm + .nf { margin-top: 0; }
+.sm__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: 1rem; }
+.sm__title { font-size: 1.15rem; font-weight: 800; color: #034047; margin: 0; }
+.sm__all { font-weight: 700; color: #006170; text-decoration: none; }
+.sm__all:hover, .sm__all:focus-visible { text-decoration: underline; }
+.sm__viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.sm__track { display: flex; width: max-content; animation: sm-scroll var(--sm-duration, 60s) linear infinite; }
+.sm:hover .sm__track, .sm:focus-within .sm__track { animation-play-state: paused; }
+.sm__list { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0 .5rem; }
+.sm__item { display: flex; flex-direction: column; align-items: center; gap: .5rem; width: 150px; text-decoration: none; color: #0b2a33; }
+.sm__img { width: 150px; height: 150px; border-radius: 14px; background: #f3f7f8; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: transform .15s; }
+.sm__img img { max-width: 85%; max-height: 85%; object-fit: contain; }
+.sm__item:hover .sm__img, .sm__item:focus-visible .sm__img { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(9, 59, 77, .12); }
+.sm__name { font-size: .85rem; font-weight: 600; line-height: 1.25; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sm__item:hover .sm__name { color: #006170; }
+@keyframes sm-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 575.98px) {
+    .sm__item, .sm__img { width: 120px; }
+    .sm__img { height: 120px; }
+}
+/* « Réduire les animations » : pas de mouvement, défilement à la main, copie masquée */
+@media (prefers-reduced-motion: reduce) {
+    .sm__track { animation: none; }
+    .sm__viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .sm__list[aria-hidden="true"] { display: none; }
+}
