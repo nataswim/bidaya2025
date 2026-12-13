@@ -64,12 +64,11 @@ class ShopProductOptimizer
     /** Consigne et format de réponse propres à chaque champ */
     private function task(string $field): array
     {
-        $list = fn (string $what, int $min, int $max) => [
+        // Nombre d'éléments donné dans la consigne (et limité au nettoyage) : pas de minItems / maxItems dans le schéma
+        $list = fn (string $what) => [
             'type' => 'array',
             'description' => $what,
             'items' => ['type' => 'string'],
-            'minItems' => $min,
-            'maxItems' => $max,
         ];
 
         return match ($field) {
@@ -83,11 +82,11 @@ class ShopProductOptimizer
             ],
             'features' => [
                 "Réécris les points clés : 4 à 8 points courts (120 caractères au plus chacun), chacun commençant par la caractéristique, reformulés clairement à partir des données uniquement.",
-                ['features' => $list('Points clés, un par élément', 1, 8)],
+                ['features' => $list('Points clés, un par élément')],
             ],
             'review' => [
                 "Propose des points forts et des points faibles tirés uniquement des caractéristiques fournies : 2 à 5 de chaque, 100 caractères au plus chacun. Les points faibles sont des limites ou précautions réelles (ex. taille unique, usage réservé à…), jamais inventées.",
-                ['pros' => $list('Points forts', 1, 5), 'cons' => $list('Points faibles', 1, 5)],
+                ['pros' => $list('Points forts'), 'cons' => $list('Points faibles')],
             ],
         };
     }
@@ -109,7 +108,7 @@ class ShopProductOptimizer
         return $out;
     }
 
-    /** Appel de l'API Anthropic ; la réponse est forcée au format attendu (outil unique) */
+    /** Appel de l'API Anthropic ; réponse imposée en JSON (sorties structurées, output_config.format) */
     private function call(string $prompt, array $properties): array
     {
         try {
@@ -118,15 +117,18 @@ class ShopProductOptimizer
                 'anthropic-version' => '2023-06-01',
             ])->timeout(config('services.anthropic.timeout', 60))->acceptJson()->post(config('services.anthropic.api_url'), [
                 'model' => config('services.anthropic.model'),
-                'max_tokens' => 2000,
+                'max_tokens' => 4000,
                 'system' => $this->system(),
                 'messages' => [['role' => 'user', 'content' => $prompt]],
-                'tools' => [[
-                    'name' => 'proposition',
-                    'description' => 'Renvoie la proposition pour la fiche produit.',
-                    'input_schema' => ['type' => 'object', 'properties' => $properties, 'required' => array_keys($properties)],
+                'output_config' => ['format' => [
+                    'type' => 'json_schema',
+                    'schema' => [
+                        'type' => 'object',
+                        'properties' => $properties,
+                        'required' => array_keys($properties),
+                        'additionalProperties' => false,
+                    ],
                 ]],
-                'tool_choice' => ['type' => 'tool', 'name' => 'proposition'],
             ]);
         } catch (ConnectionException) {
             throw new AiOptimizerException('Impossible de joindre Claude. Réessayez dans un instant.');
@@ -142,9 +144,17 @@ class ShopProductOptimizer
             });
         }
 
+        if ($response->json('stop_reason') === 'max_tokens') {
+            throw new AiOptimizerException('Réponse de Claude trop longue. Réessayez.');
+        }
+
+        // Le JSON est dans le bloc de type « text » (d'autres blocs peuvent le précéder)
         foreach ((array) $response->json('content') as $block) {
-            if (($block['type'] ?? null) === 'tool_use' && is_array($block['input'] ?? null)) {
-                return $block['input'];
+            if (($block['type'] ?? null) === 'text') {
+                $data = json_decode((string) ($block['text'] ?? ''), true);
+                if (is_array($data)) {
+                    return $data;
+                }
             }
         }
 

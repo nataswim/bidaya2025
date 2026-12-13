@@ -590,13 +590,13 @@ class ShopTest extends TestCase
         $this->assertTrue($product->fresh()->is_featured);
     }
 
-    /** Réponse simulée de Claude (outil « proposition ») */
+    /** Réponse simulée de Claude (JSON dans un bloc « text ») */
     private function fakeClaude(array $input, int $status = 200): void
     {
         config(['services.anthropic.key' => 'sk-ant-test']);
         Http::swap(new \Illuminate\Http\Client\Factory); // une seule réponse simulée à la fois
         Http::fake(['api.anthropic.com/*' => $status === 200
-            ? Http::response(['content' => [['type' => 'tool_use', 'name' => 'proposition', 'input' => $input]], 'stop_reason' => 'tool_use'])
+            ? Http::response(['content' => [['type' => 'text', 'text' => json_encode($input)]], 'stop_reason' => 'end_turn'])
             : Http::response(['type' => 'error', 'error' => ['message' => 'refusé']], $status)]);
     }
 
@@ -621,13 +621,16 @@ class ShopTest extends TestCase
             ->assertJsonPath('proposal.title', 'Palmes courtes Arena Powerfin Pro pour la natation')
             ->assertJsonPath('proposal.slug', 'palmes-courtes-arena-powerfin-pro-pour-la-natation');
 
-        // Ce qui est envoyé à Claude : modèle, outil forcé, données de la fiche (catégorie par son nom)
+        // Ce qui est envoyé à Claude : modèle, schéma JSON imposé, données de la fiche (catégorie par son nom)
         Http::assertSent(function ($request) {
             $body = $request->data();
 
             return $request->hasHeader('x-api-key', 'sk-ant-test')
                 && $body['model'] === config('services.anthropic.model')
-                && $body['tool_choice'] === ['type' => 'tool', 'name' => 'proposition']
+                && ! isset($body['tools'], $body['tool_choice'])
+                && $body['output_config']['format']['type'] === 'json_schema'
+                && $body['output_config']['format']['schema']['additionalProperties'] === false
+                && array_keys($body['output_config']['format']['schema']['properties']) === ['title']
                 && str_contains($body['messages'][0]['content'], 'Matériel')
                 && str_contains($body['messages'][0]['content'], 'Caoutchouc souple');
         });
@@ -675,6 +678,14 @@ class ShopTest extends TestCase
 
         $this->fakeClaude(['title' => '']);
         $this->optimizeRequest('title')->assertStatus(422);
+
+        // Réponse coupée ou non JSON
+        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::fake(['api.anthropic.com/*' => Http::response(['content' => [['type' => 'text', 'text' => '{"title": "Pal']], 'stop_reason' => 'max_tokens'])]);
+        $this->optimizeRequest('title')->assertStatus(422)->assertJsonPath('message', 'Réponse de Claude trop longue. Réessayez.');
+        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::fake(['api.anthropic.com/*' => Http::response(['content' => [['type' => 'text', 'text' => 'Voici le titre']], 'stop_reason' => 'end_turn'])]);
+        $this->optimizeRequest('title')->assertStatus(422)->assertJsonPath('message', 'Réponse de Claude inattendue. Réessayez.');
 
         $this->optimizeRequest('rating')->assertStatus(422)->assertJsonValidationErrors('field');
         $this->optimizeRequest('title', ['title' => ''])->assertStatus(422)->assertJsonValidationErrors('title');
