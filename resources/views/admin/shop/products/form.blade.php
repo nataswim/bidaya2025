@@ -37,7 +37,8 @@
     </div>
 @endunless
 
-<form method="POST" action="{{ $product->exists ? route('admin.shop-products.update', $product) : route('admin.shop-products.store') }}" enctype="multipart/form-data">
+<form method="POST" action="{{ $product->exists ? route('admin.shop-products.update', $product) : route('admin.shop-products.store') }}" enctype="multipart/form-data"
+      id="productForm" data-ai-url="{{ route('admin.shop-products.optimize') }}" data-product-id="{{ $product->id }}">
     @csrf
     @if ($product->exists) @method('PUT') @endif
     @if (! $product->exists && $product->image_url)
@@ -48,6 +49,9 @@
         <div class="col-lg-8">
             <div class="card border-0 shadow-sm">
                 <div class="card-body p-4">
+                    @unless ($aiConfigured)
+                        <p class="small text-muted mb-3"><i class="fas fa-circle-info me-1" aria-hidden="true"></i>Boutons « Optimiser avec l'IA » : ajoutez <code>ANTHROPIC_API_KEY</code> dans le .env pour les activer.</p>
+                    @endunless
                     <div class="row g-3 mb-3">
                         <div class="col-sm-4">
                             <label for="asin" class="form-label fw-semibold">Code produit (ASIN) *</label>
@@ -66,24 +70,36 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="title" class="form-label fw-semibold">Titre *</label>
+                        <div class="d-flex justify-content-between align-items-end gap-2">
+                            <label for="title" class="form-label fw-semibold">Titre *</label>
+                            @include('admin.shop.products.partials.ai-button', ['field' => 'title'])
+                        </div>
                         <input type="text" id="title" name="title" class="form-control @error('title') is-invalid @enderror" value="{{ old('title', $product->title) }}" maxlength="255" required>
                         <div class="form-text">Raccourcissez le titre Amazon pour le rendre lisible sur le site.</div>
                         @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        @include('admin.shop.products.partials.ai-preview', ['field' => 'title'])
                     </div>
 
                     <div class="mb-3">
-                        <label for="description" class="form-label fw-semibold">Description</label>
+                        <div class="d-flex justify-content-between align-items-end gap-2">
+                            <label for="description" class="form-label fw-semibold">Description</label>
+                            @include('admin.shop.products.partials.ai-button', ['field' => 'description'])
+                        </div>
                         <textarea id="description" name="description" rows="7" class="form-control @error('description') is-invalid @enderror" placeholder="Votre avis, l'usage en natation, pour qui, comment choisir la taille…">{{ old('description', $product->description) }}</textarea>
                         <div class="form-text">Texte écrit pour Nataswim (les retours à la ligne sont conservés).</div>
                         @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        @include('admin.shop.products.partials.ai-preview', ['field' => 'description'])
                     </div>
 
                     <div class="mb-3">
-                        <label for="features" class="form-label fw-semibold">Points clés / caractéristiques</label>
+                        <div class="d-flex justify-content-between align-items-end gap-2">
+                            <label for="features" class="form-label fw-semibold">Points clés / caractéristiques</label>
+                            @include('admin.shop.products.partials.ai-button', ['field' => 'features'])
+                        </div>
                         <textarea id="features" name="features" rows="6" class="form-control @error('features') is-invalid @enderror" placeholder="Un point par ligne">{{ $featuresText }}</textarea>
                         <div class="form-text">Un point par ligne (15 au plus). Importés depuis Amazon, modifiables.</div>
                         @error('features')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        @include('admin.shop.products.partials.ai-preview', ['field' => 'features'])
                     </div>
 
                     {{-- Avis Nataswim : note et points forts / faibles (affichés sur la fiche et lus par Google) --}}
@@ -99,6 +115,10 @@
                             </select>
                             @error('rating')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
+                        <div class="d-flex justify-content-between align-items-end gap-2">
+                            <span class="small text-muted mb-2">Points forts et faibles</span>
+                            @include('admin.shop.products.partials.ai-button', ['field' => 'review'])
+                        </div>
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label for="pros" class="form-label small fw-semibold">Points forts</label>
@@ -109,7 +129,8 @@
                                 <textarea id="cons" name="cons" rows="4" class="form-control @error('cons') is-invalid @enderror" placeholder="Un point par ligne">{{ $consText }}</textarea>
                             </div>
                         </div>
-                        <div class="form-text">Votre avis réel sur le produit. Avec une note et au moins deux points (forts ou faibles), Google peut afficher les étoiles et les avantages / inconvénients dans ses résultats.</div>
+                        @include('admin.shop.products.partials.ai-preview', ['field' => 'review'])
+                        <div class="form-text">Votre avis réel sur le produit. Avec une note et au moins deux points (forts ou faibles), Google peut afficher les étoiles et les avantages / inconvénients dans ses résultats. L'IA peut proposer les points forts et faibles ; la note reste choisie par vous.</div>
                     </fieldset>
 
                     <div class="mb-0">
@@ -245,6 +266,106 @@ document.addEventListener('DOMContentLoaded', function () {
     };
     cat.addEventListener('change', filter);
     filter();
+});
+
+// Boutons « Optimiser avec l'IA » : proposition affichée sous le champ, « Utiliser » la place dans le formulaire
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('productForm');
+    if (!form || !form.querySelector('[data-ai-optimize]')) return;
+
+    const value = id => (document.getElementById(id)?.value || '').trim();
+    const set = (id, v) => { document.getElementById(id).value = v; };
+    const token = document.querySelector('meta[name="csrf-token"]').content;
+
+    // Contenu de la proposition (texte inséré sans HTML)
+    const list = (title, items) => {
+        const box = document.createElement('div');
+        box.className = 'mb-2';
+        if (title) {
+            const h = document.createElement('div');
+            h.className = 'fw-semibold';
+            h.textContent = title;
+            box.appendChild(h);
+        }
+        const ul = document.createElement('ul');
+        ul.className = 'mb-0 ps-3';
+        items.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+        box.appendChild(ul);
+        return box;
+    };
+    const text = (content, extra) => {
+        const p = document.createElement('div');
+        p.style.whiteSpace = 'pre-line';
+        p.textContent = content;
+        if (extra) {
+            const s = document.createElement('div');
+            s.className = 'text-muted mt-1';
+            s.textContent = extra;
+            p.appendChild(s);
+        }
+        return p;
+    };
+    const render = (field, p) => ({
+        title: () => [text(p.title, 'Adresse : /boutique/produit/' + p.slug)],
+        description: () => [text(p.description)],
+        features: () => [list('', p.features)],
+        review: () => [list('Points forts', p.pros || []), list('Points faibles', p.cons || [])],
+    })[field]();
+    const apply = (field, p) => ({
+        title: () => { set('title', p.title); set('slug', p.slug); },
+        description: () => set('description', p.description),
+        features: () => set('features', p.features.join('\n')),
+        review: () => { set('pros', (p.pros || []).join('\n')); set('cons', (p.cons || []).join('\n')); },
+    })[field]();
+
+    form.querySelectorAll('[data-ai-optimize]').forEach(button => {
+        const field = button.dataset.aiOptimize;
+        const preview = form.querySelector('[data-ai-preview="' + field + '"]');
+        const label = button.querySelector('[data-ai-label]');
+        const content = preview.querySelector('[data-ai-content]');
+        const error = preview.querySelector('[data-ai-error]');
+        const use = preview.querySelector('[data-ai-use]');
+        let proposal = null;
+
+        button.addEventListener('click', async () => {
+            button.disabled = true;
+            label.textContent = 'Optimisation…';
+            const body = new FormData();
+            body.append('field', field);
+            body.append('product_id', form.dataset.productId || '');
+            ['title', 'brand', 'description', 'features', 'pros', 'cons', 'shop_category_id', 'shop_subcategory_id']
+                .forEach(id => body.append(id, value(id)));
+            try {
+                const response = await fetch(form.dataset.aiUrl, {
+                    method: 'POST', body, headers: { 'X-CSRF-TOKEN': token, 'Accept': 'application/json' },
+                });
+                const json = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    const first = json.errors ? Object.values(json.errors)[0][0] : null;
+                    throw new Error(first || json.message || 'Erreur ' + response.status);
+                }
+                proposal = json.proposal;
+                content.replaceChildren(...render(field, proposal));
+                error.classList.add('d-none');
+                use.classList.remove('d-none');
+            } catch (e) {
+                proposal = null;
+                content.replaceChildren();
+                error.textContent = e.message;
+                error.classList.remove('d-none');
+                use.classList.add('d-none');
+            } finally {
+                preview.classList.remove('d-none');
+                button.disabled = false;
+                label.textContent = "Optimiser avec l'IA";
+            }
+        });
+        use.addEventListener('click', () => {
+            if (proposal) apply(field, proposal);
+            preview.classList.add('d-none');
+        });
+        preview.querySelector('[data-ai-dismiss]').addEventListener('click', () => preview.classList.add('d-none'));
+    });
 });
 </script>
 @endpush

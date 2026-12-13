@@ -54,4 +54,12 @@ return [
         'review_author' => env('SHOP_REVIEW_AUTHOR', 'Hassan EL HAOUAT'),
     ],
 
+    // Claude (Anthropic) : boutons « Optimiser avec l'IA » de la fiche produit de la boutique
+    'anthropic' => [
+        'key' => env('ANTHROPIC_API_KEY'),
+        'model' => env('ANTHROPIC_MODEL', 'claude-sonnet-5-5'),
+        'api_url' => env('ANTHROPIC_API_URL', 'https://api.anthropic.com/v1/messages'),
+        'timeout' => (int) env('ANTHROPIC_TIMEOUT', 60),
+    ],
+
 ];

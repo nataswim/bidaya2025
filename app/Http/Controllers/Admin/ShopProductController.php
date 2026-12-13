@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exceptions\AiOptimizerException;
 use App\Exceptions\AmazonApiException;
 use App\Http\Controllers\Controller;
 use App\Models\ShopBrand;
@@ -9,7 +10,9 @@ use App\Models\ShopCategory;
 use App\Models\ShopProduct;
 use App\Models\ShopSubcategory;
 use App\Services\AmazonCreatorsService;
+use App\Services\ShopProductOptimizer;
 use App\Support\AmazonLink;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -277,6 +280,49 @@ class ShopProductController extends Controller
         ];
     }
 
+    /**
+     * Bouton « Optimiser avec l'IA » : proposition pour un champ, à partir du formulaire en cours (rien n'est enregistré)
+     */
+    public function optimize(Request $request, ShopProductOptimizer $optimizer): JsonResponse
+    {
+        $this->checkAdminAccess();
+
+        $data = $request->validate([
+            'field' => ['required', Rule::in(array_keys(ShopProductOptimizer::FIELDS))],
+            'product_id' => ['nullable', 'integer'],
+            'title' => ['required', 'string', 'max:255'],
+            'brand' => ['nullable', 'string', 'max:120'],
+            'description' => ['nullable', 'string', 'max:10000'],
+            'features' => ['nullable', 'string', 'max:5000'],
+            'pros' => ['nullable', 'string', 'max:3000'],
+            'cons' => ['nullable', 'string', 'max:3000'],
+            'shop_category_id' => ['nullable', 'integer'],
+            'shop_subcategory_id' => ['nullable', 'integer'],
+        ], [], ['title' => 'titre']);
+
+        $facts = $data + [
+            'category' => ShopCategory::whereKey($data['shop_category_id'] ?? 0)->value('name'),
+            'subcategory' => ShopSubcategory::whereKey($data['shop_subcategory_id'] ?? 0)->value('name'),
+        ];
+        foreach (['features', 'pros', 'cons'] as $key) {
+            $facts[$key] = $this->lines($data[$key] ?? null, 15);
+        }
+
+        try {
+            $proposal = $optimizer->propose($data['field'], $facts);
+        } catch (AiOptimizerException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
+
+        // Titre : adresse (slug) proposée à partir du nouveau titre, unique
+        if (isset($proposal['title'])) {
+            $product = ShopProduct::find($data['product_id'] ?? 0);
+            $proposal['slug'] = $this->uniqueSlug($proposal['title'], $product);
+        }
+
+        return response()->json(['field' => $data['field'], 'proposal' => $proposal]);
+    }
+
     private function formData(ShopProduct $product): array
     {
         return [
@@ -284,6 +330,7 @@ class ShopProductController extends Controller
             'categories' => ShopCategory::ordered()->with('subcategories:id,shop_category_id,name')->get(['id', 'name']),
             'brands' => ShopBrand::orderBy('name')->pluck('name'),
             'configured' => app(AmazonCreatorsService::class)->isConfigured(),
+            'aiConfigured' => app(ShopProductOptimizer::class)->isConfigured(),
         ];
     }
 
@@ -371,7 +418,8 @@ class ShopProductController extends Controller
 
     private function uniqueSlug(string $title, ?ShopProduct $product = null): string
     {
-        $base = Str::limit(Str::slug($title), 170, '') ?: 'produit';
+        // Apostrophes remplacées par un tiret : « l'entraînement » → « l-entrainement »
+        $base = Str::limit(Str::slug(str_replace(["'", '’'], ' ', $title)), 170, '') ?: 'produit';
         $slug = $base;
         for ($i = 2; ShopProduct::where('slug', $slug)->when($product, fn ($q) => $q->whereKeyNot($product->id))->exists(); $i++) {
             $slug = $base . '-' . $i;

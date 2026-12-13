@@ -589,4 +589,115 @@ class ShopTest extends TestCase
         ])->assertSessionHasNoErrors();
         $this->assertTrue($product->fresh()->is_featured);
     }
+
+    /** Réponse simulée de Claude (outil « proposition ») */
+    private function fakeClaude(array $input, int $status = 200): void
+    {
+        config(['services.anthropic.key' => 'sk-ant-test']);
+        Http::swap(new \Illuminate\Http\Client\Factory); // une seule réponse simulée à la fois
+        Http::fake(['api.anthropic.com/*' => $status === 200
+            ? Http::response(['content' => [['type' => 'tool_use', 'name' => 'proposition', 'input' => $input]], 'stop_reason' => 'tool_use'])
+            : Http::response(['type' => 'error', 'error' => ['message' => 'refusé']], $status)]);
+    }
+
+    private function optimizeRequest(string $field, array $extra = [])
+    {
+        return $this->actingAs($this->admin())->postJson(route('admin.shop-products.optimize'), $extra + [
+            'field' => $field,
+            'title' => 'Arena Powerfin Pro palmes courtes natation entraînement',
+            'brand' => 'Arena',
+            'features' => "Palmes courtes\nCaoutchouc souple",
+        ]);
+    }
+
+    public function test_ia_titre_propose_titre_et_slug_unique_sans_rien_enregistrer(): void
+    {
+        $existing = $this->product(['slug' => 'palmes-courtes-arena-powerfin-pro']);
+        $this->fakeClaude(['title' => 'Palmes courtes Arena Powerfin Pro pour la natation']);
+        $category = $existing->category;
+
+        $this->optimizeRequest('title', ['shop_category_id' => $category->id])
+            ->assertOk()
+            ->assertJsonPath('proposal.title', 'Palmes courtes Arena Powerfin Pro pour la natation')
+            ->assertJsonPath('proposal.slug', 'palmes-courtes-arena-powerfin-pro-pour-la-natation');
+
+        // Ce qui est envoyé à Claude : modèle, outil forcé, données de la fiche (catégorie par son nom)
+        Http::assertSent(function ($request) {
+            $body = $request->data();
+
+            return $request->hasHeader('x-api-key', 'sk-ant-test')
+                && $body['model'] === config('services.anthropic.model')
+                && $body['tool_choice'] === ['type' => 'tool', 'name' => 'proposition']
+                && str_contains($body['messages'][0]['content'], 'Matériel')
+                && str_contains($body['messages'][0]['content'], 'Caoutchouc souple');
+        });
+
+        $this->assertSame(1, ShopProduct::count());
+        $this->assertSame('Plaquettes Arena', $existing->fresh()->title);
+    }
+
+    public function test_ia_slug_deja_pris_recoit_un_suffixe(): void
+    {
+        $this->product(['slug' => 'palmes-arena']);
+        $this->fakeClaude(['title' => 'Palmes Arena']);
+
+        $this->optimizeRequest('title')->assertOk()->assertJsonPath('proposal.slug', 'palmes-arena-2');
+    }
+
+    public function test_ia_points_cles_et_avis_nettoyes(): void
+    {
+        $this->fakeClaude(['features' => ['- Palmes courtes pour le battement', '  ', 'Prix : 29 €', 'Palmes courtes pour le battement']]);
+        $this->optimizeRequest('features')->assertOk()->assertExactJson([
+            'field' => 'features',
+            'proposal' => ['features' => ['Palmes courtes pour le battement']],
+        ]);
+
+        $this->fakeClaude(['pros' => ['Souples', 'Légères'], 'cons' => ['Pointure à bien choisir']]);
+        $this->optimizeRequest('review')->assertOk()
+            ->assertJsonPath('proposal.pros', ['Souples', 'Légères'])
+            ->assertJsonPath('proposal.cons', ['Pointure à bien choisir']);
+
+        $this->fakeClaude(['description' => "<b>Des palmes courtes</b> pour nageurs.\n\n\n\nUsage en club."]);
+        $this->optimizeRequest('description')->assertOk()
+            ->assertJsonPath('proposal.description', "Des palmes courtes pour nageurs.\n\nUsage en club.");
+    }
+
+    public function test_ia_erreurs_en_francais(): void
+    {
+        config(['services.anthropic.key' => null]);
+        $this->optimizeRequest('title')->assertStatus(422)->assertJsonPath('message', 'Clé Claude absente : ajoutez ANTHROPIC_API_KEY dans le fichier .env.');
+
+        $this->fakeClaude([], 401);
+        $this->optimizeRequest('title')->assertStatus(422)->assertJsonPath('message', 'Clé Claude refusée : vérifiez ANTHROPIC_API_KEY dans le .env.');
+
+        $this->fakeClaude([], 429);
+        $this->optimizeRequest('title')->assertStatus(422)->assertJsonPath('message', 'Trop de demandes à Claude. Réessayez dans une minute.');
+
+        $this->fakeClaude(['title' => '']);
+        $this->optimizeRequest('title')->assertStatus(422);
+
+        $this->optimizeRequest('rating')->assertStatus(422)->assertJsonValidationErrors('field');
+        $this->optimizeRequest('title', ['title' => ''])->assertStatus(422)->assertJsonValidationErrors('title');
+    }
+
+    public function test_ia_boutons_affiches_seulement_avec_la_cle_et_reserves_a_l_admin(): void
+    {
+        $product = $this->product();
+
+        config(['services.anthropic.key' => null]);
+        $this->actingAs($this->admin())->get(route('admin.shop-products.edit', $product))
+            ->assertOk()->assertDontSee('data-ai-optimize="', false)->assertSee('ANTHROPIC_API_KEY');
+
+        config(['services.anthropic.key' => 'sk-ant-test']);
+        $this->actingAs($this->admin())->get(route('admin.shop-products.edit', $product))
+            ->assertOk()
+            ->assertSee('data-ai-optimize="title"', false)
+            ->assertSee('data-ai-optimize="description"', false)
+            ->assertSee('data-ai-optimize="features"', false)
+            ->assertSee('data-ai-optimize="review"', false)
+            ->assertDontSee('data-ai-optimize="rating"', false);
+
+        $this->actingAs(User::factory()->create())->postJson(route('admin.shop-products.optimize'), ['field' => 'title', 'title' => 'x'])
+            ->assertForbidden();
+    }
 }
