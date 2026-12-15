@@ -44,6 +44,8 @@
             </div>
         @endif
 
+        @include('public.shop.partials.featured-brands', ['title' => 'Nos marques à la une', 'class' => 'mt-5'])
+
         <p class="text-center mt-4 mb-0"><a href="{{ route('shop.brands') }}" class="fw-semibold">Voir toutes les marques →</a></p>
 
         @include('public.shop.partials.disclosure')

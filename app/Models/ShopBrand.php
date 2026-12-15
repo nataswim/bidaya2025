@@ -17,11 +17,12 @@ class ShopBrand extends Model
     use HasFaqSchema;
 
     protected $fillable = [
-        'name', 'slug', 'logo_path', 'description', 'website_url', 'amazon_url', 'guide', 'faq', 'sort_order', 'is_active',
+        'name', 'slug', 'logo_path', 'description', 'website_url', 'amazon_url', 'guide', 'faq', 'sort_order', 'is_active', 'is_featured',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
+        'is_featured' => 'boolean',
         'faq' => 'array',
         'sort_order' => 'integer',
     ];

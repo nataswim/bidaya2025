@@ -7,6 +7,7 @@ use App\Models\ShopCategory;
 use App\Models\ShopProduct;
 use App\Models\ShopSubcategory;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
@@ -25,7 +26,7 @@ class ShopController extends Controller
             ->filter(fn ($category) => $category->products_count > 0)
             ->values();
 
-        return view('public.shop.index', compact('categories'));
+        return view('public.shop.index', ['categories' => $categories, 'featuredBrands' => $this->featuredBrands()]);
     }
 
     public function category(ShopCategory $category): View
@@ -73,18 +74,38 @@ class ShopController extends Controller
             ->orderBy('name')->get()
             ->filter(fn ($brand) => $brand->products_count > 0)->values();
 
-        return view('public.shop.brands', compact('brands'));
+        return view('public.shop.brands', ['brands' => $brands, 'featuredBrands' => $this->featuredBrands()]);
     }
 
-    /** Page d'une marque : logo, description, liens, produits, guide et FAQ */
-    public function brand(ShopBrand $brand): View
+    /** Page d'une marque : logo, description, liens, produits (filtrables par catégorie), guide et FAQ */
+    public function brand(Request $request, ShopBrand $brand): View
     {
         abort_unless($brand->is_active, 404);
 
+        // Catégories de la boutique où la marque a des produits publiés, avec leur nombre
+        $categories = ShopCategory::active()->ordered()
+            ->withCount(['products' => fn ($q) => $q->visible()->where('shop_brand_id', $brand->id)])
+            ->get()->filter(fn ($category) => $category->products_count > 0)->values();
+
+        // ?categorie=slug : seulement les produits de cette catégorie (slug inconnu = tous les produits)
+        $current = $categories->firstWhere('slug', (string) $request->query('categorie'));
+
         return view('public.shop.brand', [
             'brand' => $brand,
-            'products' => $brand->products()->visible()->with('brandPage')->ordered()->paginate(24),
+            'categories' => $categories,
+            'current' => $current,
+            'products' => $brand->products()->visible()
+                ->when($current, fn ($q) => $q->where('shop_category_id', $current->id))
+                ->with('brandPage')->ordered()->paginate(24)->withQueryString(),
         ]);
+    }
+
+    /** Marques « à la une » choisies dans l'admin, actives et avec au moins un produit publié */
+    private function featuredBrands()
+    {
+        return ShopBrand::active()->where('is_featured', true)
+            ->whereHas('products', fn ($q) => $q->visible())
+            ->ordered()->limit(12)->get();
     }
 
     /** Clic vers Amazon : compteur +1 puis redirection vers le lien d'affiliation (jamais vers une autre adresse) */

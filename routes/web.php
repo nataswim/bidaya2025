@@ -428,6 +428,8 @@ Route::patch('users/{user}/update-role', [UserController::class, 'updateRole'])-
     Route::get('shop-products/amazon-search', [\App\Http\Controllers\Admin\ShopProductController::class, 'search'])->name('shop-products.search');
     Route::post('shop-products/amazon-import', [\App\Http\Controllers\Admin\ShopProductController::class, 'importSelection'])->name('shop-products.import');
     Route::post('shop-products/amazon-test', [\App\Http\Controllers\Admin\ShopProductController::class, 'testConnection'])->name('shop-products.test');
+    Route::get('shop-brands/media', [\App\Http\Controllers\Admin\ShopBrandController::class, 'media'])->name('shop-brands.media');
+    Route::post('shop-brands/ai-optimize', [\App\Http\Controllers\Admin\ShopBrandController::class, 'optimize'])->middleware('throttle:30,1')->name('shop-brands.optimize');
     Route::post('shop-products/ai-optimize', [\App\Http\Controllers\Admin\ShopProductController::class, 'optimize'])->middleware('throttle:30,1')->name('shop-products.optimize');
     Route::post('shop-products/{shop_product}/refresh', [\App\Http\Controllers\Admin\ShopProductController::class, 'refresh'])->name('shop-products.refresh');
     Route::resource('shop-products', \App\Http\Controllers\Admin\ShopProductController::class)->except('show');

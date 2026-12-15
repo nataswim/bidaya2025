@@ -33,6 +33,7 @@
                         <td>
                             <strong>{{ $brand->name }}</strong>
                             @unless ($brand->is_active)<span class="badge text-bg-secondary ms-1">Inactive</span>@endunless
+                            @if ($brand->is_featured)<span class="badge text-bg-warning ms-1">À la une</span>@endif
                             <div class="small text-muted">/boutique/marque/{{ $brand->slug }}</div>
                         </td>
                         <td class="text-center">{{ $brand->published_count }} <span class="text-muted small">/ {{ $brand->products_count }}</span></td>

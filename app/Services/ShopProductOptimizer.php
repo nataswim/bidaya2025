@@ -3,8 +3,6 @@
 namespace App\Services;
 
 use App\Exceptions\AiOptimizerException;
-use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
 /**
@@ -21,9 +19,13 @@ class ShopProductOptimizer
         'review' => 'Points forts et faibles',
     ];
 
+    public function __construct(private ClaudeService $claude)
+    {
+    }
+
     public function isConfigured(): bool
     {
-        return filled(config('services.anthropic.key'));
+        return $this->claude->isConfigured();
     }
 
     /**
@@ -35,13 +37,9 @@ class ShopProductOptimizer
         if (! isset(self::FIELDS[$field])) {
             throw new AiOptimizerException('Champ inconnu.');
         }
-        if (! $this->isConfigured()) {
-            throw new AiOptimizerException('Clé Claude absente : ajoutez ANTHROPIC_API_KEY dans le fichier .env.');
-        }
-
         [$instruction, $schema] = $this->task($field);
 
-        $input = $this->call($instruction . "\n\nDonnées de la fiche :\n" . json_encode($this->facts($facts), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $schema);
+        $input = $this->claude->json($this->system(), $instruction . "\n\nDonnées de la fiche :\n" . json_encode($this->facts($facts), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $schema);
 
         return $this->clean($field, $input);
     }
@@ -106,59 +104,6 @@ class ShopProductOptimizer
         }
 
         return $out;
-    }
-
-    /** Appel de l'API Anthropic ; réponse imposée en JSON (sorties structurées, output_config.format) */
-    private function call(string $prompt, array $properties): array
-    {
-        try {
-            $response = Http::withHeaders([
-                'x-api-key' => config('services.anthropic.key'),
-                'anthropic-version' => '2023-06-01',
-            ])->timeout(config('services.anthropic.timeout', 60))->acceptJson()->post(config('services.anthropic.api_url'), [
-                'model' => config('services.anthropic.model'),
-                'max_tokens' => 4000,
-                'system' => $this->system(),
-                'messages' => [['role' => 'user', 'content' => $prompt]],
-                'output_config' => ['format' => [
-                    'type' => 'json_schema',
-                    'schema' => [
-                        'type' => 'object',
-                        'properties' => $properties,
-                        'required' => array_keys($properties),
-                        'additionalProperties' => false,
-                    ],
-                ]],
-            ]);
-        } catch (ConnectionException) {
-            throw new AiOptimizerException('Impossible de joindre Claude. Réessayez dans un instant.');
-        }
-
-        if ($response->failed()) {
-            throw new AiOptimizerException(match (true) {
-                $response->status() === 401 => 'Clé Claude refusée : vérifiez ANTHROPIC_API_KEY dans le .env.',
-                $response->status() === 429 => 'Trop de demandes à Claude. Réessayez dans une minute.',
-                $response->status() === 400 && str_contains((string) $response->json('error.message'), 'credit') => 'Crédit Claude épuisé : rechargez le compte Anthropic.',
-                $response->status() >= 500 => 'Claude est momentanément indisponible. Réessayez dans un instant.',
-                default => 'Erreur de Claude : ' . Str::limit((string) $response->json('error.message', 'réponse inattendue'), 200),
-            });
-        }
-
-        if ($response->json('stop_reason') === 'max_tokens') {
-            throw new AiOptimizerException('Réponse de Claude trop longue. Réessayez.');
-        }
-
-        // Le JSON est dans le bloc de type « text » (d'autres blocs peuvent le précéder)
-        foreach ((array) $response->json('content') as $block) {
-            if (($block['type'] ?? null) === 'text') {
-                $data = json_decode((string) ($block['text'] ?? ''), true);
-                if (is_array($data)) {
-                    return $data;
-                }
-            }
-        }
-
-        throw new AiOptimizerException('Réponse de Claude inattendue. Réessayez.');
     }
 
     /** Nettoyage et limites, quoi que réponde l'IA */

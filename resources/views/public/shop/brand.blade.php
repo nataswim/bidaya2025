@@ -3,6 +3,12 @@
 @section('title', $brand->name . ' – Boutique Nataswim')
 @section('meta_description', \Illuminate\Support\Str::limit(trim(strip_tags((string) $brand->description)) ?: 'Les produits ' . $brand->name . ' sélectionnés par Nataswim, disponibles sur Amazon.', 160))
 
+{{-- Page filtrée par catégorie : non indexée, l'adresse de référence reste la page de la marque --}}
+@if ($current)
+    @section('robots', 'noindex, follow')
+    @section('canonical', route('shop.brand', $brand))
+@endif
+
 {{-- Partage : logo de la marque --}}
 @if ($brand->logo_url)
     @section('og_image', $brand->logo_url)
@@ -58,7 +64,15 @@
         @if ($products->isEmpty())
             <p class="text-muted">Aucun produit de cette marque pour le moment.</p>
         @else
-            <h2 class="h4 fw-bold mb-3">Les produits {{ $brand->name }}</h2>
+            <h2 class="h4 fw-bold mb-3">Les produits {{ $brand->name }}@if ($current) : {{ $current->name }}@endif</h2>
+            @if ($categories->count() > 1)
+                <nav class="shop-subs mb-4" aria-label="Catégories de la boutique">
+                    <a href="{{ route('shop.brand', $brand) }}" class="{{ $current ? '' : 'active' }}" @unless ($current) aria-current="page" @endunless>Tous <span class="shop-subs__count">{{ $categories->sum('products_count') }}</span></a>
+                    @foreach ($categories as $category)
+                        <a href="{{ route('shop.brand', ['brand' => $brand, 'categorie' => $category->slug]) }}" class="{{ $current?->id === $category->id ? 'active' : '' }}" @if ($current?->id === $category->id) aria-current="page" @endif>{{ $category->name }} <span class="shop-subs__count">{{ $category->products_count }}</span></a>
+                    @endforeach
+                </nav>
+            @endif
             <div class="row g-4">
                 @foreach ($products as $product)
                     <div class="col-sm-6 col-lg-4 col-xl-3">@include('public.shop.partials.card')</div>

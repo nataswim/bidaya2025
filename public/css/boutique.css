@@ -82,3 +82,17 @@
 /* Bandeau « À la une » (défilement horizontal) */
 .shop-featured__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 260px); gap: 1rem; overflow-x: auto; padding-bottom: .75rem; scroll-snap-type: x mandatory; }
 .shop-featured__item { scroll-snap-align: start; }
+
+/* Nombre de produits dans les pastilles (page marque) */
+.shop-subs__count { font-weight: 500; opacity: .7; margin-left: .15rem; }
+
+/* Marques « à la une » (accueil de la boutique et page des marques) */
+.shop-fbrands__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.shop-fbrands__item { height: 120px; background: #fff; border-radius: 16px; box-shadow: 0 4px 16px rgba(9, 59, 77, .08); display: flex; align-items: center; justify-content: center; padding: 1rem 1.5rem; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.shop-fbrands__item:hover, .shop-fbrands__item:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(9, 59, 77, .14); }
+.shop-fbrands__item img { max-height: 80px; max-width: 100%; object-fit: contain; }
+.shop-fbrands__name { font-size: 1.3rem; font-weight: 800; color: #034047; text-align: center; }
+@media (max-width: 575.98px) {
+    .shop-fbrands__grid { grid-template-columns: repeat(2, 1fr); }
+    .shop-fbrands__item { height: 96px; padding: .75rem; }
+}

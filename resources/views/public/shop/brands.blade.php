@@ -26,6 +26,8 @@
         @if ($brands->isEmpty())
             <p class="text-muted">Aucune marque pour le moment.</p>
         @else
+            @include('public.shop.partials.featured-brands', ['class' => 'mb-5'])
+            @if ($featuredBrands->isNotEmpty())<h2 class="h4 fw-bold mb-3">Toutes les marques</h2>@endif
             <div class="shop-brands">
                 @foreach ($brands as $brand)
                     <article class="shop-brand-tile">

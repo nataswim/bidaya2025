@@ -24,14 +24,15 @@
 
 @push('scripts')
 <script>
-// FAQ de la catégorie : ajouter / retirer des questions (10 au plus)
+// FAQ (catégorie ou marque) : ajouter / retirer des questions (10 au plus) ; remplie aussi par le bouton IA
 document.addEventListener('DOMContentLoaded', function () {
     const box = document.getElementById('faqRows');
     const add = document.getElementById('faqAdd');
     if (!box || !add) return;
     let next = box.querySelectorAll('.faq-row').length;
-    add.addEventListener('click', () => {
-        if (box.querySelectorAll('.faq-row').length >= 10) return;
+
+    // Nouvelle ligne (valeurs insérées comme texte, jamais comme HTML)
+    const addRow = (q = '', a = '') => {
         const i = next++;
         const row = document.createElement('div');
         row.className = 'border rounded-3 p-3 mb-2 faq-row';
@@ -40,12 +41,26 @@ document.addEventListener('DOMContentLoaded', function () {
             <label class="form-label small mb-1" for="faq_${i}_a">Réponse</label>
             <textarea id="faq_${i}_a" name="faq[${i}][a]" rows="2" class="form-control form-control-sm" maxlength="2000"></textarea>
             <button type="button" class="btn btn-link btn-sm text-danger px-0 mt-1" data-faq-remove>Retirer cette question</button>`;
+        row.querySelector('input').value = q;
+        row.querySelector('textarea').value = a;
         box.appendChild(row);
-        row.querySelector('input').focus();
+        return row;
+    };
+
+    add.addEventListener('click', () => {
+        if (box.querySelectorAll('.faq-row').length >= 10) return;
+        addRow().querySelector('input').focus();
     });
     box.addEventListener('click', e => {
         if (e.target.matches('[data-faq-remove]')) e.target.closest('.faq-row').remove();
     });
+
+    // « Utiliser » la FAQ proposée par l'IA : remplace les questions actuelles
+    window.shopFaqFill = items => {
+        box.replaceChildren();
+        (items || []).slice(0, 10).forEach(item => addRow(item.q || '', item.a || ''));
+        if (!box.children.length) addRow();
+    };
 });
 </script>
 @endpush
