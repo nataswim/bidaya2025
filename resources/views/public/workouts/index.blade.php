@@ -23,7 +23,7 @@
                 <div class="d-flex align-items-center mb-3">
                     <a href="{{ route('public.categories.index') }}" style=" color: #fff; text-decoration: none; ">
                     
-                    <h1 class="display-4 fw-bold mb-0 shadow-lg border-0" style="text-shadow: 2px 2px 4px rgb(3 64 71);background-color: #00acc0;padding: 10px;border-radius: 10px;"> <i class="fas fa-star me-3"></i>Séances et Plans</h1>
+                    <h1 class="display-4 fw-bold mb-0 shadow-lg border-0" style="text-shadow: 2px 2px 4px rgb(3 64 71);background-color: var(--ns-profond);padding: 10px;border-radius: 10px;"> <i class="fas fa-star me-3"></i>Séances et Plans</h1>
                     </a>
                 </div>
 
@@ -273,7 +273,7 @@
 }
 
 .hover-category-workout:hover .category-link-workout {
-    color: #ffc107 !important;
+    color: var(--ns-profond) !important;
 }
 
 /* Bouton avec effet hover workout */
@@ -282,9 +282,9 @@
 }
 
 .hover-category-workout:hover .btn-category-workout {
-    background-color: #ffc107;
-    border-color: #ffc107;
-    color: #000;
+    background-color: var(--ns-profond);
+    border-color: var(--ns-profond);
+    color: #fff;
 }
 
 /* Effet hover sur les cartes d'avantages */

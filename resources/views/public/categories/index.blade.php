@@ -195,7 +195,7 @@
 }
 
 .hover-category:hover .category-link {
-    color: #04adb9 !important;
+    color: var(--ns-ciel-texte) !important;
 }
 
 .post-link {
@@ -203,7 +203,7 @@
 }
 
 .post-link:hover {
-    color: #04adb9 !important;
+    color: var(--ns-ciel-texte) !important;
 }
 
 /* Bouton avec effet hover */
@@ -212,8 +212,8 @@
 }
 
 .hover-category:hover .btn-category {
-    background-color: #04adb9;
-    border-color: #04adb9;
+    background-color: var(--ns-ciel);
+    border-color: var(--ns-ciel);
     color: white;
 }
 
@@ -279,7 +279,7 @@
 }
 
 .recent-posts-list::-webkit-scrollbar-thumb {
-    background: #04adb9;
+    background: var(--ns-ciel);
     border-radius: 10px;
 }
 

@@ -20,7 +20,7 @@
                 <div class="d-flex align-items-center mb-3">
                     <a href="{{ route('public.categories.index') }}" style=" color: #fff; text-decoration: none; ">
                     
-                    <h1 class="display-4 fw-bold mb-0 shadow-lg border-0" style="text-shadow: 2px 2px 4px rgb(3 64 71);background-color: #00acc0;padding: 10px;border-radius: 10px;"> <i class="fas fa-eye me-3"></i>Vidéothèque</h1>
+                    <h1 class="display-4 fw-bold mb-0 shadow-lg border-0" style="text-shadow: 2px 2px 4px rgb(3 64 71);background-color: var(--ns-profond);padding: 10px;border-radius: 10px;"> <i class="fas fa-eye me-3"></i>Vidéothèque</h1>
                     </a>
                 </div>
 
@@ -55,7 +55,7 @@
                                              class="category-image-video">
                                     @else
                                         <div class="category-image-placeholder-video d-flex align-items-center justify-content-center text-white"
-                                             style="background: linear-gradient(135deg, {{ $loop->index % 4 == 0 ? '#71287c' : ($loop->index % 4 == 1 ? '#198754' : ($loop->index % 4 == 2 ? '#0dcaf0' : '#ffc107')) }} 0%, {{ $loop->index % 4 == 0 ? '#4b0055' : ($loop->index % 4 == 1 ? '#0f5132' : ($loop->index % 4 == 2 ? '#087990' : '#cc9a06')) }} 100%);">
+                                             style="background: linear-gradient(135deg, {{ $loop->index % 4 == 0 ? 'var(--ns-profond)' : ($loop->index % 4 == 1 ? 'var(--ns-turquoise-texte)' : ($loop->index % 4 == 2 ? 'var(--ns-ciel)' : 'var(--ns-lagon-texte)')) }} 0%, {{ $loop->index % 4 == 0 ? 'var(--ns-nuit)' : ($loop->index % 4 == 1 ? 'var(--ns-nuit)' : ($loop->index % 4 == 2 ? 'var(--ns-lagon-texte)' : 'var(--ns-profond)')) }} 100%);">
                                             <i class="fas fa-video" style="font-size: 3rem;"></i>
                                         </div>
                                     @endif
@@ -434,7 +434,7 @@
 }
 
 .hover-category-video:hover .category-link-video {
-    color: #71287c !important;
+    color: var(--ns-profond) !important;
 }
 
 /* Bouton avec effet hover vidéo */
@@ -443,8 +443,8 @@
 }
 
 .hover-category-video:hover .btn-category-video {
-    background-color: #2d9707;
-    border-color: #71287c;
+    background-color: var(--ns-profond);
+    border-color: var(--ns-profond);
     color: white;
 }
 
@@ -459,7 +459,7 @@
 }
 
 .bg-gradient-primary {
-    background: linear-gradient(135deg, #0ea5e9 0%, #0f172a 100%);
+    background: linear-gradient(135deg, var(--ns-ciel) 0%, var(--ns-nuit) 100%);
 }
 
 /* Couleur bronze pour la 3ème place */

@@ -443,7 +443,7 @@
 @push('styles')
 <style>
     .bg-gradient-primary {
-        background: linear-gradient(135deg, #0ea5e9 0%, #0f172a 100%);
+        background: linear-gradient(135deg, var(--ns-ciel) 0%, var(--ns-nuit) 100%);
     }
 
     .bg-gradient-light {
@@ -451,7 +451,7 @@
     }
 
     .bg-gradient-success {
-        background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+        background: linear-gradient(135deg, var(--ns-turquoise) 0%, var(--ns-lagon) 100%);
     }
 
     .hover-lift {

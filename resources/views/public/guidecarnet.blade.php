@@ -1601,7 +1601,7 @@
 @push('styles')
 <style>
 .bg-gradient-primary {
-    background: linear-gradient(135deg, #0ea5e9 0%, #0f172a 100%);
+    background: linear-gradient(135deg, var(--ns-ciel) 0%, var(--ns-nuit) 100%);
 }
 
 .hover-lift {

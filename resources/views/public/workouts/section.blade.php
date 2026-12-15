@@ -195,7 +195,7 @@
 }
 
 .hover-category-section:hover .category-link-section {
-    color: #ffc107 !important;
+    color: var(--ns-profond) !important;
 }
 
 /* Bouton avec effet hover section */
@@ -204,9 +204,9 @@
 }
 
 .hover-category-section:hover .btn-category-section {
-    background-color: #ffc107;
-    border-color: #ffc107;
-    color: #000;
+    background-color: var(--ns-profond);
+    border-color: var(--ns-profond);
+    color: #fff;
 }
 
 /* Effet hover général */
@@ -220,7 +220,7 @@
 }
 
 .bg-gradient-info {
-    background: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 100%);
+    background: linear-gradient(135deg, var(--ns-lagon) 0%, var(--ns-ciel) 100%);
 }
 
 /* Responsive pour mobile */

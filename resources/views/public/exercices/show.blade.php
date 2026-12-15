@@ -359,19 +359,19 @@
     .content-display h1,
     .content-display-warning h1 {
         font-size: 1.7rem;
-    color: #0d7f8a;
+    color: var(--ns-profond);
     }
 
     .content-display h2,
     .content-display-warning h2 {
         font-size: 1.5rem;
-    color: #0a7db1;
+    color: var(--ns-lagon-texte);
     }
 
     .content-display h3,
     .content-display-warning h3 {
         font-size: 1.3rem;
-        color: #6a1414;
+        color: var(--ns-nuit);
     }
 
     .content-display p,
@@ -398,7 +398,7 @@
 
     .content-display blockquote,
     .content-display-warning blockquote {
-        border-left: 4px solid #3182ce;
+        border-left: 4px solid var(--ns-profond);
         padding: 1.5rem;
         margin: 2rem 0;
         font-style: italic;
@@ -408,7 +408,7 @@
     }
 
     .content-display-warning blockquote {
-        border-left-color: #f59e0b;
+        border-left-color: var(--ns-ciel);
         background: #fffbeb;
     }
 

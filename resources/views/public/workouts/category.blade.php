@@ -161,7 +161,7 @@
 }
 
 .bg-gradient-warning {
-    background: linear-gradient(135deg, #f59e0b 0%, #10b981 100%);
+    background: linear-gradient(135deg, var(--ns-ciel) 0%, var(--ns-turquoise) 100%);
 }
 </style>
 @endpush

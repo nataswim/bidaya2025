@@ -146,7 +146,7 @@
                     <div class="card border-0 shadow-sm mb-4">
                         <div class="card-body p-4">
                             <div class="alert alert-info border-0 mb-0" 
-                                 style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);">
+                                 style="background: linear-gradient(135deg, var(--ns-ecume) 0%, var(--ns-bordure) 100%);">
                                 <div>
                                     {!! $fiche->short_description !!}
                                 </div>
@@ -382,11 +382,11 @@
 }
 
 .content-display h1, .content-display-full h1 { font-size: 1.7rem;
-    color: #0d7f8a; }
+    color: var(--ns-profond); }
 .content-display h2, .content-display-full h2 { font-size: 1.5rem;
-    color: #0a7db1; }
+    color: var(--ns-lagon-texte); }
 .content-display h3, .content-display-full h3 { font-size: 1.3rem;
-        color: #6a1414; }
+        color: var(--ns-nuit); }
 
 
 .content-display p,
@@ -413,7 +413,7 @@
 
 .content-display blockquote,
 .content-display-full blockquote {
-    border-left: 4px solid #3182ce;
+    border-left: 4px solid var(--ns-profond);
     padding: 1.5rem;
     margin: 2rem 0;
     font-style: italic;

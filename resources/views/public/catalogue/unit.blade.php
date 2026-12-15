@@ -180,7 +180,7 @@
 
 /* Dégradé pour l'en-tête */
 .bg-gradient-primary {
-    background: linear-gradient(135deg, #0ea5e9 0%, #0f172a 100%);
+    background: linear-gradient(135deg, var(--ns-ciel) 0%, var(--ns-nuit) 100%);
 }
 
 /* Items de contenu */
@@ -191,7 +191,7 @@
 
 .content-item:hover {
     background-color: #f8f9fa;
-    border-left-color: #0d6efd !important;
+    border-left-color: var(--ns-profond) !important;
 }
 
 /* Cartes avec effet hover */

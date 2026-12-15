@@ -200,7 +200,7 @@
 .unit-item:hover {
     transform: translateX(5px);
     box-shadow: 0 0.5rem 1.5rem rgba(13, 110, 253, 0.15) !important;
-    border-color: #0d6efd !important;
+    border-color: var(--ns-profond) !important;
     background-color: #f8f9fa;
 }
 
@@ -221,9 +221,9 @@
 }
 
 .unit-item:hover .unit-link {
-    background-color: #0d6efd;
+    background-color: var(--ns-profond);
     color: white !important;
-    border-color: #0d6efd;
+    border-color: var(--ns-profond);
 }
 
 /* Breadcrumb personnalisé */

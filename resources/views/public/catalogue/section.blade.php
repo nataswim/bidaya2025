@@ -80,7 +80,7 @@
                                          alt="{{ $module->name }}">
                                 @else
                                     <div class="module-image-placeholder d-flex align-items-center justify-content-center text-white"
-                                         style="background: linear-gradient(135deg, {{ $loop->index % 4 == 0 ? '#198754' : ($loop->index % 4 == 1 ? '#0dcaf0' : ($loop->index % 4 == 2 ? '#ffc107' : '#dc3545')) }} 0%, {{ $loop->index % 4 == 0 ? '#0f5132' : ($loop->index % 4 == 1 ? '#087990' : ($loop->index % 4 == 2 ? '#cc9a06' : '#842029')) }} 100%);">
+                                         style="background: linear-gradient(135deg, {{ $loop->index % 4 == 0 ? 'var(--ns-turquoise-texte)' : ($loop->index % 4 == 1 ? 'var(--ns-ciel)' : ($loop->index % 4 == 2 ? 'var(--ns-lagon-texte)' : '#dc3545')) }} 0%, {{ $loop->index % 4 == 0 ? 'var(--ns-nuit)' : ($loop->index % 4 == 1 ? 'var(--ns-lagon-texte)' : ($loop->index % 4 == 2 ? 'var(--ns-profond)' : '#842029')) }} 100%);">
                                         <i class="fas fa-graduation-cap" style="font-size: 4rem;"></i>
                                     </div>
                                 @endif
@@ -202,7 +202,7 @@
 }
 
 .hover-module-card:hover .module-link {
-    color: #198754 !important;
+    color: var(--ns-profond) !important;
 }
 
 /* Breadcrumb personnalisé */

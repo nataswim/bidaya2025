@@ -110,7 +110,7 @@
                 <div class="card border-0 shadow-sm mb-4">
                     <div class="card-body p-4">
                         <div class="alert alert-info border-0 mb-0"
-                            style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);">
+                            style="background: linear-gradient(135deg, var(--ns-ecume) 0%, var(--ns-bordure) 100%);">
                             <div class="lead">
                                 {{ $downloadable->short_description }}
                             </div>
@@ -479,7 +479,7 @@
     }
 
     .content-display blockquote {
-        border-left: 4px solid #3182ce;
+        border-left: 4px solid var(--ns-profond);
         padding: 1.5rem;
         margin: 2rem 0;
         font-style: italic;

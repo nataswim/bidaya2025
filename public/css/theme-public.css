@@ -1,0 +1,125 @@
+/*
+ * Thème du site public sur la palette Nataswim (lot 74) : Bootstrap (boutons, text-*, bg-*, alertes, liens…)
+ * redirigé vers les variables de public/css/palette.css. Pas chargé sur les pages Outils (noir et jaune).
+ */
+:root {
+    /* Thème Bootstrap redirigé vers la palette (utilitaires text-*, bg-*, alertes, liens…) */
+    --bs-primary: #347883;
+    --bs-primary-rgb: 52, 120, 131;
+    --bs-secondary: #4dadc1;
+    --bs-secondary-rgb: 77, 173, 193;
+    --bs-info: #51b7d5;
+    --bs-info-rgb: 81, 183, 213;
+    --bs-warning: #4dadc1;        /* dans ce thème, « warning » était déjà un cyan */
+    --bs-warning-rgb: 77, 173, 193;
+    --bs-success: #5fcaca;
+    --bs-success-rgb: 95, 202, 202;
+    --bs-light: #f3f9fb;
+    --bs-light-rgb: 243, 249, 251;
+
+    --bs-primary-text-emphasis: #1f4a52;
+    --bs-secondary-text-emphasis: #1f4a52;
+    --bs-info-text-emphasis: #1f4a52;
+    --bs-warning-text-emphasis: #1f4a52;
+    --bs-success-text-emphasis: #1f4a52;
+    --bs-primary-bg-subtle: #e1eff1;
+    --bs-secondary-bg-subtle: #e4f3f6;
+    --bs-info-bg-subtle: #e5f4f9;
+    --bs-warning-bg-subtle: #e4f3f6;
+    --bs-success-bg-subtle: #e7f7f7;
+    --bs-primary-border-subtle: #aed1d6;
+    --bs-secondary-border-subtle: #b8dfe7;
+    --bs-info-border-subtle: #b9e2ee;
+    --bs-warning-border-subtle: #b8dfe7;
+    --bs-success-border-subtle: #bfeaea;
+
+    --bs-link-color: #347883;
+    --bs-link-color-rgb: 52, 120, 131;
+    --bs-link-hover-color: #2c6670;
+    --bs-link-hover-color-rgb: 44, 102, 112;
+    --bs-focus-ring-color: rgba(81, 183, 213, .35);
+}
+
+/* Couleurs de texte lisibles sur fond clair (les teintes claires ne servent qu'aux fonds) */
+.text-info { color: var(--ns-ciel-texte) !important; }
+.text-secondary { color: var(--ns-lagon-texte) !important; }
+.text-warning { color: var(--ns-lagon-texte) !important; }
+.text-success { color: var(--ns-turquoise-texte) !important; }
+
+/* Fonds clairs de la palette : texte foncé à la place du blanc */
+:is(.bg-info, .bg-secondary, .bg-warning, .bg-success):is(.text-white, .badge),
+:is(.bg-info, .bg-secondary, .bg-warning, .bg-success).text-white :is(h1, h2, h3, h4, h5, h6, .card-title) {
+    color: var(--ns-encre) !important;
+}
+
+/* Fond « primary » : couleur pleine (le thème ajoutait un dégradé) */
+.bg-primary {
+    background-color: rgba(var(--bs-primary-rgb), var(--bs-bg-opacity, 1)) !important;
+    background-image: none !important;
+}
+
+/* Boutons */
+.btn-primary {
+    --bs-btn-bg: var(--ns-profond); --bs-btn-border-color: var(--ns-profond); --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--ns-profond-fonce); --bs-btn-hover-border-color: var(--ns-profond-fonce); --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--ns-nuit); --bs-btn-active-border-color: var(--ns-nuit); --bs-btn-active-color: #fff;
+    --bs-btn-disabled-bg: var(--ns-profond); --bs-btn-disabled-border-color: var(--ns-profond);
+    --bs-btn-focus-shadow-rgb: 52, 120, 131;
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--ns-profond); --bs-btn-border-color: var(--ns-profond);
+    --bs-btn-hover-bg: var(--ns-profond); --bs-btn-hover-border-color: var(--ns-profond); --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--ns-profond-fonce); --bs-btn-active-border-color: var(--ns-profond-fonce); --bs-btn-active-color: #fff;
+    --bs-btn-focus-shadow-rgb: 52, 120, 131;
+}
+.btn-info, .btn-secondary, .btn-warning {
+    --bs-btn-bg: var(--ns-ciel); --bs-btn-border-color: var(--ns-ciel); --bs-btn-color: var(--ns-encre);
+    --bs-btn-hover-bg: var(--ns-lagon); --bs-btn-hover-border-color: var(--ns-lagon); --bs-btn-hover-color: var(--ns-encre);
+    --bs-btn-active-bg: var(--ns-lagon); --bs-btn-active-border-color: var(--ns-lagon); --bs-btn-active-color: var(--ns-encre);
+    --bs-btn-disabled-bg: var(--ns-ciel); --bs-btn-disabled-border-color: var(--ns-ciel); --bs-btn-disabled-color: var(--ns-encre);
+    --bs-btn-focus-shadow-rgb: 81, 183, 213;
+}
+.btn-success {
+    --bs-btn-bg: var(--ns-turquoise); --bs-btn-border-color: var(--ns-turquoise); --bs-btn-color: var(--ns-encre);
+    --bs-btn-hover-bg: #4fb8b8; --bs-btn-hover-border-color: #4fb8b8; --bs-btn-hover-color: var(--ns-encre);
+    --bs-btn-active-bg: #4fb8b8; --bs-btn-active-border-color: #4fb8b8; --bs-btn-active-color: var(--ns-encre);
+    --bs-btn-disabled-bg: var(--ns-turquoise); --bs-btn-disabled-border-color: var(--ns-turquoise); --bs-btn-disabled-color: var(--ns-encre);
+    --bs-btn-focus-shadow-rgb: 95, 202, 202;
+}
+.btn-outline-info, .btn-outline-secondary, .btn-outline-warning {
+    --bs-btn-color: var(--ns-ciel-texte); --bs-btn-border-color: var(--ns-ciel);
+    --bs-btn-hover-bg: var(--ns-ciel); --bs-btn-hover-border-color: var(--ns-ciel); --bs-btn-hover-color: var(--ns-encre);
+    --bs-btn-active-bg: var(--ns-lagon); --bs-btn-active-border-color: var(--ns-lagon); --bs-btn-active-color: var(--ns-encre);
+}
+.btn-outline-success {
+    --bs-btn-color: var(--ns-turquoise-texte); --bs-btn-border-color: var(--ns-turquoise);
+    --bs-btn-hover-bg: var(--ns-turquoise); --bs-btn-hover-border-color: var(--ns-turquoise); --bs-btn-hover-color: var(--ns-encre);
+    --bs-btn-active-bg: #4fb8b8; --bs-btn-active-border-color: #4fb8b8; --bs-btn-active-color: var(--ns-encre);
+}
+
+/* Bordures colorées */
+.border-primary { border-color: var(--ns-profond) !important; }
+.border-info { border-color: var(--ns-ciel) !important; }
+.border-secondary, .border-warning { border-color: var(--ns-lagon) !important; }
+.border-success { border-color: var(--ns-turquoise) !important; }
+
+/* Champs de formulaire : contour de sélection de la palette */
+.form-control:focus, .form-select:focus {
+    border-color: var(--ns-ciel);
+    box-shadow: 0 0 0 .25rem rgba(81, 183, 213, .25);
+}
+.form-check-input:checked { background-color: var(--ns-profond); border-color: var(--ns-profond); }
+
+/* Titres de section du thème (nataswim-titre*, texte blanc) : fonds foncés de la palette, filets clairs */
+.nataswim-titre1 { background: var(--ns-profond); border-color: var(--ns-fond) var(--ns-ciel); }
+.nataswim-titre3 { background: var(--ns-profond); border-color: var(--ns-fond) var(--ns-lagon); }
+.nataswim-titre4 { background: var(--ns-nuit); border-color: var(--ns-fond) var(--ns-ciel); }
+.nataswim-titre5 { background: var(--ns-nuit); border-color: var(--ns-fond) var(--ns-turquoise); }
+.nataswim-titre7 { background: var(--ns-turquoise); border-left-color: var(--ns-fond); border-right-color: var(--ns-fond); border-top-color: var(--ns-lagon); border-bottom-color: var(--ns-fond); }
+
+/* Pagination */
+.pagination {
+    --bs-pagination-color: var(--ns-profond); --bs-pagination-hover-color: var(--ns-profond-fonce);
+    --bs-pagination-active-bg: var(--ns-profond); --bs-pagination-active-border-color: var(--ns-profond);
+    --bs-pagination-focus-box-shadow: 0 0 0 .25rem rgba(81, 183, 213, .25);
+}

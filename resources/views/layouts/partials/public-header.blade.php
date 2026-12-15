@@ -1,7 +1,7 @@
 
 
 {{-- Navigation principale existante --}}
-<nav class="navbar navbar-expand-lg" style="border-left: 20px solid #f9f5f4;border-right: 20px solid #f9f5f4;border-bottom: 20px solid #00acc0;border-top: 20px solid #00acc0;">
+<nav class="navbar navbar-expand-lg" style="border-left: 20px solid var(--ns-fond);border-right: 20px solid var(--ns-fond);border-bottom: 20px solid var(--ns-ciel);border-top: 20px solid var(--ns-ciel);">
     <div class="container-lg">
         <!-- Logo -->
         <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
@@ -149,19 +149,19 @@
     .pm-menu .dropdown-item:hover, .pm-menu .dropdown-item:focus { background: #fff; color: var(--pm-fg); }
     /* Compte : sous le menu (ordinateur) et à côté du ☰ (téléphone) */
 /* Barre sous le menu : recherche + Connexion (vert) + Créer un compte (jaune) */
-    .pm-account-bar { margin: 0 20px; padding: .6rem 0; background: #f9f5f4; }
+    .pm-account-bar { margin: 0 20px; padding: .6rem 0; background: var(--ns-fond); }
     .pm-btn { font-weight: 600; padding: .45rem 1rem; border-radius: 10px; border: 0; }
     /* Couleurs fixées ici (le thème du site redéfinit les couleurs « success » et « warning » de Bootstrap) */
-    .pm-btn--green { background: #198754; color: #fff; }
-    .pm-btn--green:hover, .pm-btn--green:focus-visible { background: #146c43; color: #fff; }
-    .pm-btn--yellow { background: #ffc107; color: #3d2c00; }
-    .pm-btn--yellow:hover, .pm-btn--yellow:focus-visible { background: #e0a800; color: #3d2c00; }
-    .pm-round { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 52px; height: 46px; padding: 0 .35rem; border-radius: 12px; background: #eaf5fb; color: #0173b4; text-decoration: none; font-size: 1.05rem; }
+    .pm-btn--green { background: var(--ns-profond); color: #fff; }
+    .pm-btn--green:hover, .pm-btn--green:focus-visible { background: var(--ns-profond-fonce); color: #fff; }
+    .pm-btn--yellow { background: var(--ns-ciel); color: var(--ns-encre); }
+    .pm-btn--yellow:hover, .pm-btn--yellow:focus-visible { background: var(--ns-lagon); color: var(--ns-encre); }
+    .pm-round { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 52px; height: 46px; padding: 0 .35rem; border-radius: 12px; background: var(--ns-ecume); color: var(--ns-profond); text-decoration: none; font-size: 1.05rem; }
     .pm-round span { font-size: .6rem; font-weight: 700; line-height: 1; }
-    .pm-round--login { background: #198754; color: #fff; }
-    .pm-round--primary { background: #ffc107; color: #3d2c00; }
-    .pm-round--user { min-width: 44px; width: 44px; height: 44px; border-radius: 50%; background: #0173b4; color: #fff; font-weight: 700; }
-    .pm-search-btn { width: 40px; height: 40px; border-radius: 50%; color: #0173b4; background: #eaf5fb; border: 0; }
+    .pm-round--login { background: var(--ns-profond); color: #fff; }
+    .pm-round--primary { background: var(--ns-ciel); color: var(--ns-encre); }
+    .pm-round--user { min-width: 44px; width: 44px; height: 44px; border-radius: 50%; background: var(--ns-profond); color: #fff; font-weight: 700; }
+    .pm-search-btn { width: 40px; height: 40px; border-radius: 50%; color: var(--ns-profond); background: var(--ns-ecume); border: 0; }
     .pm-search { min-width: 300px; }
     .navbar-brand { flex-shrink: 0; }
     @media (min-width: 992px) {
@@ -182,7 +182,7 @@
         .pm-item { justify-content: space-between; margin-bottom: .35rem; width: 100%; }
         .pm-item > .pm-menu { flex-basis: 100%; }
         .pm-caret { padding: .6rem .9rem; font-size: .85rem; }
-        .pm-menu { position: static !important; box-shadow: none; border-left: 3px solid #00acc0; border-radius: 0; margin: 0 0 .5rem .5rem; max-height: none; }
+        .pm-menu { position: static !important; box-shadow: none; border-left: 3px solid var(--ns-ciel); border-radius: 0; margin: 0 0 .5rem .5rem; max-height: none; }
         .pm-search { min-width: 260px; }
     }
 </style>

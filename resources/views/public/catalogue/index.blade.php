@@ -43,7 +43,7 @@
                                          alt="{{ $section->name }}">
                                 @else
                                     <div class="catalogue-image-placeholder d-flex align-items-center justify-content-center text-white"
-                                         style="background: linear-gradient(135deg, {{ $loop->index % 4 == 0 ? '#0d6efd' : ($loop->index % 4 == 1 ? '#198754' : ($loop->index % 4 == 2 ? '#0dcaf0' : '#ffc107')) }} 0%, {{ $loop->index % 4 == 0 ? '#084298' : ($loop->index % 4 == 1 ? '#0f5132' : ($loop->index % 4 == 2 ? '#087990' : '#cc9a06')) }} 100%);">
+                                         style="background: linear-gradient(135deg, {{ $loop->index % 4 == 0 ? 'var(--ns-profond)' : ($loop->index % 4 == 1 ? 'var(--ns-turquoise-texte)' : ($loop->index % 4 == 2 ? 'var(--ns-ciel)' : 'var(--ns-lagon-texte)')) }} 0%, {{ $loop->index % 4 == 0 ? 'var(--ns-nuit)' : ($loop->index % 4 == 1 ? 'var(--ns-nuit)' : ($loop->index % 4 == 2 ? 'var(--ns-lagon-texte)' : 'var(--ns-profond)')) }} 100%);">
                                         <i class="fas fa-book-open" style="font-size: 4rem;"></i>
                                     </div>
                                 @endif
@@ -255,7 +255,7 @@
 }
 
 .hover-catalogue-card:hover .catalogue-link {
-    color: #0d6efd !important;
+    color: var(--ns-profond) !important;
 }
 
 /* Effet hover sur les cartes d'avantages */

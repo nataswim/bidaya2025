@@ -377,17 +377,17 @@
 
     .article-content h1 {
      font-size: 1.7rem;
-    color: #0d7f8a;
+    color: var(--ns-profond);
     }
 
     .article-content h2 {
  font-size: 1.5rem;
-    color: #0a7db1;
+    color: var(--ns-lagon-texte);
     }
 
     .article-content h3 {
         font-size: 1.3rem;
-        color: #6a1414;
+        color: var(--ns-nuit);
     }
 
     .article-content p {
@@ -414,7 +414,7 @@ width: -webkit-fill-available;
     }
 
     .article-content blockquote {
-        border-left: 4px solid #3182ce;
+        border-left: 4px solid var(--ns-profond);
         padding: 1.5rem;
         margin: 2rem 0;
         font-style: italic;

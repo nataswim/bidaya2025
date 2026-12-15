@@ -104,6 +104,12 @@
     
     {{-- Styles --}}
     @vite(['resources/scss/app.scss', 'resources/css/icons.css', 'resources/js/app.js'])
+
+    {{-- Palette Nataswim (variables --ns-*) ; thème Bootstrap sur la palette, sauf pages Outils (noir et jaune) --}}
+    <link rel="stylesheet" href="{{ asset('css/palette.css') . '?v=' . filemtime(public_path('css/palette.css')) }}">
+    @unless ($__env->hasSection('tool_page'))
+        <link rel="stylesheet" href="{{ asset('css/theme-public.css') . '?v=' . filemtime(public_path('css/theme-public.css')) }}">
+    @endunless
     
         {{-- CSS Social Share --}}
     <link rel="stylesheet" href="{{ asset('css/social-share.css') }}">

@@ -22,7 +22,7 @@
                 <div class="d-flex align-items-center mb-3">
                     <a href="{{ route('public.categories.index') }}" style=" color: #fff; text-decoration: none; ">
                     
-                    <h1 class="display-4 fw-bold mb-0 shadow-lg border-0" style="text-shadow: 2px 2px 4px rgb(3 64 71);background-color: #00acc0;padding: 10px;border-radius: 10px;"> <i class="fas fa-newspaper me-3"></i>Articles & Dossiers</h1>
+                    <h1 class="display-4 fw-bold mb-0 shadow-lg border-0" style="text-shadow: 2px 2px 4px rgb(3 64 71);background-color: var(--ns-profond);padding: 10px;border-radius: 10px;"> <i class="fas fa-newspaper me-3"></i>Articles & Dossiers</h1>
                     </a>
                 </div>
 
@@ -329,7 +329,7 @@
 @push('styles')
 <style>
     .bg-gradient-primary {
-        background: linear-gradient(135deg, #0ea5e9 0%, #0f172a 100%);
+        background: linear-gradient(135deg, var(--ns-ciel) 0%, var(--ns-nuit) 100%);
     }
 
     .bg-gradient-secondary {
@@ -357,12 +357,12 @@
     }
 
     .pagination .page-item.active .page-link {
-        background-color: #0f5c78;
+        background-color: var(--ns-profond);
         border-color: #ffffff;
     }
 
     .pagination .page-link:hover {
-        color: #0284c7;
+        color: var(--ns-lagon-texte);
         background-color: #f8f9fa;
     }
 

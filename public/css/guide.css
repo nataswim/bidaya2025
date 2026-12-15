@@ -3,7 +3,7 @@
  *  Pages « Guide d'utilisation » et « L'application » (couleurs Nataswim)
  * ==========================================================================
  */
-.gd { --gd-primary: #0173b4; --gd-aqua: #00acc0; --gd-deep: #0f5c78; --gd-dark: #093b4d; --gd-soft: #eaf5fb; --gd-line: #dbe6ee; color: var(--gd-dark); }
+.gd { --gd-primary: var(--ns-profond); --gd-aqua: var(--ns-ciel); --gd-deep: var(--ns-profond); --gd-dark: var(--ns-nuit); --gd-soft: var(--ns-ecume); --gd-line: #dbe6ee; color: var(--gd-dark); }
 .gd h2 { font-weight: 800; color: var(--gd-dark); }
 .gd .text-gd { color: var(--gd-primary); }
 
@@ -26,7 +26,7 @@
 /* Sections */
 .gd-section { padding: 3.5rem 0; scroll-margin-top: 110px; }
 .gd-section--alt { background: #f4f8fb; }
-.gd-kicker { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gd-aqua); margin-bottom: .4rem; }
+.gd-kicker { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ns-ciel-texte); margin-bottom: .4rem; }
 
 /* Étapes numérotées */
 .gd-step { position: relative; background: #fff; border: 1px solid var(--gd-line); border-radius: 16px; padding: 1.5rem 1.25rem 1.25rem; height: 100%; }
@@ -45,7 +45,7 @@ a.gd-card:hover, a.gd-card:focus-visible { transform: translateY(-3px); box-shad
 .gd-badge--premium { background: #fff4d6; color: #8a6100; }
 .gd-how { list-style: none; padding: 0; margin: 0 0 .75rem; font-size: .9rem; }
 .gd-how li { padding-left: 1.4rem; position: relative; margin-bottom: .3rem; }
-.gd-how li::before { content: "\f00c"; font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; position: absolute; left: 0; color: var(--gd-aqua); font-size: .8rem; top: .15rem; }
+.gd-how li::before { content: "\f00c"; font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; position: absolute; left: 0; color: var(--ns-ciel-texte); font-size: .8rem; top: .15rem; }
 
 /* Parcours selon le profil */
 .gd-path { border-radius: 18px; padding: 1.5rem; height: 100%; color: #fff; }

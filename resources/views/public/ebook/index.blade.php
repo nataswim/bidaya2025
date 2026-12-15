@@ -6,10 +6,10 @@
 @push('styles')
 <style>
 .hero-section {
-        background: #008e80;
+        background: var(--ns-profond);
     padding: 4rem 0;
     color: white;
-    border-left: 10px solid #0f5c78;
+    border-left: 10px solid var(--ns-profond);
 }
 
 .category-card {

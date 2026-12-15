@@ -852,19 +852,19 @@
 
 /* Effets hover spécifiques par couleur */
 .category-card:hover .bg-primary {
-    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%) !important;
+    background: linear-gradient(135deg, var(--ns-profond) 0%, var(--ns-nuit) 100%) !important;
 }
 
 .category-card:hover .bg-success {
-    background: linear-gradient(135deg, #198754 0%, #146c43 100%) !important;
+    background: linear-gradient(135deg, var(--ns-turquoise) 0%, var(--ns-lagon) 100%) !important;
 }
 
 .category-card:hover .bg-info {
-    background: linear-gradient(135deg, #0dcaf0 0%, #0aa2c0 100%) !important;
+    background: linear-gradient(135deg, var(--ns-ciel) 0%, var(--ns-lagon) 100%) !important;
 }
 
 .category-card:hover .bg-warning {
-    background: linear-gradient(135deg, #ffc107 0%, #cc9a06 100%) !important;
+    background: linear-gradient(135deg, var(--ns-lagon) 0%, var(--ns-ciel) 100%) !important;
 }
 
 .category-card:hover .bg-danger {

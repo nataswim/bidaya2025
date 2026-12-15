@@ -1,0 +1,24 @@
+/*
+ * Palette Nataswim (lot 74) : les couleurs de l'identité, en un seul endroit (variables --ns-*).
+ * Chargée sur tout le site public, pages Outils comprises (leurs styles restent noir et jaune).
+ * Règle d'accessibilité : texte blanc seulement sur --ns-profond ou plus foncé ;
+ * sur les couleurs claires (ciel, lagon, turquoise), texte foncé --ns-encre.
+ */
+:root {
+    /* Palette choisie par le propriétaire */
+    --ns-profond: #347883;        /* boutons, liens, titres (texte blanc 5,05:1) */
+    --ns-ciel: #51b7d5;           /* accent principal */
+    --ns-lagon: #4dadc1;          /* survol, bordures (#4dacc0 fusionné ici) */
+    --ns-turquoise: #5fcaca;      /* pastilles, mises en avant */
+
+    /* Nuances dérivées pour la lisibilité */
+    --ns-profond-fonce: #2c6670;  /* survol des boutons */
+    --ns-nuit: #1f4a52;           /* pied de page, fonds foncés (texte blanc 9,7:1) */
+    --ns-encre: #0b2a33;          /* texte sur les couleurs claires */
+    --ns-ciel-texte: #26768e;     /* texte « ciel » sur fond blanc (5,2:1) */
+    --ns-lagon-texte: #2a7686;    /* texte « lagon » sur fond blanc (5,2:1) */
+    --ns-turquoise-texte: #1b7373;/* texte « turquoise » sur fond blanc (5,6:1) */
+    --ns-ecume: #eaf7fa;          /* fond très clair des sections */
+    --ns-fond: #f3f9fb;           /* fond de page */
+    --ns-bordure: #cfe7ee;        /* bordures discrètes */
+}

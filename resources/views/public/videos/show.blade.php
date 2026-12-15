@@ -449,7 +449,7 @@
     }
 
     .content-display blockquote {
-        border-left: 4px solid #3182ce;
+        border-left: 4px solid var(--ns-profond);
         padding: 1.5rem;
         margin: 2rem 0;
         font-style: italic;
@@ -520,7 +520,7 @@
     }
 
     .content-display a {
-        color: #3182ce;
+        color: var(--ns-profond);
         text-decoration: underline;
     }
 
