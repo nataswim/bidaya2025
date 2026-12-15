@@ -206,66 +206,14 @@
                 </div>
                 @endif
 
-                <!-- Card 4: Informations de l'article -->
-                <div class="card border-0 shadow-sm mb-4">
-
-                    <div class="card-body">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-folder me-1"></i>Categorie:
-                                    </span>
-                                    <strong>{{ $post->category->name ?? 'Non categorise' }}</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-calendar me-1"></i>Mis à jour le:
-                                    </span>
-                                    <strong>{{ $post->published_at?->format('d F Y') ?? $post->created_at?->format('d F Y') }}</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-eye me-1"></i>Nombre de vues:
-                                    </span>
-                                    <strong>{{ number_format($post->hits) }}</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-clock me-1"></i>Temps de lecture:
-                                    </span>
-                                    <strong>{{ $post->reading_time ?? 5 }} min</strong>
-                                </div>
-                            </div>
-                            @if($post->creator)
-                            <div class="col-md-6">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-user me-1"></i>Contribution:
-                                    </span>
-                                    <strong><a href="https://www.instagram.com/med_hassan_el_haouat/" target="_blank" rel="noopener noreferrer" class="text-reset text-decoration-none">
-                                            Med H EL HAOUAT
-                                        </a></strong>
-                                </div>
-                            </div>
-                            @endif
-                            <div class="col-md-6">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-edit me-1"></i>Mise a jour:
-                                    </span>
-                                    <strong>{{ $post->updated_at->format('d/m/Y') }}</strong>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{-- Informations de l'article : données seules, sans titres --}}
+                @include('public.partials.meta-line', ['label' => "Informations de l'article", 'items' => [
+                    ['icon' => 'fa-folder', 'label' => 'Catégorie', 'value' => $post->category->name ?? 'Non catégorisé'],
+                    ['icon' => 'fa-calendar', 'label' => 'Publié le', 'value' => ($post->published_at ?? $post->created_at)?->locale('fr')->translatedFormat('j F Y')],
+                    ['icon' => 'fa-eye', 'label' => 'Nombre de vues', 'value' => number_format((int) $post->hits, 0, ',', ' ') . ' vues'],
+                    ['icon' => 'fa-clock', 'label' => 'Temps de lecture', 'value' => $post->reading_time > 0 ? $post->reading_time . ' min' : null],
+                    ['icon' => 'fa-user', 'label' => 'Auteur', 'value' => $post->creator?->full_name],
+                ]])
 
                 <!-- Bouton retour -->
                 <div class="text-center">

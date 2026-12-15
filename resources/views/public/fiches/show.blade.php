@@ -241,68 +241,14 @@
                     </div>
                 @endif
 
-                <!-- Card 5: Informations de la fiche -->
-                <div class="border-0 mb-4">
-
-                    <div class="card-body">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-folder me-1"></i>Catégorie:
-                                    </span>
-                                    <strong>{{ $category->name }}</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-calendar me-1"></i>Publié le:
-                                    </span>
-                                    <strong>{{ $fiche->published_at?->format('d F Y') ?? $fiche->created_at->format('d F Y') }}</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-eye me-1"></i>Nombre de vues:
-                                    </span>
-                                    <strong>1{{ number_format($fiche->views_count) }}</strong>
-                                </div>
-                            </div>
-                            @if($fiche->creator)
-                                <div class="col-md-6">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="text-muted">
-                                            <i class="fas fa-user me-1"></i>Auteur:
-                                        </span>
-                                        <strong><a href="https://www.instagram.com/med_hassan_el_haouat/" target="_blank" rel="noopener noreferrer" class="text-reset text-decoration-none">
-            Med H EL HAOUAT
-        </a></strong>
-                                    </div>
-                                </div>
-                            @endif
-                            <div class="col-md-6">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-edit me-1"></i>Mise à jour:
-                                    </span>
-                                    <strong>{{ $fiche->updated_at->format('d/m/Y') }}</strong>
-                                </div>
-                            </div>
-                            @if($fiche->visibility === 'authenticated')
-                                <div class="col-md-6">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="text-muted">
-                                            <i class="fas fa-shield-alt me-1"></i>Visibilité:
-                                        </span>
-                                        <strong class="text-info">Membres uniquement</strong>
-                                    </div>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                </div>
+                {{-- Informations de la fiche : données seules, sans titres --}}
+                @include('public.partials.meta-line', ['label' => 'Informations de la fiche', 'items' => [
+                    ['icon' => 'fa-folder', 'label' => 'Catégorie', 'value' => $category->name],
+                    ['icon' => 'fa-calendar', 'label' => 'Publié le', 'value' => ($fiche->published_at ?? $fiche->created_at)?->locale('fr')->translatedFormat('j F Y')],
+                    ['icon' => 'fa-eye', 'label' => 'Nombre de vues', 'value' => number_format((int) $fiche->views_count, 0, ',', ' ') . ' vues'],
+                    ['icon' => 'fa-user', 'label' => 'Auteur', 'value' => $fiche->creator?->full_name],
+                    ['icon' => 'fa-shield-alt', 'label' => 'Visibilité', 'value' => $fiche->visibility === 'authenticated' ? 'Membres uniquement' : null],
+                ]])
 
                 <!-- Section Navigation -->
                 <div class="row g-4 mb-4">

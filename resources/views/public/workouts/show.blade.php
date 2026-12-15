@@ -291,69 +291,14 @@
                     </div>
                 @endif
 
-                <!-- Card 6: Caractéristiques de la séance -->
-                <div class="card border-0 shadow-sm mb-4">
-                    <div class="card-header bg-light">
-                        <h2 class="mb-0 h5">
-                            <i class="fas fa-info-circle me-2 text-info"></i>
-                            Caractéristiques 
-                        </h2>
-                    </div>
-                    <div class="card-body">
-                        <div class="row g-3">
-                            <div class="col-md-4">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-layer-group me-1"></i>Discipline :
-                                    </span>
-                                    <strong>{{ $section->name }}</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-folder me-1"></i>Programme :
-                                    </span>
-                                    <strong>{{ $category->name }}</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-ruler me-1"></i>Volume total :
-                                    </span>
-                                    <strong>{{ $workout->formatted_total }}</strong>
-                                </div>
-                            </div>
-                            @if($orderNumber !== null)
-                                <div class="col-md-4">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="text-muted">
-                                            <i class="fas fa-hashtag me-1"></i>Position :
-                                        </span>
-                                        <strong>Séance n°{{ $orderNumber }}</strong>
-                                    </div>
-                                </div>
-                            @endif
-                            <div class="col-md-4">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-calendar me-1"></i>Ajoutée le :
-                                    </span>
-                                    <strong>{{ $workout->created_at->format('d/m/Y') }}</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-edit me-1"></i>Mise à jour :
-                                    </span>
-                                    <strong>{{ $workout->updated_at->format('d/m/Y') }}</strong>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{-- Caractéristiques de la séance : données seules, sans titres --}}
+                @include('public.partials.meta-line', ['label' => 'Caractéristiques de la séance', 'items' => [
+                    ['icon' => 'fa-layer-group', 'label' => 'Discipline', 'value' => $section->name],
+                    ['icon' => 'fa-folder', 'label' => 'Programme', 'value' => $category->name],
+                    ['icon' => 'fa-ruler', 'label' => 'Volume total', 'value' => $workout->formatted_total],
+                    ['icon' => 'fa-hashtag', 'label' => 'Position', 'value' => $orderNumber !== null ? 'Séance n°' . $orderNumber : null],
+                    ['icon' => 'fa-calendar', 'label' => 'Publiée le', 'value' => $workout->created_at?->locale('fr')->translatedFormat('j F Y')],
+                ]])
 
                 <!-- Section Navigation -->
                 <div class="row g-4 mb-4">

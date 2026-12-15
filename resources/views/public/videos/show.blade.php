@@ -216,47 +216,12 @@
                 </div>
                 @endif
 
-                <!-- Card 4: Informations techniques -->
-                @if($video->duration || $video->width || $video->height)
-                <div class="card border-0 shadow-sm mb-4">
-                    <div class="card-body">
-                        <div class="row g-3">
-                            @if($video->duration)
-                            <div class="col-md-4">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-clock me-1"></i>
-                                    </span>
-                                    <strong>{{ $video->getFormattedDuration() }}</strong>
-                                </div>
-                            </div>
-                            @endif
-
-                            @if($video->width && $video->height)
-                            <div class="col-md-4">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-expand me-1"></i>
-                                    </span>
-                                    <strong>{{ $video->width }}x{{ $video->height }}px</strong>
-                                </div>
-                            </div>
-                            @endif
-
-                            @if($video->created_at)
-                            <div class="col-md-4">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="text-muted">
-                                        <i class="fas fa-calendar me-1"></i>
-                                    </span>
-                                    <strong>{{ $video->created_at->diffForHumans() }}</strong>
-                                </div>
-                            </div>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-                @endif
+                {{-- Informations de la vidéo : données seules, sans titres --}}
+                @include('public.partials.meta-line', ['label' => 'Informations de la vidéo', 'items' => [
+                    ['icon' => 'fa-clock', 'label' => 'Durée', 'value' => $video->duration ? $video->getFormattedDuration() : null],
+                    ['icon' => 'fa-expand', 'label' => 'Résolution', 'value' => ($video->width && $video->height) ? $video->width . ' × ' . $video->height . ' px' : null],
+                    ['icon' => 'fa-calendar', 'label' => 'Publié le', 'value' => $video->created_at?->locale('fr')->translatedFormat('j F Y')],
+                ]])
 
                 <!-- Card 5: Partage et actions -->
                 <div class="card border-0 shadow-sm mb-4">
